@@ -4,18 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Changelog &amp; Roadmap | Tinoc programming language</title>
-  <meta name="description" content="Current beta-v1.0-p1 release notes and the roadmap for Tinoc p2 and p3.">
+  <meta name="description" content="Current beta-v1.0-p1 summary and the roadmap for Tinoc p2 and p3.">
+  <link rel="canonical" href="https://tinoc-lang.vercel.app/changelog.html">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tinoc-lang.vercel.app/changelog.html">
   <meta property="og:title" content="Changelog &amp; Roadmap | Tinoc programming language">
-  <meta property="og:description" content="Current beta-v1.0-p1 release notes and the roadmap for Tinoc p2 and p3.">
-  <meta property="og:image" content="/og-card.png">
+  <meta property="og:description" content="Current beta-v1.0-p1 summary and the roadmap for Tinoc p2 and p3.">
+  <meta property="og:image" content="https://tinoc-lang.vercel.app/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script>document.documentElement.classList.add("js-motion");</script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=6">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Lexend.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-sans-latin-normal.woff2" crossorigin>
+  <script>document.documentElement.classList.add("js-motion");setTimeout(function(){if(!window.__tinocReady)document.documentElement.classList.remove("js-motion");},1200);</script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=7">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,7 +36,7 @@
           <a class="nav-item" href="/docs.html">Docs</a>
           <a class="nav-item" href="/changelog.html" aria-current="page">Changelog</a>
           <a class="nav-item" href="/community.html">Community</a>
-          <a class="nav-item" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="nav-item" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a>
         </div>
       </div>
     </nav>
@@ -42,7 +46,7 @@
         <h1 data-reveal-eager style="--i:0">Changelog &amp; Roadmap</h1>
         <p class="hero-subtitle" data-reveal-eager style="--i:1">What works today and what comes next.</p>
       </div>
-      <img class="home-waves" src="/assets/images/waves.svg?v=6" alt="" aria-hidden="true">
+      <img class="home-waves" src="/assets/images/waves.svg?v=7" width="1920" height="122" alt="" aria-hidden="true">
     </header>
   </div>
 
@@ -50,49 +54,49 @@
     <section class="page-section" data-reveal>
       <h2>Release timeline</h2>
       <p>
-        Tinoc is built in three phases. Right now, <code>p1</code> works and is ready to use, and <code>p2</code> and <code>p3</code> are planned for later.
+        Tinoc has three phases. Phase 1 (<code>p1</code>) is in beta today and uses Procedural Programming (PP). Phase 2 (<code>p2</code>, self-hosted PP) and Phase 3 (<code>p3</code>, planned DDPP) come next.
       </p>
 
-      <ul class="timeline">
+      <ol class="timeline">
         <li class="timeline-item timeline-item--current">
-          <h3>beta-v1.0-p1 (Current release)</h3>
+          <h3>Phase 1: beta-v1.0-p1 (current release)</h3>
           <ul>
-            <li>Single-file C build for the compiler with no external libraries.</li>
-            <li>Outputs clean C11 code (or <code>--c23</code>) for <code>clang</code>, <code>gcc</code>, and <code>tcc</code>, plus built-in <code>libtcc</code> JIT runs for <code>tinoc run</code>.</li>
+            <li>C23 unity build for the compiler with no required external dependencies (optional <code>libtcc</code>).</li>
+            <li>Outputs readable C11 (or C23 with <code>--c23</code>) for <code>clang</code>, <code>gcc</code>, and <code>tcc</code>, plus optional <code>libtcc</code> JIT execution.</li>
             <li>Explicit memory and pointers: <code>&amp;mut</code> borrows, <code>.&amp;</code> reference dereference, <code>.*</code> raw pointer dereference, and <code>defer</code>.</li>
             <li>Direct C interop with <code>extern &lt;header&gt;</code>, <code>#link</code>, and <code>--emit-header</code> for <code>#export</code> procs.</li>
-            <li>One binary for everything: <code>tinoc build</code>, <code>run</code>, <code>check</code>, <code>emit</code>, <code>test</code>, <code>fmt</code>, <code>pkg</code>, <code>lsp</code>, and <code>target</code>.</li>
-            <li>Standard library (<code>std</code>) with explicit allocators, collections, I/O, networking, JSON, HTTP, crypto, and testing.</li>
-            <li>Official 43-chapter <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Tinoc Book</a> and <a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc</a> grammar.</li>
+            <li>Single toolchain binary: <code>tinoc new</code>, <code>init</code>, <code>build</code>, <code>run</code>, <code>check</code>, <code>emit</code>, <code>test</code>, <code>fmt</code>, <code>pkg</code>, <code>lsp</code>, <code>target</code>, and <code>clean</code>.</li>
+            <li>Standard library (<code>std</code>) with allocators, collections, I/O, networking, JSON, HTTP client, crypto, and testing.</li>
+            <li>Official <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Tinoc Book<span class="sr-only"> (opens in new tab)</span></a> and <a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc<span class="sr-only"> (opens in new tab)</span></a> grammar.</li>
           </ul>
         </li>
 
         <li class="timeline-item">
-          <h3>Phase 2 (p2, Planned)</h3>
+          <h3>Phase 2: p2 (planned, self-hosted PP)</h3>
           <ul>
-            <li>Rewriting the Tinoc compiler in Tinoc so it compiles itself.</li>
-            <li>Improving the language rules, error messages, and standard library.</li>
-            <li>More cross-compilation targets and faster incremental builds.</li>
+            <li>Rewrite the Tinoc compiler in Tinoc so it compiles itself.</li>
+            <li>Improve type checking, error messages, and the standard library.</li>
+            <li>Add more cross-compilation targets and faster incremental builds.</li>
           </ul>
         </li>
 
         <li class="timeline-item">
-          <h3>Phase 3 (p3, Planned later)</h3>
+          <h3>Phase 3: p3 (planned, DDPP)</h3>
           <ul>
-            <li>Adding Data-Driven Procedural Programming (DDPP) features to Tinoc.</li>
-            <li>Built on top of the self-hosted <code>p2</code> compiler.</li>
+            <li>Add Data-Driven Procedural Programming (DDPP) features to Tinoc.</li>
+            <li>Build on top of the self-hosted <code>p2</code> compiler.</li>
           </ul>
         </li>
-      </ul>
+      </ol>
 
       <p>
-        For commit history and pre-built binaries, check <a href="https://github.com/tinoc-lang/tinoc/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.
+        For release notes and pre-built binaries, see <a href="https://github.com/tinoc-lang/tinoc/releases" target="_blank" rel="noopener noreferrer">GitHub Releases<span class="sr-only"> (opens in new tab)</span></a>.
       </p>
     </section>
   </main>
 
   <div class="closing-wave-wrap closing-wave-wrap--footer" aria-hidden="true">
-    <img class="closing-wave" src="/assets/images/waves-footer.svg?v=6" alt="">
+    <img class="closing-wave" src="/assets/images/waves-footer.svg?v=7" width="1920" height="122" alt="">
   </div>
 
   <footer class="footer">
@@ -104,24 +108,26 @@
         </a>
       </div>
 
-      <ul class="footer-links">
-        <li><a href="/install.html">Install</a></li>
-        <li><a href="/docs.html">Documentation</a></li>
-        <li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book</a></li>
-        <li><a href="/changelog.html">Changelog &amp; Roadmap</a></li>
-        <li><a href="/community.html">Community</a></li>
-        <li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">Compiler on GitHub</a></li>
-        <li><a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc</a></li>
-        <li><a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Discord</a></li>
-      </ul>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="/install.html">Install</a></li>
+          <li><a href="/docs.html">Documentation</a></li>
+          <li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="/changelog.html">Changelog</a></li>
+          <li><a href="/community.html">Community</a></li>
+          <li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Discord<span class="sr-only"> (opens in new tab)</span></a></li>
+        </ul>
+      </nav>
 
       <ul class="footer-meta">
         <li>Tinoc <code>beta-v1.0-p1</code></li>
-        <li>Dual-licensed MIT / Apache-2.0</li>
+        <li><a href="https://github.com/tinoc-lang/tinoc-website/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">MIT / Apache-2.0<span class="sr-only"> (opens in new tab)</span></a></li>
       </ul>
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=6" defer></script>
+  <script src="/assets/js/site.js?v=7" defer></script>
 </body>
 </html>
