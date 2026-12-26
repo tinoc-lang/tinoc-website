@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tinoc programming language</title>
-  <meta name="description" content="Tinoc is a procedural systems language that compiles to clean C11 with zero external dependencies and a built-in libtcc JIT.">
+  <meta name="description" content="Tinoc is a small systems language that compiles to readable C11 with no external libraries and a built-in libtcc JIT.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tinoc programming language">
-  <meta property="og:description" content="A clean procedural systems language that compiles to readable C11 with zero dependencies and a built-in libtcc JIT.">
+  <meta property="og:description" content="Tinoc is a small systems language that compiles to readable C11 with no external libraries and a built-in libtcc JIT.">
   <meta property="og:image" content="/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script>document.documentElement.classList.add("js-motion");</script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=4">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -46,14 +46,10 @@
           </svg>
         </div>
         <div class="hero-body">
-          <a class="release-pill" href="/changelog.html" data-reveal-eager style="--i:0">
-            <span>beta-v1.0-p1 released</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </a>
-          <h1 data-reveal-eager style="--i:1">
-            <strong>Tinoc</strong> is a <strong>clean</strong> systems language that compiles to <strong>readable C</strong> and runs with <strong>zero dependencies</strong>.
+          <h1 data-reveal-eager style="--i:0">
+            Tinoc is a small systems language that compiles to readable C.
           </h1>
-          <div class="hero-actions" data-reveal-eager style="--i:2">
+          <div class="hero-actions" data-reveal-eager style="--i:1">
             <a class="button" href="/install.html">
               <span>Install Tinoc</span>
               <span class="arrow" aria-hidden="true">&rarr;</span>
@@ -63,18 +59,9 @@
               <span class="arrow" aria-hidden="true">&#8599;</span>
             </a>
           </div>
-          <p class="hero-spec" data-reveal-eager style="--i:3">
-            <span>beta-v1.0-p1</span>
-            <span aria-hidden="true">&middot;</span>
-            <span>Zero-dependency C</span>
-            <span aria-hidden="true">&middot;</span>
-            <span>C11 / libtcc JIT</span>
-            <span aria-hidden="true">&middot;</span>
-            <span>MIT / Apache-2.0</span>
-          </p>
         </div>
       </div>
-      <img class="home-waves" src="/assets/images/waves.svg?v=4" alt="" aria-hidden="true">
+      <img class="home-waves" src="/assets/images/waves.svg?v=6" alt="" aria-hidden="true">
     </header>
   </div>
 
@@ -82,7 +69,7 @@
     <section class="content home-pair home-pair--intro" data-reveal>
       <div class="pair-text">
         <p>
-          Tinoc gives you C-level control without header files, macros, or hidden rules. You write plain structs for data and standalone <code>proc</code> functions to work on that data, so the code stays small and easy to read.
+          Tinoc gives you C-level control without header files or macros. You write plain structs for data and standalone <code>proc</code> functions to work on it, so your code stays small and easy to read.
         </p>
       </div>
       <div class="pair-code">
@@ -103,9 +90,9 @@
 
     <div class="showcase-band">
       <section class="content showcase-section" data-tabs>
-        <h2 class="showcase-heading" data-reveal>See Tinoc in action</h2>
+        <h2 class="showcase-heading" data-reveal>How Tinoc looks</h2>
         <p class="showcase-lead" data-reveal>
-          Every snippet below is real <code>beta-v1.0-p1</code> code checked with the compiler. On the first tab, flip between Tinoc, its emitted C11, and an instant <code>libtcc</code> run.
+          Every example below is real <code>beta-v1.0-p1</code> code.
         </p>
 
         <div class="tab-bar-wrap">
@@ -114,7 +101,7 @@
             <button class="tab-bar__btn" type="button" role="tab" id="tab-memory" aria-controls="panel-memory" aria-selected="false" tabindex="-1">explicit memory</button>
             <button class="tab-bar__btn" type="button" role="tab" id="tab-c" aria-controls="panel-c" aria-selected="false" tabindex="-1">c interop</button>
             <button class="tab-bar__btn" type="button" role="tab" id="tab-jit" aria-controls="panel-jit" aria-selected="false" tabindex="-1">libtcc jit</button>
-            <div class="tab-bar__underline" aria-hidden="true"></div>
+            <div class="tab-bar__underline" role="presentation" aria-hidden="true"></div>
           </div>
         </div>
 
@@ -122,12 +109,12 @@
           <div class="tab-panel__info">
             <h3>Plain data, readable C11 output</h3>
             <p>
-              Tinoc keeps data and logic separate, and compiles straight to clean C11 (with optional <code>--c23</code>). Switch the tabs on the right to inspect the Tinoc source, the exact C emitted by <code>tinoc emit</code>, or an instant <code>libtcc</code> run.
+              Tinoc keeps data and functions separate and compiles straight to C11 (or <code>--c23</code>). Switch the views in the code box to compare the Tinoc source, the C11 output from <code>tinoc emit</code>, and a <code>libtcc</code> run.
             </p>
             <ul class="check-list">
-              <li>Designated struct fields like <code>Point{ .x = 3, .y = 4 }</code></li>
-              <li>Clean C11 structs and <code>static</code> functions you can debug directly</li>
-              <li>Run in memory with <code>tinoc run</code> or build native with <code>clang</code> / <code>gcc</code></li>
+              <li>Named struct fields like <code class="code-wrap">Point{ .x = 3, .y = 4 }</code></li>
+              <li>Plain C11 structs and <code>static</code> functions you can read and debug</li>
+              <li>Run in memory with <code>tinoc run</code> or build a native binary with <code>clang</code> or <code>gcc</code></li>
             </ul>
           </div>
           <div class="tab-panel__code">
@@ -196,11 +183,11 @@
           <div class="tab-panel__info">
             <h3>Allocators are just values</h3>
             <p>
-              Tinoc never allocates memory without you asking. Pass an <code>Arena</code>, stack buffer, pool, or tracking allocator into collections and free it cleanly with <code>defer</code>.
+              Tinoc never allocates memory on its own. You pass an <code>Arena</code>, stack buffer, pool, or tracking allocator into a collection, and free it with <code>defer</code> when the scope ends.
             </p>
             <ul class="check-list">
               <li><code>Arena</code>, <code>FixedBufferAllocator</code>, and <code>PoolAllocator</code> in <code>std.mem</code></li>
-              <li><code>TrackingAllocator</code> catches leaks during testing</li>
+              <li><code>TrackingAllocator</code> helps catch memory leaks in tests</li>
               <li><code>defer</code> runs cleanup when the scope ends</li>
             </ul>
           </div>
@@ -233,12 +220,12 @@
           <div class="tab-panel__info">
             <h3>Call C directly without wrappers</h3>
             <p>
-              Use <code>extern &lt;header&gt;</code> blocks and <code>#link</code> to call system or C libraries straight from Tinoc. No FFI glue code is needed.
+              Use <code>extern &lt;header&gt;</code> blocks and <code>#link</code> to call system or C libraries straight from Tinoc, without extra wrapper code.
             </p>
             <ul class="check-list">
               <li>Direct <code>c_int</code>, <code>c_str</code>, and variadic C calls</li>
               <li>Works with <code>clang</code>, <code>gcc</code>, and built-in <code>tcc</code></li>
-              <li>Emit C11 headers with <code>--emit-header</code> for <code>#export</code> procs</li>
+              <li>Build C11 headers with <code>--emit-header</code> for <code>#export</code> procs</li>
             </ul>
           </div>
           <div class="tab-panel__code">
@@ -267,14 +254,14 @@
 
         <div class="tab-panel" role="tabpanel" id="panel-jit" aria-labelledby="tab-jit" hidden>
           <div class="tab-panel__info">
-            <h3>Instant runs with built-in libtcc</h3>
+            <h3>Fast runs with built-in libtcc</h3>
             <p>
-              During development, <code>tinoc run</code> compiles and runs your program in memory with <code>libtcc</code> in milliseconds. When you ship, switch to <code>--release</code> with <code>clang</code> or <code>gcc</code>.
+              While you work, <code>tinoc run</code> builds and runs your program in memory with <code>libtcc</code> in milliseconds. For release builds, switch to <code>--release</code> with <code>clang</code> or <code>gcc</code>.
             </p>
             <ul class="check-list">
               <li>Quick test runs without waiting for a slow linker</li>
-              <li>Same compiler binary handles build, run, test, fmt, and LSP</li>
-              <li>Optional <code>--keep-c</code> flag lets you inspect the C output anytime</li>
+              <li>One binary handles build, run, test, fmt, and LSP</li>
+              <li>Pass <code>--keep-c</code> anytime if you want to read the C output</li>
             </ul>
           </div>
           <div class="tab-panel__code">
@@ -296,10 +283,9 @@ sqrt(25) = 5.0</code></pre>
 
         <div class="pipeline-frame" data-reveal>
           <div class="pipeline-col">
-            <p class="eyebrow">Compiler pipeline</p>
-            <h3>One front end, two clean backends</h3>
+            <h3>One front end, two backends</h3>
             <div class="pipeline-scroll">
-              <svg class="pipeline-svg" viewBox="0 0 500 174" role="img" aria-label="Tinoc compiler pipeline: source.tnc passes through lex, parse, and sema, then branches to libtcc JIT for instant runs or C11 emit for clang and gcc release builds.">
+              <svg class="pipeline-svg" viewBox="0 0 500 174" role="img" aria-label="Tinoc compiler pipeline: source.tnc passes through lex, parse, and sema, then branches to libtcc JIT for fast runs or C11 emit for clang and gcc release builds.">
                 <path class="pipe-edge" d="M 106 87 L 146 87"/>
                 <path class="pipe-edge" d="M 280 87 C 306 87, 306 43, 334 43"/>
                 <path class="pipe-edge" d="M 280 87 C 306 87, 306 131, 334 131"/>
@@ -327,8 +313,7 @@ sqrt(25) = 5.0</code></pre>
           </div>
 
           <div class="pipeline-col">
-            <p class="eyebrow">Real compiler timing</p>
-            <h3>Fast loop when coding, native speed when shipping</h3>
+            <h3>Fast runs while coding, native release builds</h3>
             <div class="bench-list" data-reveal>
               <div class="bench-row bench-row--primary">
                 <span class="bench-name">tinoc check</span>
@@ -355,7 +340,7 @@ sqrt(25) = 5.0</code></pre>
               </div>
             </div>
             <p class="bench-note">
-              Real <code>beta-v1.0-p1</code> runs of <code>src/main.tnc</code> and <code>interop.tnc</code> using <code>libtcc</code> JIT for <code>tinoc run</code> and <code>clang / gcc -O2</code> for <code>tinoc build --release</code>. Bar widths are illustrative, not to scale.
+              Real runs of <code>src/main.tnc</code> and <code>interop.tnc</code> with <code>libtcc</code> for <code>tinoc run</code> and <code>clang -O2</code> for <code>tinoc build --release</code>. Bar widths are sample visual guides, not to scale.
             </p>
           </div>
         </div>
@@ -364,9 +349,9 @@ sqrt(25) = 5.0</code></pre>
 
     <section class="content home-pair" data-reveal>
       <div class="pair-text">
-        <h2>One binary, full toolchain</h2>
+        <h2>One binary for the whole workflow</h2>
         <p>
-          You do not need five separate tools. One zero-dependency binary includes the compiler, formatter (<code>tinoc fmt</code>), test runner (<code>tinoc test</code>), package manager (<code>tinoc pkg</code>), and language server (<code>tinoc lsp</code>).
+          One binary gives you the compiler, formatter (<code>tinoc fmt</code>), test runner (<code>tinoc test</code>), package manager (<code>tinoc pkg</code>), and language server (<code>tinoc lsp</code>).
         </p>
       </div>
       <div class="pair-code">
@@ -392,7 +377,7 @@ sqrt(25) = 5.0</code></pre>
       <div class="pair-text">
         <h2>Clear compiler errors</h2>
         <p>
-          When something is wrong, Tinoc points straight to the exact line and column with a short message, so you spend your time fixing the bug instead of reading long template errors.
+          When something breaks, Tinoc points to the exact file, line, and column with a short message, so you can fix the bug right away.
         </p>
       </div>
       <div class="pair-code">
@@ -413,14 +398,14 @@ sqrt(25) = 5.0</code></pre>
     </section>
 
     <div class="closing-wave-wrap" aria-hidden="true">
-      <img class="closing-wave" src="/assets/images/waves-closing.svg?v=4" alt="">
+      <img class="closing-wave" src="/assets/images/waves-closing.svg?v=6" alt="">
     </div>
 
     <section class="home-closing">
       <div class="content" data-reveal>
-        <h2>Small enough to read in a weekend.</h2>
+        <h2>Ready to try Tinoc?</h2>
         <p>
-          Built to emit C you would write yourself. Install the compiler in one command, or work through the 43-chapter Tinoc Book at your own pace.
+          Install the compiler with one command, or read the 43-chapter Tinoc Book to learn the language step by step.
         </p>
         <div class="hero-actions">
           <a class="button" href="/install.html">
@@ -432,9 +417,6 @@ sqrt(25) = 5.0</code></pre>
             <span class="arrow" aria-hidden="true">&#8599;</span>
           </a>
         </div>
-        <p class="phase-note">
-          Current release: <code>beta-v1.0-p1</code> (Procedural Programming). See the <a href="/changelog.html">changelog and roadmap</a> for what is coming in <code>p2</code> and <code>p3</code>.
-        </p>
       </div>
     </section>
   </main>
@@ -446,7 +428,6 @@ sqrt(25) = 5.0</code></pre>
           <img src="/assets/images/tinoc-hero-mark.svg" alt="" width="30" height="30">
           <span>Tinoc</span>
         </a>
-        <p>Meaningful. Accurate. Small. Performance.</p>
       </div>
 
       <ul class="footer-links">
@@ -467,6 +448,6 @@ sqrt(25) = 5.0</code></pre>
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=4" defer></script>
+  <script src="/assets/js/site.js?v=6" defer></script>
 </body>
 </html>

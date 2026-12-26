@@ -1,9 +1,9 @@
-/* Tinoc Website (v4) — minimal vanilla JS
- * 1. Elixir-style double-rAF eager reveals + IntersectionObserver scroll reveals
- * 2. Oxc-style tabbed code showcase with GPU transform indicator & mobile auto-centering
- * 3. Signature Tinoc <-> C11 <-> libtcc JIT inspector (with busy rail + result flash)
- * 4. Oxc-style sticky section jump bar with GPU transform indicator
- * 5. Universal click-to-copy (auto-strips shell prompts & respects pane overrides)
+/* Tinoc Website (v6) - minimal vanilla JS
+ * 1. Double-rAF eager reveals + IntersectionObserver scroll reveals
+ * 2. Tabbed code showcase with subpixel-accurate indicator & mobile auto-centering
+ * 3. Tinoc <-> C11 <-> libtcc JIT inspector
+ * 4. Sticky section jump bar with click-lock & rAF-throttled resize
+ * 5. Universal click-to-copy (strips shell prompts & manages aria-live safely)
  */
 (function () {
   "use strict";
@@ -55,27 +55,49 @@
     }
   }
 
-  // Helper: position a 1px-wide underline using compositor-only transform
-  function placeIndicator(indicator, target) {
+  // Helper: subpixel-accurate compositor indicator accounting for scrollLeft and left border dividers
+  function placeIndicator(indicator, target, instant) {
     if (!indicator || !target) return;
+    var parent = indicator.offsetParent;
+    if (!parent) return;
+
+    var pRect = parent.getBoundingClientRect();
+    var tRect = target.getBoundingClientRect();
+    var borderLeft = parseFloat(window.getComputedStyle(target).borderLeftWidth) || 0;
+    var left = tRect.left - pRect.left + parent.scrollLeft + borderLeft;
+    var width = Math.max(1, tRect.width - borderLeft);
+
+    if (instant) {
+      indicator.classList.add("is-instant");
+    }
     indicator.style.transform =
-      "translateX(" + target.offsetLeft + "px) scaleX(" + target.offsetWidth + ")";
+      "translateX(" + left.toFixed(2) + "px) scaleX(" + width.toFixed(2) + ")";
+    if (instant) {
+      void indicator.offsetWidth;
+      indicator.classList.remove("is-instant");
+    }
   }
 
-  // Helper: Oxc-style smooth horizontal auto-centering on mobile tab bars
+  // Helper: smooth horizontal auto-centering on overflowing bars (ignores < 4px jitter)
   function centerInScroll(container, target, instant) {
     if (!container || !target) return;
     if (container.scrollWidth <= container.clientWidth) return;
-    var raw = target.offsetLeft - container.clientWidth / 2 + target.offsetWidth / 2;
+
+    var cRect = container.getBoundingClientRect();
+    var tRect = target.getBoundingClientRect();
+    var targetCenter = tRect.left - cRect.left + tRect.width / 2;
+    var delta = targetCenter - container.clientWidth / 2;
+    if (Math.abs(delta) < 4) return;
+
     var maxScroll = container.scrollWidth - container.clientWidth;
-    var left = Math.max(0, Math.min(raw, maxScroll));
+    var nextLeft = Math.max(0, Math.min(container.scrollLeft + delta, maxScroll));
     container.scrollTo({
-      left: left,
+      left: nextLeft,
       behavior: instant || prefersReducedMotion ? "auto" : "smooth"
     });
   }
 
-  // 2. Tabbed code showcase (with mobile auto-centering)
+  // 2. Tabbed code showcase
   document.querySelectorAll("[data-tabs]").forEach(function (root) {
     var tabBar = root.querySelector(".tab-bar");
     var buttons = Array.prototype.slice.call(
@@ -87,6 +109,7 @@
     var underline = root.querySelector(".tab-bar__underline");
 
     function selectTab(index, opts) {
+      var instant = Boolean(opts && opts.instant);
       buttons.forEach(function (btn, i) {
         var active = i === index;
         btn.setAttribute("aria-selected", active ? "true" : "false");
@@ -95,8 +118,8 @@
           panels[i].hidden = !active;
         }
         if (active) {
-          placeIndicator(underline, btn);
-          centerInScroll(tabBar, btn, opts && opts.instant);
+          placeIndicator(underline, btn, instant);
+          centerInScroll(tabBar, btn, instant);
         }
       });
     }
@@ -124,20 +147,29 @@
     });
     selectTab(initial >= 0 ? initial : 0, { instant: true });
 
-    function syncActive() {
+    var resizeRaf = null;
+    function syncActiveInstant() {
       var current = root.querySelector('.tab-bar [role="tab"][aria-selected="true"]');
-      placeIndicator(underline, current);
+      placeIndicator(underline, current, true);
       centerInScroll(tabBar, current, true);
     }
 
-    window.addEventListener("resize", syncActive);
+    window.addEventListener("resize", function () {
+      if (resizeRaf) return;
+      resizeRaf = requestAnimationFrame(function () {
+        resizeRaf = null;
+        syncActiveInstant();
+      });
+    });
+
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(syncActive);
+      document.fonts.ready.then(syncActiveInstant);
     }
   });
 
-  // 3. Signature Tinoc <-> C11 <-> JIT inspector
+  // 3. Tinoc <-> C11 <-> JIT inspector
   document.querySelectorAll("[data-inspector]").forEach(function (box) {
+    var modesWrap = box.querySelector(".inspector__modes");
     var modeBtns = Array.prototype.slice.call(box.querySelectorAll("[data-mode]"));
     var panes = Array.prototype.slice.call(box.querySelectorAll("[data-pane]"));
     var runTimer = null;
@@ -146,11 +178,16 @@
       clearTimeout(runTimer);
       box.classList.remove("is-running");
 
+      var activeBtn = null;
       modeBtns.forEach(function (btn) {
         var active = btn.getAttribute("data-mode") === mode;
         btn.setAttribute("aria-selected", active ? "true" : "false");
         btn.tabIndex = active ? 0 : -1;
+        if (active) activeBtn = btn;
       });
+      if (activeBtn) {
+        centerInScroll(modesWrap, activeBtn, false);
+      }
 
       panes.forEach(function (pane) {
         var active = pane.getAttribute("data-pane") === mode;
@@ -187,7 +224,7 @@
     });
   });
 
-  // 4. Oxc-style sticky section jump bar
+  // 4. Sticky section jump bar
   var jumpBar = document.querySelector("[data-jump-bar]");
   if (jumpBar) {
     var links = Array.prototype.slice.call(jumpBar.querySelectorAll("a[href^='#']"));
@@ -200,50 +237,88 @@
       })
       .filter(Boolean);
 
+    var activeLink = null;
+    var clickLockTimer = null;
+    var clickLocked = false;
+
     function setActiveLink(link, instant) {
+      if (!link) return;
+      var changed = link !== activeLink;
+      activeLink = link;
       links.forEach(function (a) {
         var active = a === link;
         a.classList.toggle("is-active", active);
         if (active) a.setAttribute("aria-current", "location");
         else a.removeAttribute("aria-current");
       });
-      placeIndicator(jumpLine, link);
-      centerInScroll(jumpBar, link, instant);
+      placeIndicator(jumpLine, link, instant);
+      if (changed || instant) {
+        centerInScroll(jumpBar, link, instant);
+      }
     }
 
-    var rafScheduled = false;
+    links.forEach(function (a) {
+      a.addEventListener("click", function () {
+        clickLocked = true;
+        clearTimeout(clickLockTimer);
+        setActiveLink(a, false);
+        clickLockTimer = setTimeout(function () {
+          clickLocked = false;
+        }, 500);
+      });
+    });
+
+    function findActiveSection() {
+      var threshold = 140;
+      var active = sections[0];
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].el.getBoundingClientRect().top <= threshold) {
+          active = sections[i];
+        }
+      }
+      var nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+      if (nearBottom && sections.length > 0) {
+        active = sections[sections.length - 1];
+      }
+      return active;
+    }
+
+    var scrollRaf = false;
     function updateOnScroll() {
-      if (rafScheduled) return;
-      rafScheduled = true;
+      if (clickLocked || scrollRaf) return;
+      scrollRaf = true;
       requestAnimationFrame(function () {
-        rafScheduled = false;
-        var threshold = 140;
-        var active = sections[0];
-        for (var i = 0; i < sections.length; i++) {
-          if (sections[i].el.getBoundingClientRect().top <= threshold) {
-            active = sections[i];
-          }
-        }
-        var nearBottom =
-          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
-        if (nearBottom && sections.length > 0) {
-          active = sections[sections.length - 1];
-        }
+        scrollRaf = false;
+        if (clickLocked) return;
+        var active = findActiveSection();
         if (active) setActiveLink(active.link, false);
       });
+    }
+
+    var jumpResizeRaf = null;
+    function syncJumpInstant() {
+      var active = findActiveSection();
+      if (active) setActiveLink(active.link, true);
     }
 
     if (sections.length > 0) {
       setActiveLink(sections[0].link, true);
       window.addEventListener("scroll", updateOnScroll, { passive: true });
-      window.addEventListener("resize", updateOnScroll);
+      window.addEventListener("resize", function () {
+        if (jumpResizeRaf) return;
+        jumpResizeRaf = requestAnimationFrame(function () {
+          jumpResizeRaf = null;
+          syncJumpInstant();
+        });
+      });
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(updateOnScroll);
+        document.fonts.ready.then(syncJumpInstant);
       }
     }
   }
 
-  // 5. Universal click-to-copy (explicit data-copy, pane override, or nearest visible <pre><code>)
+  // 5. Universal click-to-copy
   var copyButtons = document.querySelectorAll("[data-copy], [data-copy-code]");
   if (copyButtons.length > 0) {
     var liveRegion = document.createElement("div");
@@ -261,15 +336,18 @@
         .trim();
     }
 
+    var liveTimer = null;
+
     copyButtons.forEach(function (btn) {
       var originalLabel = btn.textContent;
       var timer = null;
 
       function showStatus(msg, announce) {
         clearTimeout(timer);
+        clearTimeout(liveTimer);
         btn.textContent = msg;
         liveRegion.textContent = "";
-        setTimeout(function () {
+        liveTimer = setTimeout(function () {
           liveRegion.textContent = announce;
         }, 20);
         timer = setTimeout(function () {

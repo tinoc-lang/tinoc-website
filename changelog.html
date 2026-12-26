@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script>document.documentElement.classList.add("js-motion");</script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=4">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -40,9 +40,9 @@
     <header class="hero hero--subpage">
       <div class="content">
         <h1 data-reveal-eager style="--i:0">Changelog &amp; Roadmap</h1>
-        <p class="hero-subtitle" data-reveal-eager style="--i:1">Where Tinoc is right now, and what is planned for the next phases.</p>
+        <p class="hero-subtitle" data-reveal-eager style="--i:1">What works today and what comes next.</p>
       </div>
-      <img class="home-waves" src="/assets/images/waves.svg?v=4" alt="" aria-hidden="true">
+      <img class="home-waves" src="/assets/images/waves.svg?v=6" alt="" aria-hidden="true">
     </header>
   </div>
 
@@ -50,67 +50,50 @@
     <section class="page-section" data-reveal>
       <h2>Release timeline</h2>
       <p>
-        Tinoc is built in three clear phases. Right now, <code>p1</code> is live and usable, and we keep what works today clearly separate from what is still planned.
+        Tinoc is built in three phases. Right now, <code>p1</code> works and is ready to use, and <code>p2</code> and <code>p3</code> are planned for later.
       </p>
-
-      <div class="phase-strip" aria-label="Tinoc three-phase roadmap">
-        <div class="phase-step phase-step--active">
-          <div class="phase-step__tag">Phase 1 &middot; Live now</div>
-          <div class="phase-step__title">beta-v1.0-p1</div>
-          <div class="phase-step__desc">Procedural Programming in C</div>
-        </div>
-        <div class="phase-step">
-          <div class="phase-step__tag">Phase 2 &middot; Planned</div>
-          <div class="phase-step__title">p2</div>
-          <div class="phase-step__desc">Self-hosted Tinoc compiler</div>
-        </div>
-        <div class="phase-step">
-          <div class="phase-step__tag">Phase 3 &middot; Planned later</div>
-          <div class="phase-step__title">p3</div>
-          <div class="phase-step__desc">Data-Driven Procedural (DDPP)</div>
-        </div>
-      </div>
 
       <ul class="timeline">
         <li class="timeline-item timeline-item--current">
-          <h3>beta-v1.0-p1 — Current release</h3>
-          <div class="timeline-meta">Phase 1 &middot; Procedural Programming &middot; Zero-dependency C compiler</div>
+          <h3>beta-v1.0-p1 (Current release)</h3>
           <ul>
-            <li>Unity-build compiler written in C with zero external dependencies.</li>
-            <li>Emits clean C11 code (with optional <code>--c23</code>) for <code>clang</code>, <code>gcc</code>, and <code>tcc</code>, plus built-in <code>libtcc</code> JIT execution for <code>tinoc run</code>.</li>
+            <li>Single-file C build for the compiler with no external libraries.</li>
+            <li>Outputs clean C11 code (or <code>--c23</code>) for <code>clang</code>, <code>gcc</code>, and <code>tcc</code>, plus built-in <code>libtcc</code> JIT runs for <code>tinoc run</code>.</li>
             <li>Explicit memory and pointers: <code>&amp;mut</code> borrows, <code>.&amp;</code> reference dereference, <code>.*</code> raw pointer dereference, and <code>defer</code>.</li>
             <li>Direct C interop with <code>extern &lt;header&gt;</code>, <code>#link</code>, and <code>--emit-header</code> for <code>#export</code> procs.</li>
-            <li>One toolchain: <code>tinoc build</code>, <code>run</code>, <code>check</code>, <code>emit</code>, <code>test</code>, <code>fmt</code>, <code>pkg</code>, <code>lsp</code>, and <code>target</code>.</li>
+            <li>One binary for everything: <code>tinoc build</code>, <code>run</code>, <code>check</code>, <code>emit</code>, <code>test</code>, <code>fmt</code>, <code>pkg</code>, <code>lsp</code>, and <code>target</code>.</li>
             <li>Standard library (<code>std</code>) with explicit allocators, collections, I/O, networking, JSON, HTTP, crypto, and testing.</li>
             <li>Official 43-chapter <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Tinoc Book</a> and <a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc</a> grammar.</li>
           </ul>
         </li>
 
         <li class="timeline-item">
-          <h3>Phase 2 (p2) — Planned</h3>
-          <div class="timeline-meta">Procedural Programming &middot; Self-hosted compiler</div>
+          <h3>Phase 2 (p2, Planned)</h3>
           <ul>
-            <li>Rewriting and self-hosting the Tinoc compiler in Tinoc itself.</li>
-            <li>Making the procedural language rules, error messages, and standard library more reliable.</li>
-            <li>Broader cross-compilation targets and faster incremental builds.</li>
+            <li>Rewriting the Tinoc compiler in Tinoc so it compiles itself.</li>
+            <li>Improving the language rules, error messages, and standard library.</li>
+            <li>More cross-compilation targets and faster incremental builds.</li>
           </ul>
         </li>
 
         <li class="timeline-item">
-          <h3>Phase 3 (p3) — Planned later</h3>
-          <div class="timeline-meta">Data-Driven Procedural Programming (DDPP)</div>
+          <h3>Phase 3 (p3, Planned later)</h3>
           <ul>
-            <li>Adding Data-Driven Procedural Programming (DDPP) features to procedural Tinoc.</li>
-            <li>Built on top of the stable, self-hosted <code>p2</code> foundation.</li>
+            <li>Adding Data-Driven Procedural Programming (DDPP) features to Tinoc.</li>
+            <li>Built on top of the self-hosted <code>p2</code> compiler.</li>
           </ul>
         </li>
       </ul>
 
       <p>
-        For commit-by-commit history and pre-built binaries, check <a href="https://github.com/tinoc-lang/tinoc/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.
+        For commit history and pre-built binaries, check <a href="https://github.com/tinoc-lang/tinoc/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.
       </p>
     </section>
   </main>
+
+  <div class="closing-wave-wrap closing-wave-wrap--footer" aria-hidden="true">
+    <img class="closing-wave" src="/assets/images/waves-footer.svg?v=6" alt="">
+  </div>
 
   <footer class="footer">
     <div class="content">
@@ -119,7 +102,6 @@
           <img src="/assets/images/tinoc-hero-mark.svg" alt="" width="30" height="30">
           <span>Tinoc</span>
         </a>
-        <p>Meaningful. Accurate. Small. Performance.</p>
       </div>
 
       <ul class="footer-links">
@@ -140,6 +122,6 @@
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=4" defer></script>
+  <script src="/assets/js/site.js?v=6" defer></script>
 </body>
 </html>

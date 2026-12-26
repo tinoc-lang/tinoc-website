@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script>document.documentElement.classList.add("js-motion");</script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=4">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -40,9 +40,9 @@
     <header class="hero hero--subpage">
       <div class="content">
         <h1 data-reveal-eager style="--i:0">Documentation</h1>
-        <p class="hero-subtitle" data-reveal-eager style="--i:1">Everything you need to learn Tinoc, use the CLI, and explore the standard library.</p>
+        <p class="hero-subtitle" data-reveal-eager style="--i:1">The Tinoc Book, CLI commands, and standard library.</p>
       </div>
-      <img class="home-waves" src="/assets/images/waves.svg?v=4" alt="" aria-hidden="true">
+      <img class="home-waves" src="/assets/images/waves.svg?v=6" alt="" aria-hidden="true">
     </header>
   </div>
 
@@ -62,25 +62,25 @@
     <section id="book" class="page-section" data-reveal>
       <h2>The Tinoc Book</h2>
       <p>
-        The best place to start is the official <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Tinoc Book</a>. It has 43 chapters and 4 appendices covering variables, structs, pointers, explicit allocators, C interop, and project layout.
+        Start with the official <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Tinoc Book</a>. It has 43 chapters and 4 appendices covering variables, structs, pointers, allocators, C interop, and project setup.
       </p>
       <ul class="doc-links">
         <li>
           <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">
             <h3><span>Read the Book online</span><span class="ext-arrow" aria-hidden="true">&#8599;</span></h3>
-            <p>Start from Chapter 1 and work through tested beta-v1.0-p1 examples.</p>
+            <p>Start from Chapter 1 with tested beta-v1.0-p1 code examples.</p>
           </a>
         </li>
         <li>
           <a href="https://github.com/tinoc-lang/tinoc_book" target="_blank" rel="noopener noreferrer">
             <h3><span>Book source on GitHub</span><span class="ext-arrow" aria-hidden="true">&#8599;</span></h3>
-            <p>Browse all 43 chapters, appendices, and 121 runnable .tnc examples.</p>
+            <p>Read all 43 chapters, appendices, and 121 runnable .tnc files.</p>
           </a>
         </li>
         <li>
           <a href="https://github.com/tinoc-lang/tinoc/tree/main/examples" target="_blank" rel="noopener noreferrer">
             <h3><span>Compiler examples</span><span class="ext-arrow" aria-hidden="true">&#8599;</span></h3>
-            <p>See real examples for C interop, allocators, file I/O, and strings.</p>
+            <p>Real examples for C interop, allocators, file I/O, and strings.</p>
           </a>
         </li>
       </ul>
@@ -89,7 +89,7 @@
     <section id="cli" class="page-section" data-reveal>
       <h2>Compiler CLI</h2>
       <p>
-        Every day-to-day command lives inside the single <code>tinoc</code> binary. It automatically finds <code>tinoc.tncc</code> upward from your current directory.
+        All commands live in one <code>tinoc</code> binary. It finds <code>tinoc.tncc</code> by checking your current folder and its parent folders.
       </p>
       <div class="code-card">
         <div class="code-card__bar">
@@ -113,7 +113,7 @@ tinoc lsp               <span class="code-comment"># start the Tinoc Language Se
     <section id="std" class="page-section" data-reveal>
       <h2>Standard library</h2>
       <p>
-        Tinoc comes with a full <code>std</code> library written in Tinoc. It uses explicit allocators everywhere, so nothing allocates memory in secret.
+        Tinoc comes with a <code>std</code> library written in Tinoc. Every data structure takes an explicit allocator, so nothing allocates memory without you asking.
       </p>
       <ul class="check-list">
         <li><strong>Memory &amp; data:</strong> <code>std.mem</code> (Arena, FixedBuffer, Pool, Tracking allocators), <code>std.collections</code> (<code>Vec</code>, <code>String</code>, maps), <code>std.slice</code>, <code>std.option</code>.</li>
@@ -126,7 +126,7 @@ tinoc lsp               <span class="code-comment"># start the Tinoc Language Se
     <section id="tooling" class="page-section" data-reveal>
       <h2>Editor &amp; C backend tooling</h2>
       <p>
-        By default, <code>tinoc run</code> uses the built-in <code>libtcc</code> JIT for fast feedback, and <code>tinoc build</code> emits portable C11 for <code>clang</code>, <code>gcc</code>, or <code>tcc</code>. You can also pass <code>--emit-header</code> to generate a C11 <code>.h</code> file for your <code>#export</code> procedures.
+        By default, <code>tinoc run</code> uses the built-in <code>libtcc</code> JIT for fast runs, and <code>tinoc build</code> outputs C11 for <code>clang</code>, <code>gcc</code>, or <code>tcc</code>. You can also pass <code>--emit-header</code> to create a C11 <code>.h</code> file for your <code>#export</code> procs.
       </p>
       <ul class="doc-links">
         <li>
@@ -145,6 +145,10 @@ tinoc lsp               <span class="code-comment"># start the Tinoc Language Se
     </section>
   </main>
 
+  <div class="closing-wave-wrap closing-wave-wrap--footer" aria-hidden="true">
+    <img class="closing-wave" src="/assets/images/waves-footer.svg?v=6" alt="">
+  </div>
+
   <footer class="footer">
     <div class="content">
       <div class="footer-brand">
@@ -152,7 +156,6 @@ tinoc lsp               <span class="code-comment"># start the Tinoc Language Se
           <img src="/assets/images/tinoc-hero-mark.svg" alt="" width="30" height="30">
           <span>Tinoc</span>
         </a>
-        <p>Meaningful. Accurate. Small. Performance.</p>
       </div>
 
       <ul class="footer-links">
@@ -173,6 +176,6 @@ tinoc lsp               <span class="code-comment"># start the Tinoc Language Se
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=4" defer></script>
+  <script src="/assets/js/site.js?v=6" defer></script>
 </body>
 </html>

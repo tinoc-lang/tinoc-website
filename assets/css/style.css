@@ -7,15 +7,8 @@
 @font-face {
   font-family: "Lexend";
   font-display: swap;
-  font-weight: 400;
+  font-weight: 100 900;
   src: url("/assets/fonts/Lexend.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Lexend";
-  font-display: swap;
-  font-weight: 700;
-  src: url("/assets/fonts/Lexend-700.woff2") format("woff2");
 }
 
 @font-face {
@@ -24,9 +17,8 @@
   src: url("/assets/fonts/Outfit.woff") format("woff");
 }
 
-/* Tinoc Website Stylesheet (v4)
- * Grounded in Gleam (70-75%), Elixir (15%), and Oxc (10-15%).
- * Brand palette: Pine-Slate #141B19, Signal Emerald #10D48B, Pine Jade #0D6E4D.
+/* Tinoc Website Stylesheet (v6)
+ * Palette: Pine-Slate #141B19, Signal Emerald #10D48B, Pine Jade #0D6E4D.
  */
 
 :root {
@@ -34,7 +26,7 @@
   --font-title: "Lexend", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Core dark surfaces (lifted pine-slate so Gleam offset shadows pop cleanly) */
+  /* Core dark surfaces */
   --color-obsidian: #141b19;
   --color-obsidian-band: #101614;
   --color-obsidian-soft: #1b2421;
@@ -44,7 +36,7 @@
   --color-code-bezel: #1d2924;
   --color-code-shadow: #060908;
 
-  /* Light header, closing band, and footer surfaces (warm sage-paper) */
+  /* Light header, closing band, and footer surfaces */
   --color-light-bg: #f6f6f0;
   --color-light-tint: #e7f0e9;
   --color-white: #fefefc;
@@ -53,7 +45,7 @@
   --color-light-border: #d5dfd7;
   --color-button-outline: #7c9186;
 
-  /* Brand accents (used with strict restraint) */
+  /* Brand accents */
   --color-jade: #0d6e4d;
   --color-jade-hover: #09583d;
   --color-emerald: #10d48b;
@@ -64,7 +56,7 @@
   --color-text-subtle: #a3b5ac;
   --color-text-highlight: #ffffff;
 
-  /* Calm syntax highlighting palette (Gleam-inspired, WCAG AA/AAA) */
+  /* Syntax highlighting palette */
   --code-keyword: #ffd596;
   --code-fn: #9ce7ff;
   --code-type: #7af5c6;
@@ -76,7 +68,7 @@
   --code-prompt: #778780;
   --code-success: #7af5c6;
 
-  /* Layout & scale (Gleam 960px + 10px gap system) */
+  /* Layout & scale */
   --width-content: 960px;
   --gutter: 20px;
   --gap-1: 10px;
@@ -89,13 +81,12 @@
   --waves-height: 92px;
   --waves-width: 1200px;
 
-  /* Motion primitives (Elixir easing curves & tight durations) */
+  /* Motion primitives */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 150ms;
   --duration-base: 250ms;
   --duration-slow: 450ms;
-  --duration-reveal: 640ms;
 }
 
 *,
@@ -159,11 +150,9 @@ a:hover {
   color: var(--color-emerald-soft);
 }
 
-/* Oxc crisp focus-visible ring */
 :focus-visible {
   outline: 2px solid var(--color-emerald);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 .sr-only {
@@ -204,7 +193,7 @@ a:hover {
 }
 
 /* ==========================================================================
-   Motion & Reveal System (Elixir double-rAF + IntersectionObserver, no-JS safe)
+   Motion & Reveal System (no-JS safe)
    ========================================================================== */
 
 .js-motion [data-reveal],
@@ -221,10 +210,11 @@ a:hover {
 .js-motion [data-reveal-eager="true"] {
   opacity: 1;
   transform: none;
+  will-change: auto;
 }
 
 /* ==========================================================================
-   Header, Navbar & Hero (Gleam 75% + Elixir quiet release pill + SVG motion)
+   Header, Navbar & Hero
    ========================================================================== */
 
 .page-header {
@@ -327,7 +317,6 @@ a:hover {
   padding-bottom: var(--gap-2);
 }
 
-/* Gleam-style padded container so rotation never clips */
 .hero-mark-wrap {
   flex-shrink: 0;
   width: 220px;
@@ -353,7 +342,6 @@ a:hover {
               fill var(--duration-base) var(--ease-out-quart);
 }
 
-/* Crisp bevel-snap entrance for inline hero mark */
 .js-motion .hero-mark-wrap[data-reveal-eager] .hero-mark__stem {
   opacity: 0;
   transform: translateY(14px);
@@ -385,61 +373,22 @@ a:hover {
 }
 
 .hero-body {
-  max-width: 580px;
+  max-width: 560px;
   text-align: left;
 }
 
-/* Quiet Elixir-style release pill */
-.release-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 14px;
-  margin-bottom: 16px;
-  border-radius: 999px;
-  border: 1px solid var(--color-button-outline);
-  background-color: var(--color-white);
-  color: var(--color-ink-muted);
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  font-variant-numeric: tabular-nums;
-  text-decoration: none;
-  transition: border-color var(--duration-fast) var(--ease-out-quart),
-              color var(--duration-fast) var(--ease-out-quart),
-              transform var(--duration-base) var(--ease-out-quart);
-}
-
-.release-pill:hover {
-  border-color: var(--color-jade);
-  color: var(--color-jade);
-}
-
-.release-pill .arrow {
-  display: inline-block;
-  transition: transform var(--duration-fast) var(--ease-out-quart);
-}
-
-.release-pill:hover .arrow {
-  transform: translateX(2px);
-}
-
 .hero h1 {
-  font-size: 2.28rem;
+  font-size: 2.35rem;
   line-height: 1.24;
   margin: 0;
   color: var(--color-ink);
 }
 
-.hero h1 b,
-.hero h1 strong {
-  font-weight: 700;
-}
-
 .hero-subtitle {
   margin: 6px 0 0;
-  font-size: 1.22rem;
+  font-size: 1.2rem;
   color: var(--color-ink-muted);
-  max-width: 620px;
+  max-width: 600px;
 }
 
 .hero-actions {
@@ -450,19 +399,6 @@ a:hover {
   margin-top: 24px;
 }
 
-.hero-spec {
-  margin: 16px 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-ink-muted);
-}
-
-/* Tactile Elixir button detent + snappier arrow nudge */
 .button {
   display: inline-flex;
   align-items: center;
@@ -477,7 +413,6 @@ a:hover {
   background-color: var(--color-jade);
   border: 2px solid var(--color-jade);
   white-space: nowrap;
-  will-change: transform;
   transition: background-color var(--duration-base) var(--ease-out-quart),
               border-color var(--duration-base) var(--ease-out-quart),
               color var(--duration-base) var(--ease-out-quart),
@@ -517,11 +452,10 @@ a:hover {
 }
 
 .home-waves {
-  --overlap: 4px;
+  --overlap: 5px;
   position: absolute;
   bottom: calc(var(--overlap) * -1);
   left: min(0px, calc((100% - var(--waves-width)) * 0.2));
-  right: 0;
   width: calc(max(100%, var(--waves-width)) + (var(--overlap) * 2));
   height: var(--waves-height);
   pointer-events: none;
@@ -529,7 +463,7 @@ a:hover {
 }
 
 /* ==========================================================================
-   Code Blocks, Filename Bar & Concentric Double-Bezel Inspector
+   Code Blocks, Filename Bar & Code Inspector
    ========================================================================== */
 
 pre {
@@ -540,7 +474,6 @@ pre {
   border-radius: 0.65rem;
   box-shadow: 10px 10px 0 0 var(--color-code-shadow);
   overflow-x: auto;
-  scrollbar-gutter: stable;
   font-family: var(--font-mono);
   font-size: 0.93rem;
   line-height: 1.625;
@@ -566,9 +499,9 @@ li code {
   box-decoration-break: clone;
 }
 
-.check-list li code {
+.code-wrap {
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .page-header p code,
@@ -589,7 +522,6 @@ li code {
 .code-prompt { color: var(--code-prompt); }
 .code-success { color: var(--code-success); }
 
-/* Clean code card with quiet filename bar + Copy button */
 .code-card {
   width: 100%;
   max-width: 100%;
@@ -628,7 +560,6 @@ li code {
   padding: 18px 20px;
 }
 
-/* Elixir-inspired concentric double-bezel inspector (20px outer / 6px pad / 14px inner) */
 .inspector {
   width: 100%;
   max-width: 100%;
@@ -665,6 +596,8 @@ li code {
   min-width: 0;
   max-width: 100%;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
   background-color: var(--color-code-bg);
@@ -697,12 +630,16 @@ li code {
   color: var(--color-text-highlight);
 }
 
+.inspector__btn:focus-visible {
+  outline-offset: -2px;
+  border-radius: 5px;
+}
+
 .inspector__btn[aria-selected="true"] {
   background-color: var(--color-obsidian-soft);
   color: var(--color-emerald-soft);
 }
 
-/* Elixir-style 2px sweeping busy rail during JIT run */
 .inspector__busy {
   position: relative;
   height: 2px;
@@ -747,7 +684,6 @@ li code {
   min-height: 256px;
 }
 
-/* Elixir-style 700ms result arrival color pulse */
 .jit-result {
   color: var(--code-success);
 }
@@ -772,9 +708,10 @@ li code {
   }
 }
 
-/* Quiet copy button */
 .copy-btn {
   flex: 0 0 auto;
+  min-width: 62px;
+  text-align: center;
   padding: 4px 10px;
   border-radius: 6px;
   border: 1px solid var(--color-obsidian-border);
@@ -799,7 +736,7 @@ li code {
 }
 
 /* ==========================================================================
-   Homepage Alternating Pairs (Gleam .home-pair — generous rhythm)
+   Homepage Alternating Pairs
    ========================================================================== */
 
 .home-pair {
@@ -850,7 +787,7 @@ li code {
 }
 
 /* ==========================================================================
-   Tonal Showcase Band (Elixir tabs + Oxc hairline frame & corner ticks)
+   Tonal Showcase Band & Unified Tab Bar
    ========================================================================== */
 
 .showcase-band {
@@ -878,11 +815,10 @@ li code {
   max-width: 640px;
 }
 
-/* Oxc-style tab bar: underline inside scroll container + vertical dividers */
+/* Single unified 1px bottom hairline inside .tab-bar so the 2px emerald underline sits cleanly over it */
 .tab-bar-wrap {
   position: relative;
   border-top: 1px solid var(--color-obsidian-border);
-  border-bottom: 1px solid var(--color-obsidian-border);
   margin-bottom: var(--gap-4);
 }
 
@@ -892,10 +828,13 @@ li code {
   flex-wrap: nowrap;
   overflow-x: auto;
   overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
   scrollbar-width: none;
   -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
   scroll-padding-inline: 16px;
+  box-shadow: inset 0 -1px 0 var(--color-obsidian-border);
 }
 
 .tab-bar::-webkit-scrollbar {
@@ -926,17 +865,32 @@ li code {
   color: var(--color-text-highlight);
 }
 
+.tab-bar__btn:focus-visible {
+  outline-offset: -3px;
+  border-radius: 0;
+}
+
+html:not(.js-motion) .tab-bar__btn[aria-selected="true"] {
+  box-shadow: inset 0 -2px 0 var(--color-emerald);
+}
+
 .tab-bar__underline {
   position: absolute;
   bottom: 0;
   left: 0;
   width: 1px;
   height: 2px;
+  z-index: 1;
   background-color: var(--color-emerald);
   transform-origin: left center;
   pointer-events: none;
   will-change: transform;
   transition: transform var(--duration-base) var(--ease-out-expo);
+}
+
+.tab-bar__underline.is-instant,
+.jump-bar__underline.is-instant {
+  transition: none !important;
 }
 
 @media (min-width: 640px) {
@@ -988,37 +942,42 @@ li code {
   min-width: 0;
 }
 
-/* Oxc-style circled checkmark list (grid aligned so multi-line text never drifts) */
 .check-list {
   list-style: none;
   padding: 0;
   margin: 0;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 12px;
 }
 
 .check-list li {
-  display: grid;
-  grid-template-columns: 18px minmax(0, 1fr);
-  align-items: start;
-  column-gap: 10px;
+  position: relative;
+  padding-left: 28px;
   color: var(--color-text-subtle);
   font-size: 0.98rem;
-  line-height: 1.5;
+  line-height: 1.55;
+}
+
+.check-list li strong {
+  color: var(--color-text-highlight);
+  font-weight: 600;
 }
 
 .check-list li::before {
   content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
   width: 18px;
   height: 18px;
-  margin-top: 0.16em;
   background-color: var(--color-emerald);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='8.25' stroke-opacity='0.48'/%3E%3Cpolyline points='6.5 10.25 9 12.75 13.75 7.5'/%3E%3C/svg%3E") no-repeat center / contain;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='8.25' stroke-opacity='0.48'/%3E%3Cpolyline points='6.5 10.25 9 12.75 13.75 7.5'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 
 /* ==========================================================================
-   Oxc-Style Compiler Pipeline Frame & Horizontal Benchmark Bars
+   Compiler Pipeline Frame & Benchmark Bars
    ========================================================================== */
 
 .pipeline-frame {
@@ -1030,7 +989,6 @@ li code {
   grid-template-columns: 1.1fr 0.9fr;
 }
 
-/* Corner registration ticks (Oxc .wrapper--ticks) */
 .pipeline-frame::before,
 .pipeline-frame::after {
   content: "+";
@@ -1053,15 +1011,6 @@ li code {
 
 .pipeline-col + .pipeline-col {
   border-left: 1px solid var(--color-obsidian-border);
-}
-
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-emerald-soft);
-  margin: 0 0 8px;
 }
 
 .pipeline-col h3 {
@@ -1129,7 +1078,6 @@ li code {
   to { stroke-dashoffset: 0; }
 }
 
-/* Oxc-style horizontal 3-column benchmark bars */
 .bench-list {
   display: grid;
   gap: 16px;
@@ -1209,7 +1157,7 @@ li code {
 }
 
 /* ==========================================================================
-   Sticky Section Jump Bar (Oxc FeatureToolbar for Docs & Install)
+   Sticky Section Jump Bar (Unified Bottom Hairline)
    ========================================================================== */
 
 .jump-bar-wrap {
@@ -1217,8 +1165,9 @@ li code {
   top: 0;
   z-index: 20;
   background-color: rgba(20, 27, 25, 0.94);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--color-obsidian-border);
+  box-shadow: inset 0 -1px 0 var(--color-obsidian-border);
 }
 
 .jump-bar {
@@ -1226,9 +1175,13 @@ li code {
   width: var(--width-content);
   max-width: 100%;
   margin: 0 auto;
-  padding: 0 var(--gutter);
+  padding: 0;
   overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
 .jump-bar::-webkit-scrollbar {
@@ -1240,7 +1193,7 @@ li code {
   flex-wrap: nowrap;
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 var(--gutter);
 }
 
 .jump-bar__list li {
@@ -1264,12 +1217,22 @@ li code {
   color: var(--color-text-highlight);
 }
 
+.jump-bar__list a:focus-visible {
+  outline-offset: -3px;
+  border-radius: 0;
+}
+
+html:not(.js-motion) .jump-bar__list a.is-active {
+  box-shadow: inset 0 -2px 0 var(--color-emerald);
+}
+
 .jump-bar__underline {
   position: absolute;
   bottom: 0;
   left: 0;
   width: 1px;
   height: 2px;
+  z-index: 1;
   background-color: var(--color-emerald);
   transform-origin: left center;
   pointer-events: none;
@@ -1278,23 +1241,28 @@ li code {
 }
 
 /* ==========================================================================
-   Warm Closing Band with Tailored Top Wave (Gleam .home-still-here)
+   Closing Wave, Homepage Closing Band & Subpage Footer Wave
    ========================================================================== */
 
 .closing-wave-wrap {
   position: relative;
   height: 78px;
   margin-top: var(--gap-3);
+  margin-bottom: -1px;
   overflow: hidden;
   background-color: var(--color-obsidian);
 }
 
+.closing-wave-wrap--footer {
+  margin-top: 0;
+}
+
 .closing-wave {
+  --overlap: 5px;
   position: absolute;
-  bottom: -2px;
+  bottom: calc(var(--overlap) * -1);
   left: min(0px, calc((100% - var(--waves-width)) * 0.2));
-  right: 0;
-  width: calc(max(100%, var(--waves-width)) + 8px);
+  width: calc(max(100%, var(--waves-width)) + (var(--overlap) * 2));
   height: 78px;
   pointer-events: none;
   display: block;
@@ -1329,12 +1297,6 @@ li code {
   margin-top: 0;
 }
 
-.home-closing .phase-note {
-  margin-top: 26px;
-  font-size: 0.95rem;
-  color: var(--color-ink-muted);
-}
-
 .home-closing a:not(.button) {
   color: var(--color-jade);
   text-decoration-color: var(--color-jade);
@@ -1361,17 +1323,21 @@ li code {
 }
 
 /* ==========================================================================
-   Subpage Prose, Phase Strip, Community Cards, Changelog Timeline & 404
+   Subpage Prose, Community Cards, Changelog Timeline & 404
    ========================================================================== */
 
 main.page.content {
   padding-top: var(--gap-2);
-  padding-bottom: var(--gap-6);
+  padding-bottom: var(--gap-5);
 }
 
 .page-section {
   scroll-margin-top: 70px;
   margin-bottom: var(--gap-5);
+}
+
+.page-section:last-child {
+  margin-bottom: 0;
 }
 
 .page-section h2 {
@@ -1397,56 +1363,6 @@ main.page.content {
   margin-bottom: 20px;
 }
 
-/* Compact 3-phase progress bar on changelog.html */
-.phase-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border: 1px solid var(--color-obsidian-border);
-  background-color: var(--color-obsidian-band);
-  margin: 22px 0 34px;
-}
-
-.phase-step {
-  padding: 16px 18px;
-  border-right: 1px solid var(--color-obsidian-border);
-}
-
-.phase-step:last-child {
-  border-right: 0;
-}
-
-.phase-step--active {
-  background-color: var(--color-obsidian-soft);
-  border-top: 2px solid var(--color-emerald);
-}
-
-.phase-step__tag {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--color-text-subtle);
-  margin-bottom: 4px;
-}
-
-.phase-step--active .phase-step__tag {
-  color: var(--color-emerald-soft);
-}
-
-.phase-step__title {
-  font-family: var(--font-title);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--color-text-highlight);
-  margin-bottom: 2px;
-}
-
-.phase-step__desc {
-  font-size: 0.88rem;
-  color: var(--color-text-subtle);
-}
-
-/* Simple clean list for docs links */
 .doc-links {
   list-style: none;
   padding: 0;
@@ -1503,7 +1419,6 @@ a:hover .ext-arrow {
   transform: translate(2px, -2px);
 }
 
-/* Gleam-style Community 2-column cards */
 .community-socials {
   list-style: none;
   padding: 0;
@@ -1566,12 +1481,11 @@ a:hover .ext-arrow {
   line-height: 1.45;
 }
 
-/* Gleam-style Roadmap / Changelog vertical timeline */
 .timeline {
   position: relative;
   list-style: none;
   padding: 0 0 0 32px;
-  margin: 24px 0 0;
+  margin: 24px 0 28px;
 }
 
 .timeline::before {
@@ -1586,7 +1500,11 @@ a:hover .ext-arrow {
 
 .timeline-item {
   position: relative;
-  margin-bottom: 38px;
+  margin-bottom: 36px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
 }
 
 .timeline-item::before {
@@ -1608,29 +1526,28 @@ a:hover .ext-arrow {
 }
 
 .timeline-item h3 {
-  margin: 0 0 4px;
+  margin: 0 0 12px;
   font-size: 1.4rem;
   font-weight: 700;
   color: var(--color-text-highlight);
 }
 
-.timeline-meta {
-  font-family: var(--font-mono);
-  font-size: 0.88rem;
-  color: var(--color-text-subtle);
-  margin-bottom: 12px;
-}
-
 .timeline-item ul {
   margin: 0;
   padding-left: 20px;
+  list-style-type: disc;
   color: var(--color-text-main);
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 8px;
 }
 
+.timeline-item ul li::marker {
+  color: var(--color-emerald);
+}
+
 /* ==========================================================================
-   Clean Light Footer (Gleam .footer)
+   Clean Light Footer
    ========================================================================== */
 
 .footer {
@@ -1639,6 +1556,10 @@ a:hover .ext-arrow {
   font-family: var(--font-title);
   padding: var(--gap-4) 0;
   border-top: 1px solid var(--color-light-border);
+}
+
+.closing-wave-wrap--footer + .footer {
+  border-top: 0;
 }
 
 .footer .content {
@@ -1652,13 +1573,6 @@ a:hover .ext-arrow {
 
 .footer-brand {
   flex: 1 1 180px;
-}
-
-.footer-brand p {
-  margin-top: 8px;
-  font-family: var(--font-normal);
-  font-size: 0.95rem;
-  color: var(--color-ink-muted);
 }
 
 .footer-links {
@@ -1697,7 +1611,7 @@ a:hover .ext-arrow {
 }
 
 /* ==========================================================================
-   Responsive Adjustments (Gleam 960px + Mobile 320px-640px)
+   Responsive Adjustments
    ========================================================================== */
 
 @media (max-width: 959px) {
@@ -1712,7 +1626,6 @@ a:hover .ext-arrow {
     gap: 18px;
   }
 
-  /* Match Gleam: hide duplicate hero mascot on <= 959px so wave + intro sit above the fold */
   .hero-mark-wrap {
     display: none;
   }
@@ -1745,8 +1658,7 @@ a:hover .ext-arrow {
     line-height: 1.22;
   }
 
-  .hero-actions,
-  .hero-spec {
+  .hero-actions {
     justify-content: flex-start;
   }
 
@@ -1787,27 +1699,13 @@ a:hover .ext-arrow {
     border-left: 0;
     border-top: 1px solid var(--color-obsidian-border);
   }
-
-  .phase-strip {
-    grid-template-columns: 1fr;
-  }
-
-  .phase-step {
-    border-right: 0;
-    border-bottom: 1px solid var(--color-obsidian-border);
-  }
-
-  .phase-step:last-child {
-    border-bottom: 0;
-  }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   :root {
     --gutter: 16px;
   }
 
-  /* Zero-orphan single-row navbar down to 320px */
   .navbar .content {
     padding-left: 12px;
     padding-right: 12px;
@@ -1831,12 +1729,6 @@ a:hover .ext-arrow {
     padding-bottom: calc(var(--waves-height) + 6px);
   }
 
-  .release-pill {
-    margin-bottom: 12px;
-    font-size: 0.78rem;
-    padding: 4px 12px;
-  }
-
   .hero h1 {
     font-size: 1.72rem;
   }
@@ -1851,9 +1743,10 @@ a:hover .ext-arrow {
     padding: 9px 18px;
   }
 
-  .hero-spec {
-    margin-top: 14px;
-    font-size: 0.76rem;
+  p code,
+  li code {
+    white-space: normal;
+    overflow-wrap: break-word;
   }
 
   .home-pair {
@@ -1866,7 +1759,6 @@ a:hover .ext-arrow {
     padding-top: 10px;
   }
 
-  /* Consistent inset rounded code cards & inspector on mobile */
   .code-card {
     box-shadow: 6px 6px 0 0 var(--color-code-shadow);
   }
@@ -1892,6 +1784,7 @@ a:hover .ext-arrow {
   }
 
   .copy-btn {
+    min-width: 54px;
     font-size: 0.72rem;
     padding: 4px 8px;
   }
@@ -1926,29 +1819,37 @@ a:hover .ext-arrow {
     height: 54px;
   }
 
-  /* Clean Gleam-inspired mobile footer: logo top, single-col links left, meta right */
   .footer .content {
-    gap: 24px 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
   }
 
-  .footer-brand {
-    flex: 1 0 100%;
+  .footer-brand,
+  .footer-links,
+  .footer-meta {
+    flex: none;
+    width: 100%;
   }
 
   .footer-links {
-    flex: 1 1 auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+  }
+
+  .footer-meta {
+    text-align: left;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-light-border);
+  }
+}
+
+@media (max-width: 479px) {
+  .footer-links {
     grid-template-columns: 1fr;
     gap: 10px;
   }
 
-  .footer-meta {
-    flex: 0 0 auto;
-    text-align: right;
-  }
-}
-
-/* Narrow phones (< 480px): keep benchmark track wide and crisp */
-@media (max-width: 479px) {
   .bench-row {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
@@ -1962,8 +1863,18 @@ a:hover .ext-arrow {
   .bench-track { grid-area: track; height: 14px; }
 }
 
+@media (max-width: 360px) {
+  .navbar {
+    font-size: 0.82rem;
+  }
+
+  .nav-links {
+    gap: 8px;
+  }
+}
+
 /* ==========================================================================
-   Reduced Motion Accessibility (Elixir pattern: zero spatial motion, keep state cue)
+   Reduced Motion Accessibility
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Install | Tinoc programming language</title>
-  <meta name="description" content="Install Tinoc beta-v1.0-p1 on Linux, macOS, Termux, or Windows, or build it from source with a single C compiler.">
+  <meta name="description" content="Install Tinoc beta-v1.0-p1 on Linux, macOS, Termux, or Windows, or build it from source with a C compiler.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Install | Tinoc programming language">
-  <meta property="og:description" content="Install Tinoc beta-v1.0-p1 on Linux, macOS, Termux, or Windows, or build it from source with a single C compiler.">
+  <meta property="og:description" content="Install Tinoc beta-v1.0-p1 on Linux, macOS, Termux, or Windows, or build it from source with a C compiler.">
   <meta property="og:image" content="/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script>document.documentElement.classList.add("js-motion");</script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=4">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -40,9 +40,9 @@
     <header class="hero hero--subpage">
       <div class="content">
         <h1 data-reveal-eager style="--i:0">Install Tinoc</h1>
-        <p class="hero-subtitle" data-reveal-eager style="--i:1">Get <code>beta-v1.0-p1</code> running in under a minute on Linux, macOS, Termux, or Windows.</p>
+        <p class="hero-subtitle" data-reveal-eager style="--i:1">Linux, macOS, Termux, and Windows.</p>
       </div>
-      <img class="home-waves" src="/assets/images/waves.svg?v=4" alt="" aria-hidden="true">
+      <img class="home-waves" src="/assets/images/waves.svg?v=6" alt="" aria-hidden="true">
     </header>
   </div>
 
@@ -62,7 +62,7 @@
     <section id="quick-install" class="page-section" data-reveal>
       <h2>Quick install</h2>
       <p>
-        The install script downloads the latest pre-built release into <code>~/.tinoc</code>, checks the SHA-256 hash, and adds <code>tinoc</code> to your <code>PATH</code>.
+        The install script downloads the latest release into <code>~/.tinoc</code>, checks the SHA-256 hash, and adds <code>tinoc</code> to your <code>PATH</code>.
       </p>
 
       <h3>Linux, macOS, or Termux</h3>
@@ -74,13 +74,13 @@
         <pre><code><span class="code-prompt">$</span> curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh</code></pre>
       </div>
 
-      <p>You can also pass flags to install a specific release, configure Helix, check for updates, or uninstall:</p>
+      <p>You can also pass flags to install a specific version, set up Helix, check for updates, or uninstall:</p>
       <div class="code-card">
         <div class="code-card__bar">
-          <span class="code-card__file">sh &middot; optional flags</span>
+          <span class="code-card__file">sh (options)</span>
           <button class="copy-btn" type="button" aria-label="Copy Helix install command" data-copy="curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh -s -- --version beta-v1.0-p1 --helix">Copy</button>
         </div>
-        <pre><code><span class="code-comment"># Install beta-v1.0-p1 and configure Helix (LSP + formatting)</span>
+        <pre><code><span class="code-comment"># Install beta-v1.0-p1 and set up Helix (LSP + formatting)</span>
 <span class="code-prompt">$</span> curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh -s -- --version beta-v1.0-p1 --helix
 
 <span class="code-comment"># Check for updates or uninstall</span>
@@ -101,7 +101,7 @@
     <section id="from-source" class="page-section" data-reveal>
       <h2>Build from source</h2>
       <p>
-        The compiler has zero external dependencies, so you only need Git and a C compiler (<code>clang</code> or <code>gcc</code>).
+        The compiler needs no external libraries, so you only need Git and a C compiler (<code>clang</code> or <code>gcc</code>) to build it.
       </p>
       <div class="code-card">
         <div class="code-card__bar">
@@ -118,9 +118,9 @@
     </section>
 
     <section id="verify" class="page-section" data-reveal>
-      <h2>Verify your setup</h2>
+      <h2>Check your setup</h2>
       <p>
-        Open a new terminal and check the installed version, then create and run your first project.
+        Open a new terminal, check the version, and run your first project.
       </p>
       <div class="code-card">
         <div class="code-card__bar">
@@ -143,10 +143,14 @@ tinoc beta-v1.0-p1
       </p>
       <ul class="check-list">
         <li><strong>Helix:</strong> pass <code>--helix</code> to <code>install.sh</code> or <code>-Helix</code> to <code>install.ps1</code> to set up LSP, formatting, and <code>.tncc</code> support automatically.</li>
-        <li><strong>Neovim, Zed, and other editors:</strong> set your LSP config to run <code>tinoc lsp</code> and use <a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc</a> for syntax highlighting.</li>
+        <li><strong>Neovim, Zed, and other editors:</strong> point your LSP config to <code>tinoc lsp</code> and use <a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc</a> for syntax highlighting.</li>
       </ul>
     </section>
   </main>
+
+  <div class="closing-wave-wrap closing-wave-wrap--footer" aria-hidden="true">
+    <img class="closing-wave" src="/assets/images/waves-footer.svg?v=6" alt="">
+  </div>
 
   <footer class="footer">
     <div class="content">
@@ -155,7 +159,6 @@ tinoc beta-v1.0-p1
           <img src="/assets/images/tinoc-hero-mark.svg" alt="" width="30" height="30">
           <span>Tinoc</span>
         </a>
-        <p>Meaningful. Accurate. Small. Performance.</p>
       </div>
 
       <ul class="footer-links">
@@ -176,6 +179,6 @@ tinoc beta-v1.0-p1
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=4" defer></script>
+  <script src="/assets/js/site.js?v=6" defer></script>
 </body>
 </html>
