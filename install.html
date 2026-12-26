@@ -5,11 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Install | Tinoc programming language</title>
   <meta name="description" content="Install Tinoc beta-v1.0-p1 on Linux, macOS, Termux, or Windows, or build it from source with a single C compiler.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Install | Tinoc programming language">
+  <meta property="og:description" content="Install Tinoc beta-v1.0-p1 on Linux, macOS, Termux, or Windows, or build it from source with a single C compiler.">
+  <meta property="og:image" content="/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <script>document.documentElement.classList.add("js-motion");</script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,10 +39,10 @@
 
     <header class="hero hero--subpage">
       <div class="content">
-        <h1>Install Tinoc</h1>
-        <p class="hero-subtitle">Get <code>beta-v1.0-p1</code> running in under a minute on Linux, macOS, Termux, or Windows.</p>
+        <h1 data-reveal-eager style="--i:0">Install Tinoc</h1>
+        <p class="hero-subtitle" data-reveal-eager style="--i:1">Get <code>beta-v1.0-p1</code> running in under a minute on Linux, macOS, Termux, or Windows.</p>
       </div>
-      <img class="home-waves" src="/assets/images/waves.svg" alt="" aria-hidden="true">
+      <img class="home-waves" src="/assets/images/waves.svg?v=4" alt="" aria-hidden="true">
     </header>
   </div>
 
@@ -53,40 +59,55 @@
   </nav>
 
   <main id="main" class="page content">
-    <section id="quick-install" class="page-section">
+    <section id="quick-install" class="page-section" data-reveal>
       <h2>Quick install</h2>
       <p>
         The install script downloads the latest pre-built release into <code>~/.tinoc</code>, checks the SHA-256 hash, and adds <code>tinoc</code> to your <code>PATH</code>.
       </p>
 
       <h3>Linux, macOS, or Termux</h3>
-      <div class="code-wrap">
-        <button class="copy-btn" type="button" aria-label="Copy Linux, macOS, or Termux install command" data-copy="curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh">Copy</button>
+      <div class="code-card">
+        <div class="code-card__bar">
+          <span class="code-card__file">sh</span>
+          <button class="copy-btn" type="button" aria-label="Copy Linux, macOS, or Termux install command" data-copy="curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh">Copy</button>
+        </div>
         <pre><code><span class="code-prompt">$</span> curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh</code></pre>
       </div>
 
       <p>You can also pass flags to install a specific release, configure Helix, check for updates, or uninstall:</p>
-      <pre><code><span class="code-comment"># Install beta-v1.0-p1 and configure Helix (LSP + formatting)</span>
+      <div class="code-card">
+        <div class="code-card__bar">
+          <span class="code-card__file">sh &middot; optional flags</span>
+          <button class="copy-btn" type="button" aria-label="Copy Helix install command" data-copy="curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh -s -- --version beta-v1.0-p1 --helix">Copy</button>
+        </div>
+        <pre><code><span class="code-comment"># Install beta-v1.0-p1 and configure Helix (LSP + formatting)</span>
 <span class="code-prompt">$</span> curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh -s -- --version beta-v1.0-p1 --helix
 
 <span class="code-comment"># Check for updates or uninstall</span>
 <span class="code-prompt">$</span> curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh -s -- --check
 <span class="code-prompt">$</span> curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh -s -- --uninstall</code></pre>
+      </div>
 
       <h3>Windows (PowerShell)</h3>
-      <div class="code-wrap">
-        <button class="copy-btn" type="button" aria-label="Copy Windows PowerShell install command" data-copy="irm https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.ps1 | iex">Copy</button>
+      <div class="code-card">
+        <div class="code-card__bar">
+          <span class="code-card__file">PowerShell</span>
+          <button class="copy-btn" type="button" aria-label="Copy Windows PowerShell install command" data-copy="irm https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.ps1 | iex">Copy</button>
+        </div>
         <pre><code><span class="code-prompt">PS&gt;</span> irm https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.ps1 | iex</code></pre>
       </div>
     </section>
 
-    <section id="from-source" class="page-section">
+    <section id="from-source" class="page-section" data-reveal>
       <h2>Build from source</h2>
       <p>
         The compiler has zero external dependencies, so you only need Git and a C compiler (<code>clang</code> or <code>gcc</code>).
       </p>
-      <div class="code-wrap">
-        <button class="copy-btn" type="button" aria-label="Copy build from source commands" data-copy="git clone https://github.com/tinoc-lang/tinoc.git && cd tinoc && ./install.sh">Copy</button>
+      <div class="code-card">
+        <div class="code-card__bar">
+          <span class="code-card__file">sh</span>
+          <button class="copy-btn" type="button" aria-label="Copy build from source commands" data-copy="git clone https://github.com/tinoc-lang/tinoc.git && cd tinoc && ./install.sh">Copy</button>
+        </div>
         <pre><code><span class="code-prompt">$</span> git clone https://github.com/tinoc-lang/tinoc.git
 <span class="code-prompt">$</span> cd tinoc
 <span class="code-prompt">$</span> ./install.sh</code></pre>
@@ -96,20 +117,26 @@
       </p>
     </section>
 
-    <section id="verify" class="page-section">
+    <section id="verify" class="page-section" data-reveal>
       <h2>Verify your setup</h2>
       <p>
         Open a new terminal and check the installed version, then create and run your first project.
       </p>
-      <pre><code><span class="code-prompt">$</span> tinoc --version
+      <div class="code-card">
+        <div class="code-card__bar">
+          <span class="code-card__file">terminal</span>
+          <button class="copy-btn" type="button" aria-label="Copy verify commands" data-copy="tinoc --version && tinoc new hello && cd hello && tinoc run">Copy</button>
+        </div>
+        <pre><code><span class="code-prompt">$</span> tinoc --version
 tinoc beta-v1.0-p1
 
 <span class="code-prompt">$</span> tinoc new hello
 <span class="code-prompt">$</span> cd hello
 <span class="code-prompt">$</span> tinoc run</code></pre>
+      </div>
     </section>
 
-    <section id="editors" class="page-section">
+    <section id="editors" class="page-section" data-reveal>
       <h2>Editor support</h2>
       <p>
         Tinoc comes with a built-in language server (<code>tinoc lsp</code>) and an official Tree-sitter grammar for syntax highlighting.
@@ -149,6 +176,6 @@ tinoc beta-v1.0-p1
     </div>
   </footer>
 
-  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/site.js?v=4" defer></script>
 </body>
 </html>

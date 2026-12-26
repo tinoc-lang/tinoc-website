@@ -5,11 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Changelog &amp; Roadmap | Tinoc programming language</title>
   <meta name="description" content="Current beta-v1.0-p1 release notes and the roadmap for Tinoc p2 and p3.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Changelog &amp; Roadmap | Tinoc programming language">
+  <meta property="og:description" content="Current beta-v1.0-p1 release notes and the roadmap for Tinoc p2 and p3.">
+  <meta property="og:image" content="/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <script>document.documentElement.classList.add("js-motion");</script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,24 +39,42 @@
 
     <header class="hero hero--subpage">
       <div class="content">
-        <h1>Changelog &amp; Roadmap</h1>
-        <p class="hero-subtitle">Where Tinoc is right now, and what is planned for the next phases.</p>
+        <h1 data-reveal-eager style="--i:0">Changelog &amp; Roadmap</h1>
+        <p class="hero-subtitle" data-reveal-eager style="--i:1">Where Tinoc is right now, and what is planned for the next phases.</p>
       </div>
-      <img class="home-waves" src="/assets/images/waves.svg" alt="" aria-hidden="true">
+      <img class="home-waves" src="/assets/images/waves.svg?v=4" alt="" aria-hidden="true">
     </header>
   </div>
 
   <main id="main" class="page content">
-    <section class="page-section">
+    <section class="page-section" data-reveal>
       <h2>Release timeline</h2>
       <p>
         Tinoc is built in three clear phases. Right now, <code>p1</code> is live and usable, and we keep what works today clearly separate from what is still planned.
       </p>
 
+      <div class="phase-strip" aria-label="Tinoc three-phase roadmap">
+        <div class="phase-step phase-step--active">
+          <div class="phase-step__tag">Phase 1 &middot; Live now</div>
+          <div class="phase-step__title">beta-v1.0-p1</div>
+          <div class="phase-step__desc">Procedural Programming in C</div>
+        </div>
+        <div class="phase-step">
+          <div class="phase-step__tag">Phase 2 &middot; Planned</div>
+          <div class="phase-step__title">p2</div>
+          <div class="phase-step__desc">Self-hosted Tinoc compiler</div>
+        </div>
+        <div class="phase-step">
+          <div class="phase-step__tag">Phase 3 &middot; Planned later</div>
+          <div class="phase-step__title">p3</div>
+          <div class="phase-step__desc">Data-Driven Procedural (DDPP)</div>
+        </div>
+      </div>
+
       <ul class="timeline">
         <li class="timeline-item timeline-item--current">
           <h3>beta-v1.0-p1 — Current release</h3>
-          <div class="timeline-meta">Phase 1 · Procedural Programming · Zero-dependency C compiler</div>
+          <div class="timeline-meta">Phase 1 &middot; Procedural Programming &middot; Zero-dependency C compiler</div>
           <ul>
             <li>Unity-build compiler written in C with zero external dependencies.</li>
             <li>Emits clean C11 code (with optional <code>--c23</code>) for <code>clang</code>, <code>gcc</code>, and <code>tcc</code>, plus built-in <code>libtcc</code> JIT execution for <code>tinoc run</code>.</li>
@@ -64,7 +88,7 @@
 
         <li class="timeline-item">
           <h3>Phase 2 (p2) — Planned</h3>
-          <div class="timeline-meta">Procedural Programming · Self-hosted compiler</div>
+          <div class="timeline-meta">Procedural Programming &middot; Self-hosted compiler</div>
           <ul>
             <li>Rewriting and self-hosting the Tinoc compiler in Tinoc itself.</li>
             <li>Making the procedural language rules, error messages, and standard library more reliable.</li>
@@ -116,6 +140,6 @@
     </div>
   </footer>
 
-  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/site.js?v=4" defer></script>
 </body>
 </html>

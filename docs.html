@@ -5,11 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Documentation | Tinoc programming language</title>
   <meta name="description" content="Learn Tinoc with the 43-chapter Tinoc Book, compiler CLI reference, standard library overview, and editor setup.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Documentation | Tinoc programming language">
+  <meta property="og:description" content="Learn Tinoc with the 43-chapter Tinoc Book, compiler CLI reference, standard library overview, and editor setup.">
+  <meta property="og:image" content="/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <script>document.documentElement.classList.add("js-motion");</script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,10 +39,10 @@
 
     <header class="hero hero--subpage">
       <div class="content">
-        <h1>Documentation</h1>
-        <p class="hero-subtitle">Everything you need to learn Tinoc, use the CLI, and explore the standard library.</p>
+        <h1 data-reveal-eager style="--i:0">Documentation</h1>
+        <p class="hero-subtitle" data-reveal-eager style="--i:1">Everything you need to learn Tinoc, use the CLI, and explore the standard library.</p>
       </div>
-      <img class="home-waves" src="/assets/images/waves.svg" alt="" aria-hidden="true">
+      <img class="home-waves" src="/assets/images/waves.svg?v=4" alt="" aria-hidden="true">
     </header>
   </div>
 
@@ -53,7 +59,7 @@
   </nav>
 
   <main id="main" class="page content">
-    <section id="book" class="page-section">
+    <section id="book" class="page-section" data-reveal>
       <h2>The Tinoc Book</h2>
       <p>
         The best place to start is the official <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Tinoc Book</a>. It has 43 chapters and 4 appendices covering variables, structs, pointers, explicit allocators, C interop, and project layout.
@@ -61,31 +67,36 @@
       <ul class="doc-links">
         <li>
           <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">
-            <h3>Read the Book online</h3>
+            <h3><span>Read the Book online</span><span class="ext-arrow" aria-hidden="true">&#8599;</span></h3>
             <p>Start from Chapter 1 and work through tested beta-v1.0-p1 examples.</p>
           </a>
         </li>
         <li>
           <a href="https://github.com/tinoc-lang/tinoc_book" target="_blank" rel="noopener noreferrer">
-            <h3>Book source on GitHub</h3>
+            <h3><span>Book source on GitHub</span><span class="ext-arrow" aria-hidden="true">&#8599;</span></h3>
             <p>Browse all 43 chapters, appendices, and 121 runnable .tnc examples.</p>
           </a>
         </li>
         <li>
           <a href="https://github.com/tinoc-lang/tinoc/tree/main/examples" target="_blank" rel="noopener noreferrer">
-            <h3>Compiler examples</h3>
+            <h3><span>Compiler examples</span><span class="ext-arrow" aria-hidden="true">&#8599;</span></h3>
             <p>See real examples for C interop, allocators, file I/O, and strings.</p>
           </a>
         </li>
       </ul>
     </section>
 
-    <section id="cli" class="page-section">
+    <section id="cli" class="page-section" data-reveal>
       <h2>Compiler CLI</h2>
       <p>
         Every day-to-day command lives inside the single <code>tinoc</code> binary. It automatically finds <code>tinoc.tncc</code> upward from your current directory.
       </p>
-      <pre><code>tinoc new &lt;name&gt;        <span class="code-comment"># create a new Tinoc project</span>
+      <div class="code-card">
+        <div class="code-card__bar">
+          <span class="code-card__file">tinoc --help</span>
+          <button class="copy-btn" type="button" data-copy-code aria-label="Copy CLI command summary">Copy</button>
+        </div>
+        <pre><code>tinoc new &lt;name&gt;        <span class="code-comment"># create a new Tinoc project</span>
 tinoc init              <span class="code-comment"># add tinoc.tncc to the current directory</span>
 tinoc run [file]        <span class="code-comment"># build or JIT-run with libtcc</span>
 tinoc build --release   <span class="code-comment"># compile an optimized native binary (-O2)</span>
@@ -94,10 +105,12 @@ tinoc emit [file]       <span class="code-comment"># emit generated C11 (or --c2
 tinoc test [path]       <span class="code-comment"># run #test procedures</span>
 tinoc fmt [paths]       <span class="code-comment"># format .tnc files (--check for CI)</span>
 tinoc pkg &lt;subcmd&gt;      <span class="code-comment"># manage git dependencies (add|remove|update|sync|list)</span>
+tinoc target            <span class="code-comment"># list or configure cross-compilation targets</span>
 tinoc lsp               <span class="code-comment"># start the Tinoc Language Server over stdio</span></code></pre>
+      </div>
     </section>
 
-    <section id="std" class="page-section">
+    <section id="std" class="page-section" data-reveal>
       <h2>Standard library</h2>
       <p>
         Tinoc comes with a full <code>std</code> library written in Tinoc. It uses explicit allocators everywhere, so nothing allocates memory in secret.
@@ -110,7 +123,7 @@ tinoc lsp               <span class="code-comment"># start the Tinoc Language Se
       </ul>
     </section>
 
-    <section id="tooling" class="page-section">
+    <section id="tooling" class="page-section" data-reveal>
       <h2>Editor &amp; C backend tooling</h2>
       <p>
         By default, <code>tinoc run</code> uses the built-in <code>libtcc</code> JIT for fast feedback, and <code>tinoc build</code> emits portable C11 for <code>clang</code>, <code>gcc</code>, or <code>tcc</code>. You can also pass <code>--emit-header</code> to generate a C11 <code>.h</code> file for your <code>#export</code> procedures.
@@ -118,13 +131,13 @@ tinoc lsp               <span class="code-comment"># start the Tinoc Language Se
       <ul class="doc-links">
         <li>
           <a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">
-            <h3>tree-sitter-tinoc</h3>
+            <h3><span>tree-sitter-tinoc</span><span class="ext-arrow" aria-hidden="true">&#8599;</span></h3>
             <p>Official Tree-sitter grammar for Helix, Neovim, Zed, and other editors.</p>
           </a>
         </li>
         <li>
           <a href="/install.html#editors">
-            <h3>Editor setup guide</h3>
+            <h3><span>Editor setup guide</span><span class="ext-arrow" aria-hidden="true">&rarr;</span></h3>
             <p>Set up tinoc lsp and automatic formatting in your editor.</p>
           </a>
         </li>
@@ -160,6 +173,6 @@ tinoc lsp               <span class="code-comment"># start the Tinoc Language Se
     </div>
   </footer>
 
-  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/site.js?v=4" defer></script>
 </body>
 </html>
