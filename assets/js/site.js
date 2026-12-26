@@ -1,15 +1,30 @@
-/* Tinoc Website (v6) - minimal vanilla JS
- * 1. Double-rAF eager reveals + IntersectionObserver scroll reveals
- * 2. Tabbed code showcase with subpixel-accurate indicator & mobile auto-centering
- * 3. Tinoc <-> C11 <-> libtcc JIT inspector
- * 4. Sticky section jump bar with click-lock & rAF-throttled resize
- * 5. Universal click-to-copy (strips shell prompts & manages aria-live safely)
+/* Tinoc Website (v7) - minimal vanilla JS
+ * 1. Double-rAF eager reveals + IntersectionObserver scroll reveals (with ready flag)
+ * 2. Scroll-edge fade cue updater for overflowing mobile bars & SVG diagrams
+ * 3. Tabbed code showcase (indicator outside role="tablist", ResizeObserver, scroll sync)
+ * 4. Tinoc <-> C11 <-> libtcc JIT inspector (resize + fonts.ready re-centering)
+ * 5. Sticky section jump bar (scrollend click-lock resync, scrollY > 0 near-bottom guard)
+ * 6. Universal click-to-copy (aria-live status, prompt stripping)
  */
 (function () {
   "use strict";
 
-  var prefersReducedMotion =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.__tinocReady = true;
+
+  var motionQuery = window.matchMedia
+    ? window.matchMedia("(prefers-reduced-motion: reduce)")
+    : null;
+  var prefersReducedMotion = motionQuery ? motionQuery.matches : false;
+  if (motionQuery) {
+    var onMotionChange = function (e) {
+      prefersReducedMotion = e.matches;
+    };
+    if (motionQuery.addEventListener) {
+      motionQuery.addEventListener("change", onMotionChange);
+    } else if (motionQuery.addListener) {
+      motionQuery.addListener(onMotionChange);
+    }
+  }
 
   // 1. Eager hero reveals (double-rAF) + below-the-fold IntersectionObserver
   var eagerEls = document.querySelectorAll("[data-reveal-eager]");
@@ -55,8 +70,43 @@
     }
   }
 
-  // Helper: subpixel-accurate compositor indicator accounting for scrollLeft and left border dividers
-  function placeIndicator(indicator, target, instant) {
+  // 2. Horizontal scroll-edge fade cues
+  function updateFadeCues(el) {
+    if (!el) return;
+    var maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll <= 1) {
+      el.classList.remove("is-overflow-start", "is-overflow-end");
+      return;
+    }
+    el.classList.toggle("is-overflow-start", el.scrollLeft > 2);
+    el.classList.toggle("is-overflow-end", el.scrollLeft < maxScroll - 2);
+  }
+
+  function observeScroller(el) {
+    if (!el) return;
+    var raf = null;
+    var schedule = function () {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = null;
+        updateFadeCues(el);
+      });
+    };
+    el.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(schedule).observe(el);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(schedule);
+    }
+    updateFadeCues(el);
+  }
+
+  document.querySelectorAll(".pipeline-scroll").forEach(observeScroller);
+
+  // Helper: subpixel-accurate compositor indicator relative to offsetParent
+  function placeIndicator(indicator, target, scrollContainer, instant) {
     if (!indicator || !target) return;
     var parent = indicator.offsetParent;
     if (!parent) return;
@@ -64,7 +114,8 @@
     var pRect = parent.getBoundingClientRect();
     var tRect = target.getBoundingClientRect();
     var borderLeft = parseFloat(window.getComputedStyle(target).borderLeftWidth) || 0;
-    var left = tRect.left - pRect.left + parent.scrollLeft + borderLeft;
+    var scrollOffset = parent === scrollContainer ? parent.scrollLeft : 0;
+    var left = tRect.left - pRect.left + scrollOffset + borderLeft;
     var width = Math.max(1, tRect.width - borderLeft);
 
     if (instant) {
@@ -72,6 +123,7 @@
     }
     indicator.style.transform =
       "translateX(" + left.toFixed(2) + "px) scaleX(" + width.toFixed(2) + ")";
+    indicator.classList.add("is-ready");
     if (instant) {
       void indicator.offsetWidth;
       indicator.classList.remove("is-instant");
@@ -81,7 +133,7 @@
   // Helper: smooth horizontal auto-centering on overflowing bars (ignores < 4px jitter)
   function centerInScroll(container, target, instant) {
     if (!container || !target) return;
-    if (container.scrollWidth <= container.clientWidth) return;
+    if (container.scrollWidth <= container.clientWidth + 1) return;
 
     var cRect = container.getBoundingClientRect();
     var tRect = target.getBoundingClientRect();
@@ -97,9 +149,9 @@
     });
   }
 
-  // 2. Tabbed code showcase
+  // 3. Tabbed code showcase
   document.querySelectorAll("[data-tabs]").forEach(function (root) {
-    var tabBar = root.querySelector(".tab-bar");
+    var tabScroll = root.querySelector(".tab-bar-scroll") || root.querySelector(".tab-bar");
     var buttons = Array.prototype.slice.call(
       root.querySelectorAll('.tab-bar [role="tab"]')
     );
@@ -107,9 +159,11 @@
       root.querySelectorAll(':scope > [role="tabpanel"]')
     );
     var underline = root.querySelector(".tab-bar__underline");
+    var activeIdx = 0;
 
     function selectTab(index, opts) {
       var instant = Boolean(opts && opts.instant);
+      activeIdx = index;
       buttons.forEach(function (btn, i) {
         var active = i === index;
         btn.setAttribute("aria-selected", active ? "true" : "false");
@@ -118,10 +172,11 @@
           panels[i].hidden = !active;
         }
         if (active) {
-          placeIndicator(underline, btn, instant);
-          centerInScroll(tabBar, btn, instant);
+          placeIndicator(underline, btn, tabScroll, instant);
+          centerInScroll(tabScroll, btn, instant);
         }
       });
+      updateFadeCues(tabScroll);
     }
 
     buttons.forEach(function (btn, idx) {
@@ -142,18 +197,32 @@
       });
     });
 
+    function syncActiveInstant() {
+      var current = buttons[activeIdx] || buttons[0];
+      if (!current) return;
+      placeIndicator(underline, current, tabScroll, true);
+      updateFadeCues(tabScroll);
+    }
+
+    if (tabScroll) {
+      observeScroller(tabScroll);
+      if ("ResizeObserver" in window) {
+        var tabRO = new ResizeObserver(function () {
+          syncActiveInstant();
+        });
+        tabRO.observe(tabScroll);
+        buttons.forEach(function (b) {
+          tabRO.observe(b);
+        });
+      }
+    }
+
     var initial = buttons.findIndex(function (b) {
       return b.getAttribute("aria-selected") === "true";
     });
     selectTab(initial >= 0 ? initial : 0, { instant: true });
 
     var resizeRaf = null;
-    function syncActiveInstant() {
-      var current = root.querySelector('.tab-bar [role="tab"][aria-selected="true"]');
-      placeIndicator(underline, current, true);
-      centerInScroll(tabBar, current, true);
-    }
-
     window.addEventListener("resize", function () {
       if (resizeRaf) return;
       resizeRaf = requestAnimationFrame(function () {
@@ -162,17 +231,33 @@
       });
     });
 
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(syncActiveInstant);
+    window.addEventListener("load", syncActiveInstant);
+    if (document.fonts) {
+      if (document.fonts.ready) {
+        document.fonts.ready.then(syncActiveInstant);
+      }
+      if (document.fonts.addEventListener) {
+        document.fonts.addEventListener("loadingdone", syncActiveInstant);
+      }
     }
   });
 
-  // 3. Tinoc <-> C11 <-> JIT inspector
+  // 4. Tinoc <-> C11 <-> JIT inspector
   document.querySelectorAll("[data-inspector]").forEach(function (box) {
     var modesWrap = box.querySelector(".inspector__modes");
     var modeBtns = Array.prototype.slice.call(box.querySelectorAll("[data-mode]"));
     var panes = Array.prototype.slice.call(box.querySelectorAll("[data-pane]"));
     var runTimer = null;
+
+    observeScroller(modesWrap);
+
+    function getActiveModeBtn() {
+      return (
+        modeBtns.find(function (b) {
+          return b.getAttribute("aria-selected") === "true";
+        }) || modeBtns[0]
+      );
+    }
 
     function setMode(mode) {
       clearTimeout(runTimer);
@@ -188,6 +273,7 @@
       if (activeBtn) {
         centerInScroll(modesWrap, activeBtn, false);
       }
+      updateFadeCues(modesWrap);
 
       panes.forEach(function (pane) {
         var active = pane.getAttribute("data-pane") === mode;
@@ -222,9 +308,19 @@
         }
       });
     });
+
+    var syncModes = function () {
+      var cur = getActiveModeBtn();
+      if (cur) centerInScroll(modesWrap, cur, true);
+      updateFadeCues(modesWrap);
+    };
+    window.addEventListener("resize", syncModes);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncModes);
+    }
   });
 
-  // 4. Sticky section jump bar
+  // 5. Sticky section jump bar
   var jumpBar = document.querySelector("[data-jump-bar]");
   if (jumpBar) {
     var links = Array.prototype.slice.call(jumpBar.querySelectorAll("a[href^='#']"));
@@ -241,6 +337,8 @@
     var clickLockTimer = null;
     var clickLocked = false;
 
+    observeScroller(jumpBar);
+
     function setActiveLink(link, instant) {
       if (!link) return;
       var changed = link !== activeLink;
@@ -251,10 +349,18 @@
         if (active) a.setAttribute("aria-current", "location");
         else a.removeAttribute("aria-current");
       });
-      placeIndicator(jumpLine, link, instant);
+      placeIndicator(jumpLine, link, jumpBar, instant);
       if (changed || instant) {
         centerInScroll(jumpBar, link, instant);
       }
+      updateFadeCues(jumpBar);
+    }
+
+    function releaseLock() {
+      if (!clickLocked) return;
+      clickLocked = false;
+      clearTimeout(clickLockTimer);
+      updateOnScroll();
     }
 
     links.forEach(function (a) {
@@ -262,11 +368,13 @@
         clickLocked = true;
         clearTimeout(clickLockTimer);
         setActiveLink(a, false);
-        clickLockTimer = setTimeout(function () {
-          clickLocked = false;
-        }, 500);
+        clickLockTimer = setTimeout(releaseLock, 900);
       });
     });
+
+    if ("onscrollend" in window) {
+      window.addEventListener("scrollend", releaseLock, { passive: true });
+    }
 
     function findActiveSection() {
       var threshold = 140;
@@ -277,6 +385,7 @@
         }
       }
       var nearBottom =
+        window.scrollY > 0 &&
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
       if (nearBottom && sections.length > 0) {
         active = sections[sections.length - 1];
@@ -312,17 +421,31 @@
           syncJumpInstant();
         });
       });
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(syncJumpInstant);
+      if ("ResizeObserver" in window) {
+        var jumpRO = new ResizeObserver(syncJumpInstant);
+        jumpRO.observe(jumpBar);
+        links.forEach(function (a) {
+          jumpRO.observe(a);
+        });
+      }
+      window.addEventListener("load", syncJumpInstant);
+      if (document.fonts) {
+        if (document.fonts.ready) {
+          document.fonts.ready.then(syncJumpInstant);
+        }
+        if (document.fonts.addEventListener) {
+          document.fonts.addEventListener("loadingdone", syncJumpInstant);
+        }
       }
     }
   }
 
-  // 5. Universal click-to-copy
+  // 6. Universal click-to-copy
   var copyButtons = document.querySelectorAll("[data-copy], [data-copy-code]");
   if (copyButtons.length > 0) {
     var liveRegion = document.createElement("div");
     liveRegion.className = "sr-only";
+    liveRegion.setAttribute("role", "status");
     liveRegion.setAttribute("aria-live", "polite");
     document.body.appendChild(liveRegion);
 
@@ -392,8 +515,12 @@
         if (!text) return;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(
-            function () { showStatus("Copied", "Copied to clipboard."); },
-            function () { fallbackCopy(text); }
+            function () {
+              showStatus("Copied", "Copied to clipboard.");
+            },
+            function () {
+              fallbackCopy(text);
+            }
           );
         } else {
           fallbackCopy(text);

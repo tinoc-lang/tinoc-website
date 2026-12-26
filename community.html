@@ -5,17 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Community | Tinoc programming language</title>
   <meta name="description" content="Join the Tinoc community on GitHub and Discord, read the book, or help improve the compiler and tooling.">
+  <link rel="canonical" href="https://tinoc-lang.vercel.app/community.html">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tinoc-lang.vercel.app/community.html">
   <meta property="og:title" content="Community | Tinoc programming language">
   <meta property="og:description" content="Join the Tinoc community on GitHub and Discord, read the book, or help improve the compiler and tooling.">
-  <meta property="og:image" content="/og-card.png">
+  <meta property="og:image" content="https://tinoc-lang.vercel.app/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script>document.documentElement.classList.add("js-motion");</script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=6">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Lexend.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-sans-latin-normal.woff2" crossorigin>
+  <script>document.documentElement.classList.add("js-motion");setTimeout(function(){if(!window.__tinocReady)document.documentElement.classList.remove("js-motion");},1200);</script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=8">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,7 +36,7 @@
           <a class="nav-item" href="/docs.html">Docs</a>
           <a class="nav-item" href="/changelog.html">Changelog</a>
           <a class="nav-item" href="/community.html" aria-current="page">Community</a>
-          <a class="nav-item" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="nav-item" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a>
         </div>
       </div>
     </nav>
@@ -42,7 +46,7 @@
         <h1 data-reveal-eager style="--i:0">Community</h1>
         <p class="hero-subtitle" data-reveal-eager style="--i:1">Ask questions, share projects, and help build Tinoc.</p>
       </div>
-      <img class="home-waves" src="/assets/images/waves.svg?v=6" alt="" aria-hidden="true">
+      <img class="home-waves" src="/assets/images/waves.svg?v=7" width="1920" height="122" alt="" aria-hidden="true">
     </header>
   </div>
 
@@ -50,7 +54,7 @@
     <section class="page-section" data-reveal>
       <h2>Places to connect</h2>
       <p>
-        Tinoc is open source under the MIT and Apache-2.0 licenses. Anyone can join in to ask questions, share code, or report compiler bugs.
+        Tinoc is open source under the MIT and Apache-2.0 licenses. Anyone can join in to discuss ideas, share code, or report compiler bugs.
       </p>
 
       <ul class="community-socials">
@@ -61,7 +65,7 @@
             </span>
             <div>
               <h3>Discord</h3>
-              <p>Ask questions, share what you are building, and talk with the people working on Tinoc.</p>
+              <p>Chat with contributors, get help with your code, and show what you are building.<span class="sr-only"> (opens in new tab)</span></p>
             </div>
             <span class="ext-arrow" aria-hidden="true">&#8599;</span>
           </a>
@@ -74,7 +78,7 @@
             </span>
             <div>
               <h3>GitHub (tinoc)</h3>
-              <p>Read the C compiler source, open issues, and send pull requests.</p>
+              <p>Read the C compiler source, report issues, and submit pull requests.<span class="sr-only"> (opens in new tab)</span></p>
             </div>
             <span class="ext-arrow" aria-hidden="true">&#8599;</span>
           </a>
@@ -87,7 +91,7 @@
             </span>
             <div>
               <h3>The Tinoc Book</h3>
-              <p>Help improve the 43 chapters, appendices, and code examples.</p>
+              <p>Fix typos, improve chapters, or add runnable examples.<span class="sr-only"> (opens in new tab)</span></p>
             </div>
             <span class="ext-arrow" aria-hidden="true">&#8599;</span>
           </a>
@@ -100,7 +104,7 @@
             </span>
             <div>
               <h3>Tinocord</h3>
-              <p>Community tooling and Discord bot repo under tinoc-lang.</p>
+              <p>Discord API v10 and bot library written in pure Tinoc.<span class="sr-only"> (opens in new tab)</span></p>
             </div>
             <span class="ext-arrow" aria-hidden="true">&#8599;</span>
           </a>
@@ -111,13 +115,16 @@
     <section class="page-section" data-reveal>
       <h2>How to contribute</h2>
       <p>
-        Good places to start are small compiler bug fixes, new examples in the Tinoc Book, and grammar updates in <a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc</a>. Before opening a big pull request, open an issue or ask on Discord first so we can agree on the plan.
+        You can start with small compiler bug fixes, new Tinoc Book examples, or grammar updates in <a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc<span class="sr-only"> (opens in new tab)</span></a>.
+      </p>
+      <p>
+        For a larger change, open an issue or ask on Discord first so we can agree on the plan, and see <a href="https://github.com/tinoc-lang/tinoc/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md<span class="sr-only"> (opens in new tab)</span></a>.
       </p>
     </section>
   </main>
 
   <div class="closing-wave-wrap closing-wave-wrap--footer" aria-hidden="true">
-    <img class="closing-wave" src="/assets/images/waves-footer.svg?v=6" alt="">
+    <img class="closing-wave" src="/assets/images/waves-footer.svg?v=7" width="1920" height="122" alt="">
   </div>
 
   <footer class="footer">
@@ -129,24 +136,26 @@
         </a>
       </div>
 
-      <ul class="footer-links">
-        <li><a href="/install.html">Install</a></li>
-        <li><a href="/docs.html">Documentation</a></li>
-        <li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book</a></li>
-        <li><a href="/changelog.html">Changelog &amp; Roadmap</a></li>
-        <li><a href="/community.html">Community</a></li>
-        <li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">Compiler on GitHub</a></li>
-        <li><a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc</a></li>
-        <li><a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Discord</a></li>
-      </ul>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="/install.html">Install</a></li>
+          <li><a href="/docs.html">Documentation</a></li>
+          <li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="/changelog.html">Changelog</a></li>
+          <li><a href="/community.html">Community</a></li>
+          <li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Discord<span class="sr-only"> (opens in new tab)</span></a></li>
+        </ul>
+      </nav>
 
       <ul class="footer-meta">
         <li>Tinoc <code>beta-v1.0-p1</code></li>
-        <li>Dual-licensed MIT / Apache-2.0</li>
+        <li><a href="https://github.com/tinoc-lang/tinoc-website/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">MIT / Apache-2.0<span class="sr-only"> (opens in new tab)</span></a></li>
       </ul>
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=6" defer></script>
+  <script src="/assets/js/site.js?v=8" defer></script>
 </body>
 </html>

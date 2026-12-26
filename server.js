@@ -6,11 +6,12 @@
 //   deno run --allow-net --allow-read server.js
 
 import http from "node:http";
+import fsp from "node:fs/promises";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = fs.realpathSync(path.dirname(fileURLToPath(import.meta.url)));
 
 function readEnv(key, fallback) {
   try {
@@ -20,13 +21,14 @@ function readEnv(key, fallback) {
   }
 }
 
-const PORT = Number(readEnv("PORT", "8080"));
+const rawPort = Number(readEnv("PORT", "8080"));
+const PORT = Number.isInteger(rawPort) && rawPort >= 1 && rawPort <= 65535 ? rawPort : 8080;
 const HOST = readEnv("HOST", "127.0.0.1");
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
-  ".js": "application/javascript; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
@@ -41,74 +43,147 @@ const MIME_TYPES = {
   ".md": "text/markdown; charset=utf-8"
 };
 
-function sendFile(res, filePath, statusCode = 200) {
-  const ext = path.extname(filePath).toLowerCase();
-  const contentType = MIME_TYPES[ext] || "application/octet-stream";
+const BLOCKED_FILES = new Set(["server.js", "package.json", "package-lock.json"]);
 
-  fs.readFile(filePath, (err, data) => {
-    if (err) {
-      res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
-      res.end("500 Internal Server Error\n");
-      return;
-    }
-    res.writeHead(statusCode, {
-      "Content-Type": contentType,
-      "Cache-Control": "no-store, no-cache, must-revalidate",
-      "Pragma": "no-cache",
-      "Expires": "0"
-    });
-    res.end(data);
-  });
+function noCacheHeaders(contentType, length) {
+  const headers = {
+    "Content-Type": contentType,
+    "Cache-Control": "no-store, no-cache, must-revalidate",
+    "Pragma": "no-cache",
+    "Expires": "0",
+    "X-Content-Type-Options": "nosniff"
+  };
+  if (typeof length === "number") {
+    headers["Content-Length"] = String(length);
+  }
+  return headers;
 }
 
-const server = http.createServer((req, res) => {
-  const urlPath = (req.url || "/").split("?")[0];
+function sendText(res, statusCode, text, isHead = false) {
+  const body = Buffer.from(text, "utf8");
+  res.writeHead(statusCode, noCacheHeaders("text/plain; charset=utf-8", body.length));
+  res.end(isHead ? undefined : body);
+}
+
+async function sendFile(res, filePath, statusCode = 200, isHead = false) {
+  const ext = path.extname(filePath).toLowerCase();
+  const contentType = MIME_TYPES[ext] || "application/octet-stream";
+  try {
+    const data = await fsp.readFile(filePath);
+    res.writeHead(statusCode, noCacheHeaders(contentType, data.length));
+    res.end(isHead ? undefined : data);
+  } catch {
+    sendText(res, 500, "500 Internal Server Error\n", isHead);
+  }
+}
+
+async function safeResolve(candidate) {
+  try {
+    const real = await fsp.realpath(candidate);
+    if (!real.startsWith(ROOT + path.sep) && real !== ROOT) {
+      return null;
+    }
+    return real;
+  } catch {
+    return null;
+  }
+}
+
+async function handleRequest(req, res) {
+  const method = (req.method || "GET").toUpperCase();
+  if (method !== "GET" && method !== "HEAD") {
+    res.writeHead(405, {
+      ...noCacheHeaders("text/plain; charset=utf-8"),
+      Allow: "GET, HEAD"
+    });
+    res.end("405 Method Not Allowed\n");
+    return;
+  }
+
+  const isHead = method === "HEAD";
+  const rawUrl = (req.url || "/").split("#")[0].split("?")[0];
   let safePath;
   try {
-    safePath = decodeURIComponent(urlPath);
+    safePath = decodeURIComponent(rawUrl);
   } catch {
-    res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
-    res.end("400 Bad Request\n");
+    sendText(res, 400, "400 Bad Request\n", isHead);
+    return;
+  }
+
+  if (safePath.includes("\0")) {
+    sendText(res, 400, "400 Bad Request\n", isHead);
     return;
   }
 
   if (safePath === "/") safePath = "/index.html";
 
-  const candidate = path.resolve(ROOT, "." + safePath);
-  if (!candidate.startsWith(ROOT + path.sep) && candidate !== ROOT) {
-    res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
-    res.end("403 Forbidden\n");
+  const segments = safePath.split("/").filter(Boolean);
+  if (segments.some((seg) => seg.startsWith(".")) || (segments.length === 1 && BLOCKED_FILES.has(segments[0]))) {
+    const notFoundPage = path.join(ROOT, "404.html");
+    const resolved404 = await safeResolve(notFoundPage);
+    if (resolved404) {
+      await sendFile(res, resolved404, 404, isHead);
+    } else {
+      sendText(res, 404, "404 Not Found\n", isHead);
+    }
     return;
   }
 
-  fs.stat(candidate, (err, stats) => {
-    if (!err && stats.isFile()) {
-      sendFile(res, candidate, 200);
+  const candidate = path.resolve(ROOT, "." + safePath);
+  if (!candidate.startsWith(ROOT + path.sep) && candidate !== ROOT) {
+    sendText(res, 403, "403 Forbidden\n", isHead);
+    return;
+  }
+
+  const resolved = await safeResolve(candidate);
+  if (resolved) {
+    const stats = await fsp.stat(resolved);
+    if (stats.isFile()) {
+      await sendFile(res, resolved, 200, isHead);
       return;
     }
-
-    if (!err && stats.isDirectory()) {
-      const indexFile = path.join(candidate, "index.html");
-      if (fs.existsSync(indexFile)) {
-        sendFile(res, indexFile, 200);
-        return;
+    if (stats.isDirectory()) {
+      const idx = await safeResolve(path.join(resolved, "index.html"));
+      if (idx) {
+        const idxStats = await fsp.stat(idx);
+        if (idxStats.isFile()) {
+          await sendFile(res, idx, 200, isHead);
+          return;
+        }
       }
     }
+  }
 
-    const withHtml = candidate + ".html";
-    if (fs.existsSync(withHtml) && fs.statSync(withHtml).isFile()) {
-      sendFile(res, withHtml, 200);
+  const resolvedHtml = await safeResolve(candidate + ".html");
+  if (resolvedHtml) {
+    const htmlStats = await fsp.stat(resolvedHtml);
+    if (htmlStats.isFile()) {
+      await sendFile(res, resolvedHtml, 200, isHead);
       return;
     }
+  }
 
-    const notFoundPage = path.join(ROOT, "404.html");
-    if (fs.existsSync(notFoundPage)) {
-      sendFile(res, notFoundPage, 404);
+  const resolved404 = await safeResolve(path.join(ROOT, "404.html"));
+  if (resolved404) {
+    await sendFile(res, resolved404, 404, isHead);
+  } else {
+    sendText(res, 404, "404 Not Found\n", isHead);
+  }
+}
+
+const server = http.createServer((req, res) => {
+  handleRequest(req, res).catch(() => {
+    if (!res.headersSent) {
+      sendText(res, 500, "500 Internal Server Error\n", req.method === "HEAD");
     } else {
-      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-      res.end("404 Not Found\n");
+      res.end();
     }
   });
+});
+
+server.on("error", (err) => {
+  console.error(`Server error: ${err.message}`);
+  process.exitCode = 1;
 });
 
 server.listen(PORT, HOST, () => {

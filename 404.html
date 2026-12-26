@@ -3,19 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
   <title>Page not found | Tinoc programming language</title>
   <meta name="description" content="Page not found on the Tinoc programming language website.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Page not found | Tinoc programming language">
   <meta property="og:description" content="Page not found on the Tinoc programming language website.">
-  <meta property="og:image" content="/og-card.png">
+  <meta property="og:image" content="https://tinoc-lang.vercel.app/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script>document.documentElement.classList.add("js-motion");</script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=6">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Lexend.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-sans-latin-normal.woff2" crossorigin>
+  <script>document.documentElement.classList.add("js-motion");setTimeout(function(){if(!window.__tinocReady)document.documentElement.classList.remove("js-motion");},1200);</script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=8">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,7 +35,7 @@
           <a class="nav-item" href="/docs.html">Docs</a>
           <a class="nav-item" href="/changelog.html">Changelog</a>
           <a class="nav-item" href="/community.html">Community</a>
-          <a class="nav-item" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="nav-item" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a>
         </div>
       </div>
     </nav>
@@ -52,7 +55,7 @@
           </a>
         </div>
       </div>
-      <img class="home-waves" src="/assets/images/waves.svg?v=6" alt="" aria-hidden="true">
+      <img class="home-waves" src="/assets/images/waves.svg?v=7" width="1920" height="122" alt="" aria-hidden="true">
     </header>
   </div>
 
@@ -69,7 +72,7 @@
 1 │ import website.missing_page;
   │        <span class="code-error">^^^^^^^^^^^^^^^^^^^^ no such page in tinoc-website</span>
   ╰─
-  <span class="code-success">help:</span> try /, /install.html, /docs.html, or /changelog.html</code></pre>
+  <span class="code-success">help:</span> try /, /install.html, /docs.html, /changelog.html, or /community.html</code></pre>
       </div>
     </section>
 
@@ -79,13 +82,13 @@
         <li>
           <a href="/install.html">
             <h3><span>Install Tinoc</span><span class="ext-arrow" aria-hidden="true">&rarr;</span></h3>
-            <p>Download beta-v1.0-p1 or build the compiler from source.</p>
+            <p>Download the latest release or build the compiler from source.</p>
           </a>
         </li>
         <li>
           <a href="/docs.html">
             <h3><span>Documentation</span><span class="ext-arrow" aria-hidden="true">&rarr;</span></h3>
-            <p>Read the 43-chapter Tinoc Book, CLI reference, and std overview.</p>
+            <p>Read the Tinoc Book, CLI reference, and std overview.</p>
           </a>
         </li>
         <li>
@@ -99,7 +102,7 @@
   </main>
 
   <div class="closing-wave-wrap closing-wave-wrap--footer" aria-hidden="true">
-    <img class="closing-wave" src="/assets/images/waves-footer.svg?v=6" alt="">
+    <img class="closing-wave" src="/assets/images/waves-footer.svg?v=7" width="1920" height="122" alt="">
   </div>
 
   <footer class="footer">
@@ -111,24 +114,26 @@
         </a>
       </div>
 
-      <ul class="footer-links">
-        <li><a href="/install.html">Install</a></li>
-        <li><a href="/docs.html">Documentation</a></li>
-        <li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book</a></li>
-        <li><a href="/changelog.html">Changelog &amp; Roadmap</a></li>
-        <li><a href="/community.html">Community</a></li>
-        <li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">Compiler on GitHub</a></li>
-        <li><a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc</a></li>
-        <li><a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Discord</a></li>
-      </ul>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="/install.html">Install</a></li>
+          <li><a href="/docs.html">Documentation</a></li>
+          <li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="/changelog.html">Changelog</a></li>
+          <li><a href="/community.html">Community</a></li>
+          <li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Discord<span class="sr-only"> (opens in new tab)</span></a></li>
+        </ul>
+      </nav>
 
       <ul class="footer-meta">
         <li>Tinoc <code>beta-v1.0-p1</code></li>
-        <li>Dual-licensed MIT / Apache-2.0</li>
+        <li><a href="https://github.com/tinoc-lang/tinoc-website/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">MIT / Apache-2.0<span class="sr-only"> (opens in new tab)</span></a></li>
       </ul>
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=6" defer></script>
+  <script src="/assets/js/site.js?v=8" defer></script>
 </body>
 </html>
