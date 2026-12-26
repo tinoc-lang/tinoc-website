@@ -1,60 +1,56 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Install Tinoc — v0.1.0</title>
-<meta name="description" content="Install Tinoc v0.1.0 on macOS, Linux, or Windows with the one-line installers. Verified against SHA256SUMS, installs to ~/.tinoc, no root needed.">
+<title>Install — Tinoc Programming Language</title>
+<meta name="description" content="Install Tinoc beta-v1.0-p1 on Linux, macOS, Termux, or Windows PowerShell, build from source, configure Helix/Neovim/Zed LSP, or use the AI Coding Agent skill.">
 <meta name="robots" content="index, follow">
-<meta name="author" content="The Tinoc contributors">
-<meta name="theme-color" content="#0a0e0d">
+<meta name="author" content="The Tinoc Contributors">
+<meta name="theme-color" content="#0B0E0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F8F7" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://tinoc-lang.vercel.app/install.html">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Tinoc — This Is Not C">
-<meta property="og:title" content="Install Tinoc — v0.1.0">
-<meta property="og:description" content="Install Tinoc v0.1.0 on macOS, Linux, or Windows with the one-line installers. Verified against SHA256SUMS, installs to ~/.tinoc, no root needed.">
+<meta property="og:site_name" content="Tinoc">
+<meta property="og:title" content="Install — Tinoc Programming Language">
+<meta property="og:description" content="Install Tinoc beta-v1.0-p1 on Linux, macOS, Termux, or Windows PowerShell, build from source, configure Helix/Neovim/Zed LSP, or use the AI Coding Agent skill.">
 <meta property="og:url" content="https://tinoc-lang.vercel.app/install.html">
 <meta property="og:image" content="https://tinoc-lang.vercel.app/og-card.png">
-<meta property="og:locale" content="en_US">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tinoc — Procedural Systems Language">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Install Tinoc — v0.1.0">
-<meta name="twitter:description" content="Install Tinoc v0.1.0 on macOS, Linux, or Windows with the one-line installers. Verified against SHA256SUMS, installs to ~/.tinoc, no root needed.">
+<meta name="twitter:title" content="Install — Tinoc Programming Language">
+<meta name="twitter:description" content="Install Tinoc beta-v1.0-p1 on Linux, macOS, Termux, or Windows PowerShell, build from source, configure Helix/Neovim/Zed LSP, or use the AI Coding Agent skill.">
 <meta name="twitter:image" content="https://tinoc-lang.vercel.app/og-card.png">
 
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@8..144,100..1000&family=Google+Sans+Code:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/css/style.css">
-<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Install Tinoc — v0.1.0",
-  "description": "Install Tinoc v0.1.0 on macOS, Linux, or Windows with the one-line installers. Verified against SHA256SUMS, installs to ~/.tinoc, no root needed.",
-  "url": "https://tinoc-lang.vercel.app/install.html",
-  "inLanguage": "en",
-  "isPartOf": {
-    "@type": "WebSite",
-    "name": "Tinoc — This Is Not C",
-    "url": "https://tinoc-lang.vercel.app/"
-  }
-}
+<script>
+(() => {
+  try {
+    const s = localStorage.getItem("tinoc-theme");
+    document.documentElement.dataset.theme = (s === "light" || s === "dark") ? s : "dark";
+  } catch { document.documentElement.dataset.theme = "dark"; }
+})();
 </script>
+<link rel="stylesheet" href="/assets/css/style.css">
+
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <header class="site-header">
-  <nav class="nav-pill" aria-label="Primary">
-    <a class="nav-brand" href="index.html" aria-label="Tinoc home">
+  <div class="container header-inner">
+    <a class="nav-brand" href="/" aria-label="Tinoc home">
       <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true">
         <rect width="512" height="512" rx="112" fill="#0B0E0D"/>
         <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#1F2A25" stroke-width="12"/>
@@ -63,183 +59,225 @@
           <path d="M 392 72 L 448 72 L 448 126 L 402 172 L 344 172 Z" fill="#4AF2B3"/>
         </g>
       </svg>
-      <span class="brand-word">Tinoc</span>
+      <span>TINOC</span>
+      <span class="nav-ver">beta-v1.0-p1</span>
     </a>
-    <ul class="nav-links">
-      <li><a class="nav-link" href="docs.html">Docs</a></li>
-      <li><a class="nav-link active" href="install.html" aria-current="page">Install</a></li>
-      <li><a class="nav-link" href="changelog.html">Changelog</a></li>
-      <li><a class="nav-link" href="community.html">Community</a></li>
-      <li class="nav-menu-cta">
-        <a class="btn btn-primary" href="install.html">Get Tinoc</a>
-        <a class="btn btn-ghost" href="https://github.com/tinoc-lang" target="_blank" rel="noopener">GitHub</a>
-      </li>
-    </ul>
-    <div class="nav-cta">
-      <a class="btn btn-ghost btn-sm" href="https://github.com/tinoc-lang" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn btn-primary btn-sm" href="install.html">Get Tinoc</a>
-      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a class="nav-link" href="/docs.html">Docs</a></li><li><a class="nav-link" href="/install.html" aria-current="page">Install</a></li><li><a class="nav-link" href="/changelog.html">Changelog</a></li><li><a class="nav-link" href="/community.html">Community</a></li><li><a class="nav-link" href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Book ↗</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme"></button>
+      <a class="btn btn-hide-sm" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="btn btn-primary btn-hide-sm" href="/install.html">Install</a>
+      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
     </div>
-  </nav>
+  </div>
 </header>
 
-<main>
-  <section class="page-hero">
-    <div class="container">
-      <span class="eyebrow center">Install</span>
-      <h1>Get Tinoc</h1>
-      <p>v0.1.0 is released. Install the latest release binary into <code class="inline">~/.tinoc</code> — no root needed — and start transpiling to C11.</p>
+<div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+  <nav aria-label="Mobile navigation">
+    <ul>
+      <li><a href="/">Home</a></li><li><a href="/docs.html">Docs</a></li><li><a href="/install.html" aria-current="page">Install</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/community.html">Community</a></li><li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book ↗</a></li><li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+    </ul>
+  </nav>
+</div>
+
+<main id="main">
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Install Tinoc</h1>
+    <p>Download pre-built <code>beta-v1.0-p1</code> releases into <code>~/.tinoc</code> with SHA-256 verification, build from source with any C23 compiler, or let your AI coding agent set it up.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="container band-grid">
+    <div class="band-rail">
+      <span class="band-num">01 / QUICK INSTALL</span>
+      <h2>Pre-Built Binaries</h2>
+      <p>Auto-detects OS &amp; architecture (<code>linux-x86_64</code>, <code>linux-aarch64</code>, <code>android-aarch64</code> Termux, <code>linux-riscv64</code>, <code>macos-aarch64</code>, <code>macos-x86_64</code>, <code>windows-x86_64</code>) and verifies <code>SHA256SUMS.txt</code>.</p>
     </div>
-  </section>
 
-  <section class="section section-tight" style="padding-top:0">
-    <div class="container">
-      <div class="callout reveal">
-        <strong>v0.1.0 · August 5, 2026.</strong> The first public release ships prebuilt binaries for macOS, Linux, and Windows (amd64 + arm64). Installers verify downloads against the release <code class="inline">SHA256SUMS</code> manifest, track versions, and ask before upgrading.
-      </div>
-
-      <!-- Quick install -->
-      <div class="section-head" style="margin-top:56px">
-        <span class="eyebrow">Quick install</span>
-        <h2>One command, any platform</h2>
-        <p class="lead">The installers are companions to <code class="inline">build.sh</code> / <code class="inline">build.ps1</code> — they fetch the latest release from GitHub, verify it, and extract it into <code class="inline">~/.tinoc/</code> (or <code class="inline">$TINOC_HOME</code>).</p>
-      </div>
-      <div class="split">
-        <div class="reveal">
-          <h3>macOS &amp; Linux</h3>
-          <div class="code-block">
-            <div class="code-block-head"><span>terminal</span></div>
-            <pre><code class="lang-text">curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | bash</code></pre>
-          </div>
-          <p class="muted" style="font-size:0.9rem">Detects your OS/architecture and installs the matching binary. Offers to add <code class="inline">~/.tinoc/bin</code> to your <code class="inline">PATH</code>.</p>
+    <div class="band-body">
+      <h3>Linux, macOS, or Termux</h3>
+      <div class="code-box">
+        <div class="code-box-head">
+          <span>sh</span>
+          <button type="button" class="copy-btn" data-copy-text="curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh">copy</button>
         </div>
-        <div class="reveal">
-          <h3>Windows (PowerShell)</h3>
-          <div class="code-block">
-            <div class="code-block-head"><span>terminal</span></div>
-            <pre><code class="lang-text">irm https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.ps1 | iex</code></pre>
-          </div>
-          <p class="muted" style="font-size:0.9rem"><code class="inline">install.ps1</code> is fully cross-platform: it detects the OS/architecture just like <code class="inline">install.sh</code>, so it works on macOS/Linux with PowerShell 7+ as well as Windows.</p>
-        </div>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh</code></pre>
       </div>
 
-      <!-- What the installers do -->
-      <div class="section-head" style="margin-top:80px">
-        <span class="eyebrow">What you get</span>
-        <h2>Verified, versioned, updatable</h2>
-        <p class="lead">The installers are built for careful systems programmers.</p>
-      </div>
-      <div class="feature-grid">
-        <div class="feature-card reveal">
-          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
-          <h3>Verified downloads</h3>
-          <p>Every release ships a <code class="inline">SHA256SUMS</code> manifest. The installer fetches it from GitHub and verifies the binary before extracting.</p>
+      <div class="code-box">
+        <div class="code-box-head">
+          <span>Optional flags (rolling, pinned tag, Helix LSP, check, uninstall)</span>
+          <button type="button" class="copy-btn" data-copy-text="curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh -s -- --version beta-v1.0-p1 --helix">copy</button>
         </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></div>
-          <h3>Version tracking</h3>
-          <p>A <code class="inline">VERSION</code> file sits next to the install. Re-running the installer checks for updates and <strong>asks before upgrading</strong>.</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div>
-          <h3>No root needed</h3>
-          <p>Everything installs into <code class="inline">~/.tinoc</code> (or <code class="inline">$TINOC_HOME</code>). The installer offers to add <code class="inline">~/.tinoc/bin</code> to your <code class="inline">PATH</code>.</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6 4-4 4 4"/><path d="M12 2v13"/><path d="M20 16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4"/></svg></div>
-          <h3>Build from source</h3>
-          <p><code class="inline">--local</code> builds from source with <code class="inline">./build.sh build</code> (or <code class="inline">./build.ps1 build</code>) and installs the local binary instead of downloading.</p>
-        </div>
+<pre><code># Install latest rolling build from main
+curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh -s -- --rolling
+
+# Pin beta-v1.0-p1 and configure Helix (LSP, fmt, .tncc)
+curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh -s -- --version beta-v1.0-p1 --helix
+
+# Check installed version vs latest release, or uninstall
+curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh -s -- --check
+curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh -s -- --uninstall</code></pre>
       </div>
 
-      <!-- Flags -->
-      <div class="section-head" style="margin-top:80px">
-        <span class="eyebrow">Flags</span>
-        <h2>Installer options</h2>
-        <p class="lead">Run <code class="inline">install.sh --help</code> for the full list.</p>
-      </div>
-      <div class="table-wrap reveal">
-        <table class="docs-table">
-          <thead><tr><th>Flag</th><th>What it does</th></tr></thead>
-          <tbody>
-            <tr><td><code>--check</code></td><td>Compare the installed version against the latest release without installing.</td></tr>
-            <tr><td><code>--uninstall</code></td><td>Remove Tinoc from <code class="inline">~/.tinoc</code>.</td></tr>
-            <tr><td><code>--version 0.1.0</code></td><td>Install a specific release instead of the latest.</td></tr>
-            <tr><td><code>--force</code> / <code>--yes</code></td><td>Skip prompts and reinstall over an identical installed version.</td></tr>
-            <tr><td><code>--dir &lt;path&gt;</code></td><td>Override the install directory.</td></tr>
-            <tr><td><code>--local</code></td><td>Build from source and install the local binary.</td></tr>
-            <tr><td><code>--verbose</code></td><td>Print the download/fetch commands the installer runs.</td></tr>
-          </tbody>
-        </table>
+      <h3 style="margin-top:28px;">Windows (PowerShell)</h3>
+      <div class="code-box">
+        <div class="code-box-head">
+          <span>powershell</span>
+          <button type="button" class="copy-btn" data-copy-text="irm https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.ps1 | iex">copy</button>
+        </div>
+<pre><code>irm https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.ps1 | iex</code></pre>
       </div>
 
-      <!-- Requirements -->
-      <div class="section-head" style="margin-top:80px">
-        <span class="eyebrow">Requirements</span>
-        <h2>What your system will need</h2>
-        <p class="lead">Only the tools C developers already use.</p>
-      </div>
-      <div class="feature-grid">
-        <div class="feature-card reveal">
-          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-          <h3>A C11 compiler</h3>
-          <p>GCC, Clang, or MSVC. Tinoc emits standards-compliant C11, so the C compiler is the only system dependency at build time.</p>
+      <div class="code-box">
+        <div class="code-box-head">
+          <span>PowerShell options</span>
+          <button type="button" class="copy-btn" data-copy-text="$env:TINOC_ROLLING=1; $env:TINOC_HELIX=1; irm https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.ps1 | iex">copy</button>
         </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
-          <h3>The <code class="inline">tinoc</code> CLI</h3>
-          <p>A single binary with <code class="inline">build</code>, <code class="inline">run</code>, and <code class="inline">check</code> subcommands, plus <code class="inline">tinoc version</code> / <code class="inline">tinoc help</code>.</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><box x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></div>
-          <h3><code class="inline">tinoc.h</code></h3>
-          <p>One small C11 runtime header embedded in the compiler. It defines <code class="inline">str</code>, slices, optionals, and saturating arithmetic via <code class="inline">_Generic</code>.</p>
-        </div>
-      </div>
+<pre><code># Rolling build + Helix configuration
+$env:TINOC_ROLLING=1; $env:TINOC_HELIX=1; irm https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.ps1 | iex
 
-      <!-- Quick start -->
-      <div class="split" style="margin-top:80px">
-        <div class="reveal">
-          <span class="eyebrow">Quick start</span>
-          <h2 style="font-size:clamp(1.7rem,3.2vw,2.3rem)">Write, compile, run.</h2>
-          <p class="muted">
-            A hello world is three commands: write, build, run. The emitted C11 is
-            yours to inspect, audit, and commit — <code class="inline">tinoc run</code>
-            leaves no binaries behind.
-          </p>
-        </div>
-        <div class="reveal">
-          <div class="code-block">
-            <div class="code-block-head"><span>terminal</span></div>
-            <pre><code class="lang-text">$ tinoc run main.tnc
-Hi, Tinoc!
-
-$ tinoc build main.tnc
-  ✓ emitted main.c</code></pre>
-          </div>
-        </div>
-      </div>
-
-      <!-- Follow -->
-      <div class="cta-band reveal" style="margin-top:80px">
-        <span class="eyebrow center">Keep up with releases</span>
-        <h2>What changed in each version?</h2>
-        <p>Read the changelog for what landed in every release, or watch the repository on GitHub.</p>
-        <div class="cta-actions">
-          <a class="btn btn-primary btn-lg" href="changelog.html">Read the changelog</a>
-          <a class="btn btn-ghost btn-lg" href="https://github.com/tinoc-lang/tinoc/releases" target="_blank" rel="noopener">GitHub releases</a>
-          <a class="btn btn-ghost btn-lg" href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener">Join the Discord</a>
-        </div>
+# Or from a cloned repo:
+.\install.ps1 -Version beta-v1.0-p1 -Helix
+.\install.ps1 -Check
+.\install.ps1 -Uninstall</code></pre>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+
+<section class="band">
+  <div class="container band-grid">
+    <div class="band-rail">
+      <span class="band-num">02 / FROM SOURCE</span>
+      <h2>Build the Compiler</h2>
+      <p>Requires a C23 compiler (<code>clang</code> 19+ or <code>gcc</code> 14+) and zero external dependencies. Generated C11/C23 programs work with <code>clang</code>, <code>gcc</code>, <code>tcc</code>, or the built-in <code>libtcc</code> JIT.</p>
+    </div>
+
+    <div class="band-body">
+      <div class="code-box">
+        <div class="code-box-head">
+          <span>Linux, macOS, or Termux</span>
+          <button type="button" class="copy-btn" data-copy-text="git clone https://github.com/tinoc-lang/tinoc.git
+cd tinoc
+./install.sh">copy</button>
+        </div>
+<pre><code>git clone https://github.com/tinoc-lang/tinoc.git
+cd tinoc
+./install.sh          # builds release binary and installs to ~/.tinoc
+./install.sh --helix  # optional: sets up Helix (LSP, fmt, .tncc)</code></pre>
+      </div>
+
+      <div class="code-box">
+        <div class="code-box-head">
+          <span>First project</span>
+          <button type="button" class="copy-btn" data-copy-text="tinoc new hello_tinoc && cd hello_tinoc && tinoc run && tinoc test">copy</button>
+        </div>
+<pre><code>tinoc new hello_tinoc
+cd hello_tinoc
+tinoc run
+tinoc test
+tinoc build --release</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="editors" class="band">
+  <div class="container band-grid">
+    <div class="band-rail">
+      <span class="band-num">03 / EDITORS &amp; LSP</span>
+      <h2>LSP &amp; Tree-sitter</h2>
+      <p><code>tinoc lsp</code> speaks JSON-RPC 2.0 over stdio with diagnostics, hover, completion, go-to-definition, rename, inlay hints, and formatting. Syntax grammars live in <a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc ↗</a>.</p>
+    </div>
+
+    <div class="band-body grid-2">
+      <div class="card card-accent">
+        <span class="card-tag">Helix</span>
+        <h3>Built-in Installer Support</h3>
+        <p>Run <code>install.sh --helix</code> or install the native grammar from <code>tree-sitter-tinoc</code>:</p>
+        <div class="code-box">
+          <div class="code-box-head">
+            <span>tree-sitter-tinoc</span>
+            <button type="button" class="copy-btn" data-copy-text="git clone https://github.com/tinoc-lang/tree-sitter-tinoc.git && cd tree-sitter-tinoc && ./install.sh">copy</button>
+          </div>
+<pre><code>git clone https://github.com/tinoc-lang/tree-sitter-tinoc.git
+cd tree-sitter-tinoc &amp;&amp; ./install.sh</code></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Neovim / Zed / VS Code</span>
+        <h3>Stdio LSP Configuration</h3>
+        <p>Point any LSP client at <code>tinoc lsp</code> for <code>*.tnc</code> files (project roots: <code>tinoc.tncc</code>, <code>.tinoc</code>, <code>.git</code>) and format with <code>tinoc fmt --stdin</code>.</p>
+        <div class="code-box">
+          <div class="code-box-head">
+            <span>Neovim (init.lua)</span>
+            <button type="button" class="copy-btn" data-copy-text='vim.filetype.add({ extension = { tnc = "tinoc", tncc = "json5" } })
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "tinoc",
+  callback = function(args)
+    vim.lsp.start({
+      name = "tinoc-lsp",
+      cmd = { "tinoc", "lsp" },
+      root_dir = vim.fs.root(args.buf, { "tinoc.tncc", ".tinoc", ".git" }),
+    })
+  end,
+})'>copy</button>
+          </div>
+<pre><code>vim.filetype.add({ extension = { tnc = "tinoc", tncc = "json5" } })
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "tinoc",
+  callback = function(args)
+    vim.lsp.start({
+      name = "tinoc-lsp",
+      cmd = { "tinoc", "lsp" },
+      root_dir = vim.fs.root(args.buf, { "tinoc.tncc", ".tinoc", ".git" }),
+    })
+  end,
+})</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="agent" class="band">
+  <div class="container band-grid">
+    <div class="band-rail">
+      <span class="band-num">04 / AI AGENTS</span>
+      <h2>Coding Agent Skill</h2>
+      <p>Works with Claude Code, Cursor, OpenCode, Codex, and Gemini using the verified <code>skills/tinoc/SKILL.md</code> shipped in the repository.</p>
+    </div>
+    <div class="band-body">
+      <div class="code-box">
+        <div class="code-box-head">
+          <span>Paste into your coding agent</span>
+          <button type="button" class="copy-btn" data-copy-text="Install Tinoc from https://github.com/tinoc-lang/tinoc and read skills/tinoc/SKILL.md before writing any Tinoc code.">copy</button>
+        </div>
+<pre><code>Install Tinoc from https://github.com/tinoc-lang/tinoc and read skills/tinoc/SKILL.md before writing any Tinoc code.</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="site-footer">
-  <div class="container">
-    <div class="footer-brand">
-      <a class="nav-brand" href="index.html" aria-label="Tinoc home">
-        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true">
         <rect width="512" height="512" rx="112" fill="#0B0E0D"/>
         <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#1F2A25" stroke-width="12"/>
         <g transform="translate(66.56 66.56) scale(0.74)">
@@ -247,51 +285,21 @@ $ tinoc build main.tnc
           <path d="M 392 72 L 448 72 L 448 126 L 402 172 L 344 172 Z" fill="#4AF2B3"/>
         </g>
       </svg>
-        <span class="brand-word">Tinoc</span>
-      </a>
-      <p>A modern systems programming language that transpiles to C11. Meaningful, Accurate, Robust, Maximum Performance, Simple.</p>
-      <div class="footer-spec" aria-label="Project facts">
-        <span>v0.1.0</span>
-        <span>Apache-2.0</span>
-        <span>This Is Not C</span>
-      </div>
+      <span>Tinoc <code>beta-v1.0-p1</code> · MIT / Apache-2.0</span>
     </div>
-    <div class="footer-cols">
-      <div class="footer-col">
-        <h4>Language</h4>
-        <ul>
-          <li><a href="docs.html">Documentation</a></li>
-          <li><a href="docs.html#types">Type reference</a></li>
-          <li><a href="docs.html#operators">Operators</a></li>
-          <li><a href="docs.html#modules">Modules</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Project</h4>
-        <ul>
-          <li><a href="install.html">Install</a></li>
-          <li><a href="changelog.html">Changelog</a></li>
-          <li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener">Source code</a></li>
-          <li><a href="https://github.com/tinoc-lang/tinoc/issues" target="_blank" rel="noopener">Issues</a></li>
-          <li><a href="https://github.com/pbarot2009" target="_blank" rel="noopener">Creator</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Community</h4>
-        <ul>
-          <li><a href="community.html">Community hub</a></li>
-          <li><a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener">Discord</a></li>
-          <li><a href="https://github.com/tinoc-lang" target="_blank" rel="noopener">GitHub org</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© <span data-year>2026</span> The Tinoc contributors · Apache-2.0</span>
-      <span>Tinoc — This Is Not C. Made with <span class="heart">♥</span> and C11.</span>
+    <div class="footer-links">
+      <a href="/docs.html">Docs</a>
+      <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Book</a>
+      <a href="/install.html">Install</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/community.html">Community</a>
+      <a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Discord</a>
     </div>
   </div>
 </footer>
 
-<script src="assets/js/main.js"></script>
+<script src="/assets/js/site.js" defer></script>
+
 </body>
 </html>

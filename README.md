@@ -1,39 +1,29 @@
 # tinoc-website
 
-The official website for [**Tinoc**](https://github.com/tinoc-lang/tinoc) — **T**his **I**s **No**t **C**, a modern systems programming language that transpiles to C11.
+Official static website for [**Tinoc**](https://github.com/tinoc-lang/tinoc) (`beta-v1.0-p1`) — a procedural systems programming language with zero hidden costs, direct C11/C23 interop, explicit allocators, and a one-binary toolchain.
+
+Live at **https://tinoc-lang.vercel.app/**
 
 ## Pages
 
 | Page | Purpose |
 | --- | --- |
-| [`index.html`](index.html) | Landing page: philosophy, features, type system, language support, roadmap |
-| [`docs.html`](docs.html) | Language reference: variables, types, optionals, structs, enums, unions, arrays, control flow, modules, C interop, preprocessor |
-| [`install.html`](install.html) | Install guide for the v0.1.0 release (`install.sh` / `install.ps1`) |
-| [`changelog.html`](changelog.html) | All notable changes, per [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) |
-| [`community.html`](community.html) | Community channels and contribution guide |
+| [`index.html`](index.html) | Landing page with Agent/Terminal install switcher, live Tinoc → C11 transpile explorer, allocator visualizer, toolchain terminal, stdlib overview, and `p1`/`p2`/`p3` roadmap |
+| [`docs.html`](docs.html) | `beta-v1.0-p1` quick reference, `tinoc.tncc` manifest example, and portal to [The Tinoc Programming Book](https://tinoc-book.vercel.app) |
+| [`install.html`](install.html) | Verified Linux/macOS/Termux (`install.sh`), Windows PowerShell (`install.ps1`), build-from-source, Helix/Neovim/Zed LSP, and AI Agent skill setup |
+| [`changelog.html`](changelog.html) | `beta-v1.0-p1` highlights, rolling builds, and `p2`/`p3` roadmap milestones |
+| [`community.html`](community.html) | Official `tinoc-lang` repositories, Discord, and contributor workflow |
+| [`404.html`](404.html) | Branded error recovery page with root-relative assets |
 
 ## Stack
 
-Plain HTML + CSS + vanilla JS — no build step. The design system lives in
-[`assets/css/style.css`](assets/css/style.css); shared behavior (nav, syntax
-highlighting, GitHub stats, reveal-on-scroll) lives in
-[`assets/js/main.js`](assets/js/main.js).
+Zero-build static HTML + CSS + vanilla JS:
+- `assets/css/style.css` — Industrial-editorial 2-column design system (Obsidian + Signal Emerald dark mode, Paper + Pine Jade light mode, WCAG AA/AAA).
+- `assets/js/site.js` — Theme toggle, mobile nav drawer, copy-to-clipboard, cached GitHub stats.
+- `assets/js/showcases.js` — Zero-dependency interactive landing-page demos.
 
-## Local development
+## Local Preview
 
-Open any page directly in a browser, or serve the directory:
-
-```bash
+```sh
 python3 -m http.server 8000
 ```
-
-## SEO
-
-- Every page ships canonical URLs, Open Graph / Twitter card metadata, and
-  JSON-LD structured data.
-- [`robots.txt`](robots.txt) and [`sitemap.xml`](sitemap.xml) cover the whole
-  site.
-
-## License
-
-Apache-2.0. See [LICENSE.md](LICENSE.md).
