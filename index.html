@@ -18,8 +18,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Lexend.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-sans-latin-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/CascadiaMono.woff2" crossorigin>
   <script>document.documentElement.classList.add("js-motion");setTimeout(function(){if(!window.__tinocReady)document.documentElement.classList.remove("js-motion");},1200);</script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=7">
+  <link rel="stylesheet" href="/assets/css/style.css?v=8">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -102,13 +103,15 @@
 
         <div class="tab-bar-shell">
           <div class="tab-bar-wrap">
-            <div class="tab-bar" role="tablist" aria-label="Tinoc code examples">
-              <button class="tab-bar__btn" type="button" role="tab" id="tab-basics" aria-controls="panel-basics" aria-selected="true" tabindex="0">tinoc &harr; C11</button>
-              <button class="tab-bar__btn" type="button" role="tab" id="tab-memory" aria-controls="panel-memory" aria-selected="false" tabindex="-1">explicit memory</button>
-              <button class="tab-bar__btn" type="button" role="tab" id="tab-c" aria-controls="panel-c" aria-selected="false" tabindex="-1">C interop</button>
-              <button class="tab-bar__btn" type="button" role="tab" id="tab-jit" aria-controls="panel-jit" aria-selected="false" tabindex="-1">libtcc JIT</button>
+            <div class="tab-bar-scroll">
+              <div class="tab-bar" role="tablist" aria-label="Tinoc code examples">
+                <button class="tab-bar__btn" type="button" role="tab" id="tab-basics" aria-controls="panel-basics" aria-selected="true" tabindex="0">tinoc &harr; C11</button>
+                <button class="tab-bar__btn" type="button" role="tab" id="tab-memory" aria-controls="panel-memory" aria-selected="false" tabindex="-1">explicit memory</button>
+                <button class="tab-bar__btn" type="button" role="tab" id="tab-c" aria-controls="panel-c" aria-selected="false" tabindex="-1">C interop</button>
+                <button class="tab-bar__btn" type="button" role="tab" id="tab-jit" aria-controls="panel-jit" aria-selected="false" tabindex="-1">libtcc JIT</button>
+              </div>
+              <div class="tab-bar__underline" aria-hidden="true"></div>
             </div>
-            <div class="tab-bar__underline" aria-hidden="true"></div>
           </div>
         </div>
 
@@ -189,10 +192,10 @@
           <div class="tab-panel__info">
             <h3>Pass allocators explicitly</h3>
             <p>
-              The language does not insert hidden allocations. Pass an <code>Arena</code>, <code>FixedBufferAllocator</code>, <code>PoolAllocator</code>, or <code>TrackingAllocator</code> via <code>init_in</code>, and clean it up with <code>defer</code>. Default <code>init()</code> helpers use <code>heap_allocator()</code>.
+              The language does not insert hidden allocations. Pass an allocator with <code>init_in</code> and free it with <code>defer</code>. Default <code>init()</code> calls use <code>heap_allocator()</code>.
             </p>
             <ul class="check-list">
-              <li>Four allocators in <code>std.mem</code></li>
+              <li>Arena, fixed buffer, pool, and tracking allocators in <code>std.mem</code></li>
               <li><code>TrackingAllocator</code> catches leaks in tests</li>
               <li><code>defer</code> keeps cleanup next to setup</li>
             </ul>
@@ -211,7 +214,8 @@
     <span class="code-keyword">mut</span> arena = <span class="code-type">Arena</span>.<span class="code-fn">create</span>(<span class="code-fn">kb</span>(<span class="code-number">16</span>));
     <span class="code-keyword">defer</span> arena.<span class="code-fn">destroy</span>();
 
-    <span class="code-keyword">mut</span> nums = <span class="code-type">Vec</span>(<span class="code-type">i32</span>).<span class="code-fn">init_in</span>(arena.<span class="code-fn">allocator</span>());
+    <span class="code-keyword">let</span> alloc = arena.<span class="code-fn">allocator</span>();
+    <span class="code-keyword">mut</span> nums = <span class="code-type">Vec</span>(<span class="code-type">i32</span>).<span class="code-fn">init_in</span>(alloc);
     <span class="code-keyword">for</span> <span class="code-number">0</span>..<span class="code-number">5</span> -&gt; i {
         nums.<span class="code-fn">push</span>(<span class="code-operator">@cast</span>(<span class="code-type">i32</span>, i * i));
     }
@@ -318,32 +322,26 @@ sqrt(25) = 5.0</code></pre>
           </div>
 
           <div class="pipeline-col">
-            <h3>Debug speed vs. release optimization</h3>
+            <h3>Debug runs vs. release builds</h3>
             <div class="backend-list">
-              <div class="backend-card backend-card--accent">
-                <div class="backend-card__top">
-                  <span class="backend-card__name">tinoc run (libtcc)</span>
-                  <span class="backend-card__tag">default debug</span>
+              <div class="backend-row backend-row--accent">
+                <div class="backend-row__top">
+                  <span class="backend-row__name">tinoc run</span>
+                  <span class="backend-row__tag">libtcc &middot; debug</span>
                 </div>
-                <p>Compiles and runs in memory with no external linker step when <code>libtcc</code> is enabled.</p>
-                <div class="backend-strip" aria-hidden="true">
-                  <span class="backend-strip__fill backend-strip__fill--grain"></span>
-                </div>
+                <p>Runs in memory with no linker step when <code>libtcc</code> is enabled.</p>
               </div>
 
-              <div class="backend-card">
-                <div class="backend-card__top">
-                  <span class="backend-card__name">tinoc build --release</span>
-                  <span class="backend-card__tag">clang / gcc -O2</span>
+              <div class="backend-row">
+                <div class="backend-row__top">
+                  <span class="backend-row__name">tinoc build --release</span>
+                  <span class="backend-row__tag">clang / gcc &middot; -O2</span>
                 </div>
-                <p>Emits readable C11 (or C23 with <code>--c23</code>) for optimized native binaries. Use <code>--fast</code> for <code>-O3</code>.</p>
-                <div class="backend-strip" aria-hidden="true">
-                  <span class="backend-strip__fill"></span>
-                </div>
+                <p>Emits readable C11 (or C23 with <code>--c23</code>). Add <code>--fast</code> for <code>-O3</code> optimization.</p>
               </div>
             </div>
             <p class="bench-note">
-              Pass <code>--timings</code> to print per-stage times for your own project and machine.
+              Pass <code>--timings</code> to print stage times for your own project.
             </p>
           </div>
         </div>
@@ -354,7 +352,7 @@ sqrt(25) = 5.0</code></pre>
       <div class="pair-text">
         <h2>One binary for the whole workflow</h2>
         <p>
-          It includes the compiler, formatter (<code>tinoc fmt</code>), test runner (<code>tinoc test</code>), package manager (<code>tinoc pkg</code>), and language server (<code>tinoc lsp</code>).
+          It comes with a formatter, test runner, package manager, and language server alongside the compiler, so you do not have to install extra tools.
         </p>
       </div>
       <div class="pair-code">
@@ -454,6 +452,6 @@ tinoc fmt --check</code></pre>
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=7" defer></script>
+  <script src="/assets/js/site.js?v=8" defer></script>
 </body>
 </html>

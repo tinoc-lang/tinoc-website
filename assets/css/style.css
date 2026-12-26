@@ -27,7 +27,7 @@
   src: url("/assets/fonts/ibm-plex-sans-latin-italic.woff2") format("woff2");
 }
 
-/* Tinoc Website Stylesheet (v7)
+/* Tinoc Website Stylesheet (v8)
  * Palette: Pine-Slate #141B19, Signal Emerald #10D48B, Pine Jade #0D6E4D.
  */
 
@@ -494,10 +494,30 @@ pre {
   border-radius: 0.65rem;
   box-shadow: 10px 10px 0 0 var(--color-code-shadow);
   overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-obsidian-border) transparent;
   font-family: var(--font-mono);
   font-size: 0.91rem;
   line-height: 1.62;
   color: var(--color-text-main);
+}
+
+pre::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+pre::-webkit-scrollbar-thumb {
+  background-color: var(--color-obsidian-border);
+  border-radius: 999px;
+}
+
+pre::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-bench-muted);
 }
 
 pre code {
@@ -512,7 +532,7 @@ li code {
   font-size: 0.85em;
   color: var(--code-keyword);
   background-color: var(--color-obsidian-soft);
-  padding: 0.08em 0.32em;
+  padding: 0.06em 0.24em;
   border-radius: 4px;
   white-space: nowrap;
   -webkit-box-decoration-break: clone;
@@ -929,7 +949,7 @@ li code {
   max-width: 640px;
 }
 
-/* Single unified 1px bottom hairline inside .tab-bar so the 2px emerald underline sits cleanly over it */
+/* Single unified 1px bottom hairline; underline scrolls atomically inside .tab-bar-scroll */
 .tab-bar-shell {
   position: relative;
   border-top: 1px solid var(--color-obsidian-border);
@@ -938,13 +958,12 @@ li code {
 
 .tab-bar-wrap {
   position: relative;
+  overflow: hidden;
   box-shadow: inset 0 -1px 0 var(--color-obsidian-border);
 }
 
-.tab-bar {
+.tab-bar-scroll {
   position: relative;
-  display: flex;
-  flex-wrap: nowrap;
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
@@ -955,33 +974,41 @@ li code {
   scroll-padding-inline: 16px;
 }
 
-.tab-bar.is-overflow-end,
+.tab-bar-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-bar {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  min-width: 100%;
+}
+
+.tab-bar-scroll.is-overflow-end,
 .jump-bar.is-overflow-end,
 .pipeline-scroll.is-overflow-end {
   -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 36px), transparent 100%);
   mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 36px), transparent 100%);
 }
 
-.tab-bar.is-overflow-start,
+.tab-bar-scroll.is-overflow-start,
 .jump-bar.is-overflow-start,
 .pipeline-scroll.is-overflow-start {
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 36px, #000 100%);
   mask-image: linear-gradient(to right, transparent 0, #000 36px, #000 100%);
 }
 
-.tab-bar.is-overflow-start.is-overflow-end,
+.tab-bar-scroll.is-overflow-start.is-overflow-end,
 .jump-bar.is-overflow-start.is-overflow-end,
 .pipeline-scroll.is-overflow-start.is-overflow-end {
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
   mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
 }
 
-.tab-bar::-webkit-scrollbar {
-  display: none;
-}
-
 .tab-bar__btn {
-  flex: 0 0 auto;
+  flex: 1 0 auto;
   appearance: none;
   background: transparent;
   border: 0;
@@ -1040,10 +1067,14 @@ html:not(.js-motion) .tab-bar__btn[aria-selected="true"] {
 }
 
 @media (min-width: 720px) {
+  .tab-bar-scroll {
+    overflow: visible;
+  }
+
   .tab-bar {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    overflow: visible;
+    width: 100%;
   }
 
   .tab-bar__btn {
@@ -1226,96 +1257,49 @@ html:not(.js-motion) .tab-bar__btn[aria-selected="true"] {
 
 .backend-list {
   display: grid;
-  gap: 14px;
+  border-top: 1px solid var(--color-obsidian-hairline);
 }
 
-.backend-card {
-  position: relative;
-  border: 1px solid var(--color-obsidian-border);
-  border-radius: 8px;
-  padding: 13px 16px;
-  background-color: var(--color-code-bg);
-  overflow: hidden;
+.backend-row {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-obsidian-hairline);
 }
 
-.backend-card--accent {
-  border-color: rgba(16, 212, 139, 0.45);
-}
-
-.backend-card--accent::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 4px;
-  background: linear-gradient(180deg, var(--color-emerald) 0%, var(--color-jade) 100%);
-}
-
-.backend-card__top {
+.backend-row__top {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 4px;
+  gap: 12px;
+  margin-bottom: 6px;
   flex-wrap: wrap;
 }
 
-.backend-card__name {
+.backend-row__name {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   color: var(--color-text-highlight);
 }
 
-.backend-card--accent .backend-card__name {
+.backend-row--accent .backend-row__name {
   color: var(--color-emerald-soft);
 }
 
-.backend-card__tag {
+.backend-row__tag {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   color: var(--color-text-subtle);
 }
 
-.backend-card p {
+.backend-row p {
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.48;
+  font-size: 0.95rem;
+  line-height: 1.5;
   color: var(--color-text-subtle);
-}
-
-.backend-strip {
-  position: relative;
-  height: 6px;
-  border-radius: 99px;
-  margin-top: 10px;
-  overflow: hidden;
-  background-color: var(--color-obsidian-soft);
-}
-
-.backend-strip__fill {
-  position: relative;
-  display: block;
-  height: 100%;
-  width: 100%;
-  border-radius: 99px;
-  overflow: hidden;
-  background-color: var(--color-bench-muted);
-}
-
-.backend-strip__fill--grain {
-  background:
-    linear-gradient(90deg, var(--color-jade) 0%, var(--color-emerald) 55%, var(--color-jade) 100%);
-  background-size: 220% 100%;
-  animation: strip-shimmer 7s ease-in-out infinite alternate;
-}
-
-@keyframes strip-shimmer {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 100% 50%; }
 }
 
 .bench-note {
   margin-top: 14px;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   color: var(--color-text-subtle);
   line-height: 1.5;
 }
@@ -2107,8 +2091,7 @@ a:hover .ext-arrow {
   }
 
   .grain-stage::before,
-  .inspector::before,
-  .backend-strip__fill--grain {
+  .inspector::before {
     animation: none !important;
   }
 

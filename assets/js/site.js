@@ -151,7 +151,7 @@
 
   // 3. Tabbed code showcase
   document.querySelectorAll("[data-tabs]").forEach(function (root) {
-    var tabBar = root.querySelector(".tab-bar");
+    var tabScroll = root.querySelector(".tab-bar-scroll") || root.querySelector(".tab-bar");
     var buttons = Array.prototype.slice.call(
       root.querySelectorAll('.tab-bar [role="tab"]')
     );
@@ -172,11 +172,11 @@
           panels[i].hidden = !active;
         }
         if (active) {
-          centerInScroll(tabBar, btn, instant);
-          placeIndicator(underline, btn, tabBar, instant);
+          placeIndicator(underline, btn, tabScroll, instant);
+          centerInScroll(tabScroll, btn, instant);
         }
       });
-      updateFadeCues(tabBar);
+      updateFadeCues(tabScroll);
     }
 
     buttons.forEach(function (btn, idx) {
@@ -200,29 +200,20 @@
     function syncActiveInstant() {
       var current = buttons[activeIdx] || buttons[0];
       if (!current) return;
-      placeIndicator(underline, current, tabBar, true);
-      updateFadeCues(tabBar);
+      placeIndicator(underline, current, tabScroll, true);
+      updateFadeCues(tabScroll);
     }
 
-    if (tabBar) {
-      observeScroller(tabBar);
-      tabBar.addEventListener(
-        "scroll",
-        function () {
-          var current = buttons[activeIdx];
-          if (current) placeIndicator(underline, current, tabBar, true);
-        },
-        { passive: true }
-      );
+    if (tabScroll) {
+      observeScroller(tabScroll);
       if ("ResizeObserver" in window) {
-        new ResizeObserver(function () {
-          var current = buttons[activeIdx];
-          if (current) {
-            placeIndicator(underline, current, tabBar, true);
-            centerInScroll(tabBar, current, true);
-          }
-          updateFadeCues(tabBar);
-        }).observe(tabBar);
+        var tabRO = new ResizeObserver(function () {
+          syncActiveInstant();
+        });
+        tabRO.observe(tabScroll);
+        buttons.forEach(function (b) {
+          tabRO.observe(b);
+        });
       }
     }
 
@@ -240,8 +231,14 @@
       });
     });
 
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(syncActiveInstant);
+    window.addEventListener("load", syncActiveInstant);
+    if (document.fonts) {
+      if (document.fonts.ready) {
+        document.fonts.ready.then(syncActiveInstant);
+      }
+      if (document.fonts.addEventListener) {
+        document.fonts.addEventListener("loadingdone", syncActiveInstant);
+      }
     }
   });
 
@@ -425,10 +422,20 @@
         });
       });
       if ("ResizeObserver" in window) {
-        new ResizeObserver(syncJumpInstant).observe(jumpBar);
+        var jumpRO = new ResizeObserver(syncJumpInstant);
+        jumpRO.observe(jumpBar);
+        links.forEach(function (a) {
+          jumpRO.observe(a);
+        });
       }
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(syncJumpInstant);
+      window.addEventListener("load", syncJumpInstant);
+      if (document.fonts) {
+        if (document.fonts.ready) {
+          document.fonts.ready.then(syncJumpInstant);
+        }
+        if (document.fonts.addEventListener) {
+          document.fonts.addEventListener("loadingdone", syncJumpInstant);
+        }
       }
     }
   }
