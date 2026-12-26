@@ -1,248 +1,165 @@
-<!doctype html>
-<html lang="en" data-theme="dark">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Docs — Tinoc Programming Language</title>
-<meta name="description" content="Tinoc beta-v1.0-p1 language quick reference, tinoc.tncc manifest guide, and portal to the 43-chapter Tinoc Programming Book.">
-<meta name="robots" content="index, follow">
-<meta name="author" content="The Tinoc Contributors">
-<meta name="theme-color" content="#0B0E0D" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F6F8F7" media="(prefers-color-scheme: light)">
-<link rel="canonical" href="https://tinoc-lang.vercel.app/docs.html">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Tinoc">
-<meta property="og:title" content="Docs — Tinoc Programming Language">
-<meta property="og:description" content="Tinoc beta-v1.0-p1 language quick reference, tinoc.tncc manifest guide, and portal to the 43-chapter Tinoc Programming Book.">
-<meta property="og:url" content="https://tinoc-lang.vercel.app/docs.html">
-<meta property="og:image" content="https://tinoc-lang.vercel.app/og-card.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tinoc — Procedural Systems Language">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Docs — Tinoc Programming Language">
-<meta name="twitter:description" content="Tinoc beta-v1.0-p1 language quick reference, tinoc.tncc manifest guide, and portal to the 43-chapter Tinoc Programming Book.">
-<meta name="twitter:image" content="https://tinoc-lang.vercel.app/og-card.png">
-
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
-<script>
-(() => {
-  try {
-    const s = localStorage.getItem("tinoc-theme");
-    document.documentElement.dataset.theme = (s === "light" || s === "dark") ? s : "dark";
-  } catch { document.documentElement.dataset.theme = "dark"; }
-})();
-</script>
-<link rel="stylesheet" href="/assets/css/style.css">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation | Tinoc programming language</title>
+  <meta name="description" content="Learn Tinoc with the 43-chapter Tinoc Book, compiler CLI reference, standard library overview, and editor setup.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="nav-brand" href="/" aria-label="Tinoc home">
-      <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true">
-        <rect width="512" height="512" rx="112" fill="#0B0E0D"/>
-        <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#1F2A25" stroke-width="12"/>
-        <g transform="translate(66.56 66.56) scale(0.74)">
-          <path d="M 110 72 L 354 72 L 306 172 L 306 394 L 260 440 L 206 440 L 206 172 L 64 172 L 64 118 Z" fill="#10D48B"/>
-          <path d="M 392 72 L 448 72 L 448 126 L 402 172 L 344 172 Z" fill="#4AF2B3"/>
-        </g>
-      </svg>
-      <span>TINOC</span>
-      <span class="nav-ver">beta-v1.0-p1</span>
-    </a>
-
-    <nav aria-label="Primary">
-      <ul class="nav-links">
-        <li><a class="nav-link" href="/docs.html" aria-current="page">Docs</a></li><li><a class="nav-link" href="/install.html">Install</a></li><li><a class="nav-link" href="/changelog.html">Changelog</a></li><li><a class="nav-link" href="/community.html">Community</a></li><li><a class="nav-link" href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Book ↗</a></li>
-      </ul>
+  <div class="page-header">
+    <nav class="navbar" aria-label="Primary">
+      <div class="content">
+        <a class="logo" href="/">
+          <img src="/assets/images/tinoc-hero-mark.svg" alt="" width="34" height="34">
+          <span>Tinoc</span>
+        </a>
+        <div class="nav-links">
+          <a class="nav-item" href="/install.html">Install</a>
+          <a class="nav-item" href="/docs.html" aria-current="page">Docs</a>
+          <a class="nav-item" href="/changelog.html">Changelog</a>
+          <a class="nav-item" href="/community.html">Community</a>
+          <a class="nav-item" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
     </nav>
 
-    <div class="nav-actions">
-      <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme"></button>
-      <a class="btn btn-hide-sm" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a class="btn btn-primary btn-hide-sm" href="/install.html">Install</a>
-      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-    </div>
+    <header class="hero hero--subpage">
+      <div class="content">
+        <h1>Documentation</h1>
+        <p class="hero-subtitle">Everything you need to learn Tinoc, use the CLI, and explore the standard library.</p>
+      </div>
+      <img class="home-waves" src="/assets/images/waves.svg" alt="" aria-hidden="true">
+    </header>
   </div>
-</header>
 
-<div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
-  <nav aria-label="Mobile navigation">
-    <ul>
-      <li><a href="/">Home</a></li><li><a href="/docs.html" aria-current="page">Docs</a></li><li><a href="/install.html">Install</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/community.html">Community</a></li><li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book ↗</a></li><li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
-    </ul>
+  <nav class="jump-bar-wrap" aria-label="Page sections">
+    <div class="jump-bar" data-jump-bar>
+      <ul class="jump-bar__list">
+        <li><a href="#book" class="is-active" aria-current="location">the book</a></li>
+        <li><a href="#cli">compiler cli</a></li>
+        <li><a href="#std">std library</a></li>
+        <li><a href="#tooling">tooling</a></li>
+      </ul>
+      <div class="jump-bar__underline" aria-hidden="true"></div>
+    </div>
   </nav>
-</div>
 
-<main id="main">
+  <main id="main" class="page content">
+    <section id="book" class="page-section">
+      <h2>The Tinoc Book</h2>
+      <p>
+        The best place to start is the official <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Tinoc Book</a>. It has 43 chapters and 4 appendices covering variables, structs, pointers, explicit allocators, C interop, and project layout.
+      </p>
+      <ul class="doc-links">
+        <li>
+          <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">
+            <h3>Read the Book online</h3>
+            <p>Start from Chapter 1 and work through tested beta-v1.0-p1 examples.</p>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tinoc-lang/tinoc_book" target="_blank" rel="noopener noreferrer">
+            <h3>Book source on GitHub</h3>
+            <p>Browse all 43 chapters, appendices, and 121 runnable .tnc examples.</p>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tinoc-lang/tinoc/tree/main/examples" target="_blank" rel="noopener noreferrer">
+            <h3>Compiler examples</h3>
+            <p>See real examples for C interop, allocators, file I/O, and strings.</p>
+          </a>
+        </li>
+      </ul>
+    </section>
 
-<section class="page-hero">
-  <div class="container">
-    <h1>Documentation &amp; Quick Reference</h1>
-    <p>Concise <code>beta-v1.0-p1</code> syntax, standard library, and manifest cheat sheet. For full tutorials, 43 chapters, and 121 compiler-tested examples, read <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Programming Book ↗</a>.</p>
-    <div class="hero-links" style="margin-top:16px;">
-      <a class="btn btn-primary" href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Read Web Book ↗</a>
-      <a class="btn" href="https://github.com/tinoc-lang/tinoc_book/releases/download/latest-pdf/tinoc-book.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
-      <a class="btn" href="https://github.com/tinoc-lang/tinoc/blob/main/skills/tinoc/SKILL.md" target="_blank" rel="noopener noreferrer">AI Agent SKILL.md ↗</a>
-    </div>
-  </div>
-</section>
+    <section id="cli" class="page-section">
+      <h2>Compiler CLI</h2>
+      <p>
+        Every day-to-day command lives inside the single <code>tinoc</code> binary. It automatically finds <code>tinoc.tncc</code> upward from your current directory.
+      </p>
+      <pre><code>tinoc new &lt;name&gt;        <span class="code-comment"># create a new Tinoc project</span>
+tinoc init              <span class="code-comment"># add tinoc.tncc to the current directory</span>
+tinoc run [file]        <span class="code-comment"># build or JIT-run with libtcc</span>
+tinoc build --release   <span class="code-comment"># compile an optimized native binary (-O2)</span>
+tinoc check [file]      <span class="code-comment"># lex, parse, and type-check without codegen</span>
+tinoc emit [file]       <span class="code-comment"># emit generated C11 (or --c23) source</span>
+tinoc test [path]       <span class="code-comment"># run #test procedures</span>
+tinoc fmt [paths]       <span class="code-comment"># format .tnc files (--check for CI)</span>
+tinoc pkg &lt;subcmd&gt;      <span class="code-comment"># manage git dependencies (add|remove|update|sync|list)</span>
+tinoc lsp               <span class="code-comment"># start the Tinoc Language Server over stdio</span></code></pre>
+    </section>
 
-<section class="band">
-  <div class="container band-grid">
-    <div class="band-rail">
-      <span class="band-num">01 / THE BOOK</span>
-      <h2>8 Parts + 4 Appendices</h2>
-      <p>Auto-published from <code>tinoc-lang/tinoc_book</code> so the book never drifts from the compiler.</p>
-      <a class="rail-link" href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">tinoc-book.vercel.app ↗</a>
-    </div>
-    <div class="band-body">
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Part</th><th>Chapters</th><th>Scope</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Part I</strong></td><td>Ch. 1–5</td><td>Getting Started, primitive types, variables, operators, console I/O</td></tr>
-            <tr><td><strong>Part II</strong></td><td>Ch. 6–10</td><td><code>if</code>/<code>switch</code>, loops (<code>for 0..n -&gt; i</code>), <code>proc</code>, pass-by-value vs. <code>&amp;mut</code>, fn pointers</td></tr>
-            <tr><td><strong>Part III</strong></td><td>Ch. 11–15</td><td>Arrays, slices, <code>str</code>/UTF-8, plain <code>struct</code>s, <code>enum</code>, <code>union</code>, type aliases</td></tr>
-            <tr><td><strong>Part IV</strong></td><td>Ch. 16–20</td><td>References (<code>.&amp;</code>), raw pointers (<code>.*</code>), <code>Option($T)</code>, <code>Err!T</code> + <code>try</code>/<code>catch</code>, <code>defer</code>/<code>errdefer</code></td></tr>
-            <tr><td><strong>Part V</strong></td><td>Ch. 21–25</td><td><code>$T</code> generics, <code>when</code> comptime &amp; reflection, explicit allocators, standard collections</td></tr>
-            <tr><td><strong>Part VI</strong></td><td>Ch. 26–30</td><td>Modules, <code>tinoc.tncc</code> packages &amp; workspaces, OS/FS/time, <code>#test</code>/LSP/fmt, C11/C23 interop</td></tr>
-            <tr><td><strong>Part VII</strong></td><td>Ch. 31–35</td><td>CLI Task Manager, Log Analyzer, Capstone Project, and the <code>p1</code>/<code>p2</code>/<code>p3</code> Roadmap</td></tr>
-            <tr><td><strong>Part VIII</strong></td><td>Ch. 36–43</td><td>Encoding &amp; crypto, JSON, TCP/UDP, HTTP/1.1, concurrency, logging, <code>build.tnc</code>, cross-compilation</td></tr>
-            <tr><td><strong>Appendices</strong></td><td>A – D</td><td><strong>A:</strong> Language Reference · <strong>B:</strong> Stdlib Reference · <strong>C:</strong> CLI &amp; <code>tinoc.tncc</code> · <strong>D:</strong> From C/C++/Go/Rust</td></tr>
-          </tbody>
-        </table>
+    <section id="std" class="page-section">
+      <h2>Standard library</h2>
+      <p>
+        Tinoc comes with a full <code>std</code> library written in Tinoc. It uses explicit allocators everywhere, so nothing allocates memory in secret.
+      </p>
+      <ul class="check-list">
+        <li><strong>Memory &amp; data:</strong> <code>std.mem</code> (Arena, FixedBuffer, Pool, Tracking allocators), <code>std.collections</code> (<code>Vec</code>, <code>String</code>, maps), <code>std.slice</code>, <code>std.option</code>.</li>
+        <li><strong>System &amp; I/O:</strong> <code>std.io</code>, <code>std.fmt</code>, <code>std.fs</code>, <code>std.path</code>, <code>std.os</code>, <code>std.term</code>, <code>std.time</code>, <code>std.sync</code>.</li>
+        <li><strong>Formats &amp; networking:</strong> <code>std.json</code>, <code>std.http</code>, <code>std.net</code>, <code>std.encoding</code>, <code>std.crypto</code>, <code>std.utf8</code>.</li>
+        <li><strong>Testing &amp; math:</strong> <code>std.testing</code>, <code>std.log</code>, <code>std.math</code>, <code>std.rand</code>, <code>std.hash</code>.</li>
+      </ul>
+    </section>
+
+    <section id="tooling" class="page-section">
+      <h2>Editor &amp; C backend tooling</h2>
+      <p>
+        By default, <code>tinoc run</code> uses the built-in <code>libtcc</code> JIT for fast feedback, and <code>tinoc build</code> emits portable C11 for <code>clang</code>, <code>gcc</code>, or <code>tcc</code>. You can also pass <code>--emit-header</code> to generate a C11 <code>.h</code> file for your <code>#export</code> procedures.
+      </p>
+      <ul class="doc-links">
+        <li>
+          <a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">
+            <h3>tree-sitter-tinoc</h3>
+            <p>Official Tree-sitter grammar for Helix, Neovim, Zed, and other editors.</p>
+          </a>
+        </li>
+        <li>
+          <a href="/install.html#editors">
+            <h3>Editor setup guide</h3>
+            <p>Set up tinoc lsp and automatic formatting in your editor.</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="content">
+      <div class="footer-brand">
+        <a class="logo" href="/">
+          <img src="/assets/images/tinoc-hero-mark.svg" alt="" width="30" height="30">
+          <span>Tinoc</span>
+        </a>
+        <p>Meaningful. Accurate. Small. Performance.</p>
       </div>
-    </div>
-  </div>
-</section>
 
-<section class="band">
-  <div class="container band-grid">
-    <div class="band-rail">
-      <span class="band-num">02 / SYNTAX</span>
-      <h2><code>p1</code> Core Syntax</h2>
-      <p>28 hard keywords, 6 <code>#</code> directives, explicit references and pointers, and zero hidden control flow.</p>
-    </div>
-    <div class="band-body">
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Construct</th><th>Tinoc <code>beta-v1.0-p1</code> Syntax</th><th>Notes</th></tr></thead>
-          <tbody>
-            <tr><td>Procedures</td><td><code>proc add(a: i32, b: i32): i32</code></td><td>No <code>fn</code> keyword, no <code>-&gt;</code> return arrow</td></tr>
-            <tr><td>Variables</td><td><code>let x: i32 = 1;</code> / <code>mut y: i32 = 2;</code></td><td>No <code>var</code> or <code>let mut</code></td></tr>
-            <tr><td>References</td><td><code>&amp;T</code>, <code>&amp;mut T</code> (deref <code>.&amp;</code>)</td><td>Non-null; explicit <code>v.&amp;.x</code> on mutation</td></tr>
-            <tr><td>Raw pointers</td><td><code>*T</code>, <code>*mut T</code>, <code>[*]T</code> (deref <code>.*</code>)</td><td>Nullable (<code>nullptr</code>); distinct from references</td></tr>
-            <tr><td>Loops</td><td><code>for 0..n -&gt; i { ... }</code> / <code>for xs -&gt; x</code></td><td>Uses <code>-&gt;</code> capture, never <code>|x|</code></td></tr>
-            <tr><td>Errors</td><td><code>enum E : error { ... }</code> · <code>E!T</code> · <code>try</code> / <code>catch</code></td><td>Zero exceptions; lowers to tagged C struct</td></tr>
-            <tr><td>Cleanup</td><td><code>defer expr;</code> / <code>errdefer { ... }</code></td><td>Block-scoped LIFO</td></tr>
-            <tr><td>Generics &amp; Comptime</td><td><code>proc f($T, x: $T): $T where @is_int($T)</code> · <code>when cond { ... }</code></td><td>No angle brackets; untaken <code>when</code> branches stripped</td></tr>
-            <tr><td>C Interop</td><td><code>#link "m"</code> + <code>extern &lt;math.h&gt; { proc sqrt(x: f64): f64; }</code></td><td>Direct <code>#include</code> emission, zero FFI glue</td></tr>
-            <tr><td>All 6 <code>#</code> directives</td><td><code>#link</code>, <code>#cname</code>, <code>#c_struct</code>, <code>#align</code>, <code>#export</code>, <code>#test</code></td><td>—</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
+      <ul class="footer-links">
+        <li><a href="/install.html">Install</a></li>
+        <li><a href="/docs.html">Documentation</a></li>
+        <li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book</a></li>
+        <li><a href="/changelog.html">Changelog &amp; Roadmap</a></li>
+        <li><a href="/community.html">Community</a></li>
+        <li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">Compiler on GitHub</a></li>
+        <li><a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc</a></li>
+        <li><a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Discord</a></li>
+      </ul>
 
-<section class="band">
-  <div class="container band-grid">
-    <div class="band-rail">
-      <span class="band-num">03 / MANIFEST</span>
-      <h2><code>tinoc.tncc</code></h2>
-      <p>Clean project configuration in JSON-like <code>.tncc</code> syntax, paired with SHA-256 pinned <code>tinoc.lock</code>.</p>
+      <ul class="footer-meta">
+        <li>Tinoc <code>beta-v1.0-p1</code></li>
+        <li>Dual-licensed MIT / Apache-2.0</li>
+      </ul>
     </div>
-    <div class="band-body">
-      <div class="code-box">
-        <div class="code-box-head">
-          <span>tinoc.tncc</span>
-          <button type="button" class="copy-btn" data-copy-text='{
-    package: {
-        name: "hello_tinoc",
-        version: "0.1.0",
-        kind: "bin",
-        entry: "src/main.tnc",
-    },
-    build: {
-        c_std: "c11",
-        out_dir: "tinoc-out",
-        links: [],
-        c_flags: [],
-    },
-    fmt: {
-        style: "modern",
-        ignore: ["tinoc-out", ".tinoc"],
-    },
-    deps: {},
-}'>copy</button>
-        </div>
-<pre><code>{
-    package: {
-        name: "hello_tinoc",
-        version: "0.1.0",
-        kind: "bin",
-        entry: "src/main.tnc",
-    },
-    build: {
-        c_std: "c11",
-        out_dir: "tinoc-out",
-        links: [],
-        c_flags: [],
-    },
-    fmt: {
-        style: "modern",
-        ignore: ["tinoc-out", ".tinoc"],
-    },
-    deps: {},
-}</code></pre>
-      </div>
-    </div>
-  </div>
-</section>
+  </footer>
 
-</main>
-
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-left">
-      <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true">
-        <rect width="512" height="512" rx="112" fill="#0B0E0D"/>
-        <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#1F2A25" stroke-width="12"/>
-        <g transform="translate(66.56 66.56) scale(0.74)">
-          <path d="M 110 72 L 354 72 L 306 172 L 306 394 L 260 440 L 206 440 L 206 172 L 64 172 L 64 118 Z" fill="#10D48B"/>
-          <path d="M 392 72 L 448 72 L 448 126 L 402 172 L 344 172 Z" fill="#4AF2B3"/>
-        </g>
-      </svg>
-      <span>Tinoc <code>beta-v1.0-p1</code> · MIT / Apache-2.0</span>
-    </div>
-    <div class="footer-links">
-      <a href="/docs.html">Docs</a>
-      <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Book</a>
-      <a href="/install.html">Install</a>
-      <a href="/changelog.html">Changelog</a>
-      <a href="/community.html">Community</a>
-      <a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Discord</a>
-    </div>
-  </div>
-</footer>
-
-<script src="/assets/js/site.js" defer></script>
-
+  <script src="/assets/js/site.js" defer></script>
 </body>
 </html>

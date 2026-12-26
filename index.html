@@ -1,452 +1,321 @@
-<!doctype html>
-<html lang="en" data-theme="dark">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tinoc — Procedural Systems Language</title>
-<meta name="description" content="Tinoc (beta-v1.0-p1) is a procedural systems programming language with zero hidden costs, direct C11/C23 interop, explicit allocators, and a one-binary toolchain.">
-<meta name="robots" content="index, follow">
-<meta name="author" content="The Tinoc Contributors">
-<meta name="theme-color" content="#0B0E0D" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F6F8F7" media="(prefers-color-scheme: light)">
-<link rel="canonical" href="https://tinoc-lang.vercel.app/">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Tinoc">
-<meta property="og:title" content="Tinoc — Procedural Systems Language">
-<meta property="og:description" content="Tinoc (beta-v1.0-p1) is a procedural systems programming language with zero hidden costs, direct C11/C23 interop, explicit allocators, and a one-binary toolchain.">
-<meta property="og:url" content="https://tinoc-lang.vercel.app/">
-<meta property="og:image" content="https://tinoc-lang.vercel.app/og-card.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tinoc — Procedural Systems Language">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tinoc — Procedural Systems Language">
-<meta name="twitter:description" content="Tinoc (beta-v1.0-p1) is a procedural systems programming language with zero hidden costs, direct C11/C23 interop, explicit allocators, and a one-binary toolchain.">
-<meta name="twitter:image" content="https://tinoc-lang.vercel.app/og-card.png">
-
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
-<script>
-(() => {
-  try {
-    const s = localStorage.getItem("tinoc-theme");
-    document.documentElement.dataset.theme = (s === "light" || s === "dark") ? s : "dark";
-  } catch { document.documentElement.dataset.theme = "dark"; }
-})();
-</script>
-<link rel="stylesheet" href="/assets/css/style.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareSourceCode",
-  "name": "Tinoc",
-  "alternateName": "This Is Not C",
-  "description": "A procedural systems programming language with zero hidden costs, direct C11/C23 interop, explicit allocators, and a one-binary toolchain.",
-  "url": "https://tinoc-lang.vercel.app/",
-  "codeRepository": "https://github.com/tinoc-lang/tinoc",
-  "programmingLanguage": ["Tinoc", "C"],
-  "license": ["https://opensource.org/licenses/MIT", "https://www.apache.org/licenses/LICENSE-2.0"],
-  "softwareVersion": "beta-v1.0-p1",
-  "author": { "@type": "Organization", "name": "The Tinoc Contributors", "url": "https://github.com/tinoc-lang" }
-}
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tinoc programming language</title>
+  <meta name="description" content="Tinoc is a procedural systems language that compiles to clean C11 with zero external dependencies and a built-in libtcc JIT.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tinoc programming language">
+  <meta property="og:description" content="A clean procedural systems language that compiles to readable C11 with zero dependencies and a built-in libtcc JIT.">
+  <meta property="og:image" content="/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="nav-brand" href="/" aria-label="Tinoc home">
-      <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true">
-        <rect width="512" height="512" rx="112" fill="#0B0E0D"/>
-        <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#1F2A25" stroke-width="12"/>
-        <g transform="translate(66.56 66.56) scale(0.74)">
-          <path d="M 110 72 L 354 72 L 306 172 L 306 394 L 260 440 L 206 440 L 206 172 L 64 172 L 64 118 Z" fill="#10D48B"/>
-          <path d="M 392 72 L 448 72 L 448 126 L 402 172 L 344 172 Z" fill="#4AF2B3"/>
-        </g>
-      </svg>
-      <span>TINOC</span>
-      <span class="nav-ver">beta-v1.0-p1</span>
-    </a>
-
-    <nav aria-label="Primary">
-      <ul class="nav-links">
-        <li><a class="nav-link" href="/docs.html">Docs</a></li><li><a class="nav-link" href="/install.html">Install</a></li><li><a class="nav-link" href="/changelog.html">Changelog</a></li><li><a class="nav-link" href="/community.html">Community</a></li><li><a class="nav-link" href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Book ↗</a></li>
-      </ul>
+  <div class="page-header">
+    <nav class="navbar" aria-label="Primary">
+      <div class="content">
+        <a class="logo" href="/">
+          <img src="/assets/images/tinoc-hero-mark.svg" alt="" width="34" height="34">
+          <span>Tinoc</span>
+        </a>
+        <div class="nav-links">
+          <a class="nav-item" href="/install.html">Install</a>
+          <a class="nav-item" href="/docs.html">Docs</a>
+          <a class="nav-item" href="/changelog.html">Changelog</a>
+          <a class="nav-item" href="/community.html">Community</a>
+          <a class="nav-item" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
     </nav>
 
-    <div class="nav-actions">
-      <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme"></button>
-      <a class="btn btn-hide-sm" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a class="btn btn-primary btn-hide-sm" href="/install.html">Install</a>
-      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-    </div>
+    <header class="hero">
+      <div class="content">
+        <div class="hero-mark-wrap">
+          <img class="hero-mark" src="/assets/images/tinoc-hero-mark.svg" alt="" width="220" height="220">
+        </div>
+        <div class="hero-body">
+          <a class="release-pill" href="/changelog.html">beta-v1.0-p1 released</a>
+          <h1>
+            <strong>Tinoc</strong> is a <strong>clean</strong> systems language that compiles to <strong>readable C</strong> and runs with <strong>zero dependencies</strong>.
+          </h1>
+          <div class="hero-actions">
+            <a class="button" href="/install.html">Install Tinoc</a>
+            <a class="button button--secondary" href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Read the Book</a>
+          </div>
+        </div>
+      </div>
+      <img class="home-waves" src="/assets/images/waves.svg" alt="" aria-hidden="true">
+    </header>
   </div>
-</header>
 
-<div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
-  <nav aria-label="Mobile navigation">
-    <ul>
-      <li><a href="/" aria-current="page">Home</a></li><li><a href="/docs.html">Docs</a></li><li><a href="/install.html">Install</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/community.html">Community</a></li><li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book ↗</a></li><li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
-    </ul>
-  </nav>
-</div>
+  <main id="main">
+    <section class="content home-pair home-pair--intro">
+      <div class="pair-text">
+        <p>
+          Tinoc gives you C-level control without header files, macros, or hidden rules. You write plain structs for data and standalone <code>proc</code> functions to work on that data, so the code stays small and easy to read.
+        </p>
+      </div>
+      <div class="pair-code">
+        <pre><code><span class="code-keyword">import</span> std;
 
-<main id="main">
+<span class="code-keyword">proc</span> <span class="code-fn">main</span>(): <span class="code-type">i32</span> {
+    std.io.<span class="code-fn">println</span>(<span class="code-string">"hello, tinoc!"</span>);
+    <span class="code-keyword">return</span> <span class="code-number">0</span>;
+}</code></pre>
+      </div>
+    </section>
 
-<section class="hero">
-  <div class="container">
-    <div class="hero-lockup">
-      <svg class="hero-mark" viewBox="0 0 512 512" aria-hidden="true">
-        <path d="M 110 72 L 354 72 L 306 172 L 306 394 L 260 440 L 206 440 L 206 172 L 64 172 L 64 118 Z" fill="var(--accent)"/>
-        <path d="M 392 72 L 448 72 L 448 126 L 402 172 L 344 172 Z" fill="var(--accent-hover)"/>
-      </svg>
-      <h1 class="hero-wordmark">TINOC</h1>
-    </div>
+    <section class="content showcase-section" data-tabs>
+      <h2 class="showcase-heading">See Tinoc in action</h2>
+      <p class="showcase-lead">
+        Every snippet below is real <code>beta-v1.0-p1</code> code checked with the compiler.
+      </p>
 
-    <p class="hero-lead">
-      a <a class="stamp" href="#transpile">procedural systems</a> language with
-      <a class="stamp" href="#memory">zero hidden costs</a>.<br>
-      <a class="stamp" href="#transpile">direct C11/C23 interop</a> and a
-      <a class="stamp" href="#toolchain">one-binary toolchain</a> (LSP, fmt, test, pkg, libtcc JIT).
-    </p>
+      <div class="tab-bar-wrap">
+        <div class="tab-bar" role="tablist" aria-label="Tinoc code examples">
+          <button class="tab-bar__btn" type="button" role="tab" id="tab-basics" aria-controls="panel-basics" aria-selected="true" tabindex="0">structs &amp; procs</button>
+          <button class="tab-bar__btn" type="button" role="tab" id="tab-memory" aria-controls="panel-memory" aria-selected="false" tabindex="-1">explicit memory</button>
+          <button class="tab-bar__btn" type="button" role="tab" id="tab-c" aria-controls="panel-c" aria-selected="false" tabindex="-1">c interop</button>
+          <button class="tab-bar__btn" type="button" role="tab" id="tab-jit" aria-controls="panel-jit" aria-selected="false" tabindex="-1">libtcc jit</button>
+        </div>
+        <div class="tab-bar__underline" aria-hidden="true"></div>
+      </div>
 
-    <div class="hero-notice">
-      <strong>Public Beta · <code>beta-v1.0-p1</code></strong>
-      <span>C23 compiler with zero external dependencies. <code>p1</code> &amp; <code>p2</code> are Procedural Programming; Data-Driven Procedural Programming (DDPP) is planned for <code>p3</code>.</span>
-    </div>
+      <div class="tab-panel" role="tabpanel" id="panel-basics" aria-labelledby="tab-basics">
+        <div class="tab-panel__info">
+          <h3>Plain data, clear procedures</h3>
+          <p>
+            Tinoc keeps data and logic separate. Structs hold fields, and procedures take them directly, so you can read any function and see what it touches.
+          </p>
+          <ul class="check-list">
+            <li>Designated struct fields like <code>Point{ .x = 3, .y = 4 }</code></li>
+            <li>Explicit mutable borrows with <code>&amp;mut</code></li>
+            <li>Compiles straight to clean C11 structs and functions</li>
+          </ul>
+        </div>
+        <div class="tab-panel__code">
+          <pre><code><span class="code-keyword">struct</span> <span class="code-type">Point</span> {
+    x: <span class="code-type">i32</span>;
+    y: <span class="code-type">i32</span>;
+}
 
-    <!-- Showcase 1: Hero Agent | Terminal Install Switcher -->
-    <div class="tc-install" data-showcase="install">
-      <div class="tc-install-bar">
-        <div class="tc-tabs" role="tablist" aria-label="Install method">
-          <button type="button" role="tab" id="inst-tab-agent" aria-controls="inst-panel-agent" aria-selected="true" tabindex="0">agent</button>
-          <button type="button" role="tab" id="inst-tab-unix" aria-controls="inst-panel-unix" aria-selected="false" tabindex="-1">linux / macos / termux</button>
-          <button type="button" role="tab" id="inst-tab-win" aria-controls="inst-panel-win" aria-selected="false" tabindex="-1">powershell</button>
+<span class="code-keyword">proc</span> <span class="code-fn">add</span>(a: <span class="code-type">Point</span>, b: <span class="code-type">Point</span>): <span class="code-type">Point</span> {
+    <span class="code-keyword">return</span> <span class="code-type">Point</span>{ .x = a.x + b.x, .y = a.y + b.y };
+}
+
+<span class="code-keyword">proc</span> <span class="code-fn">main</span>(): <span class="code-type">i32</span> {
+    <span class="code-keyword">let</span> p = <span class="code-fn">add</span>(<span class="code-type">Point</span>{ .x = <span class="code-number">3</span>, .y = <span class="code-number">4</span> }, <span class="code-type">Point</span>{ .x = <span class="code-number">1</span>, .y = <span class="code-number">2</span> });
+    <span class="code-keyword">return</span> p.x + p.y;
+}</code></pre>
         </div>
       </div>
 
-      <div role="tabpanel" id="inst-panel-agent" aria-labelledby="inst-tab-agent">
-        <button type="button" class="tc-cmd" data-copy-target="agent" aria-label="Copy AI coding agent prompt">
-          <code class="tc-cmd-lines">
-            <span>Install Tinoc from https://github.com/tinoc-lang/tinoc and read skills/tinoc/SKILL.md before writing any Tinoc code.</span>
-            <span class="tc-dim"># verified Agent Skill for Claude Code, Cursor, OpenCode, Codex &amp; Gemini</span>
-          </code>
-          <span class="tc-copy-label" data-copy-label>copy</span>
-        </button>
-      </div>
-
-      <div role="tabpanel" id="inst-panel-unix" aria-labelledby="inst-tab-unix" hidden inert>
-        <button type="button" class="tc-cmd" data-copy-target="unix" aria-label="Copy Linux, macOS, or Termux install command">
-          <code class="tc-cmd-lines">
-            <span><span class="tc-cmd-prompt">$</span>curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh</span>
-            <span class="tc-dim"># optional flags: --rolling · --version beta-v1.0-p1 --helix · --check · --uninstall</span>
-          </code>
-          <span class="tc-copy-label" data-copy-label>copy</span>
-        </button>
-      </div>
-
-      <div role="tabpanel" id="inst-panel-win" aria-labelledby="inst-tab-win" hidden inert>
-        <button type="button" class="tc-cmd" data-copy-target="win" aria-label="Copy Windows PowerShell install command">
-          <code class="tc-cmd-lines">
-            <span><span class="tc-cmd-prompt">&gt;</span>irm https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.ps1 | iex</span>
-            <span class="tc-dim"># optional: $env:TINOC_ROLLING=1; $env:TINOC_HELIX=1</span>
-          </code>
-          <span class="tc-copy-label" data-copy-label>copy</span>
-        </button>
-      </div>
-      <span class="sr-only" aria-live="polite" data-install-status></span>
-    </div>
-
-    <div class="hero-links">
-      <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Read The Tinoc Book (43 chapters) ↗</a>
-      <a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <a href="https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh" target="_blank" rel="noopener noreferrer">View install.sh ↗</a>
-      <a href="/install.html#editors">Editors &amp; LSP</a>
-      <a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Discord ↗</a>
-    </div>
-  </div>
-</section>
-
-<!-- Factual Architecture Strip -->
-<section aria-label="Key compiler facts">
-  <div class="container">
-    <div class="stat-strip">
-      <div class="stat-cell">
-        <div class="stat-val"><span>0</span> external deps</div>
-        <div class="stat-label">C23 unity-build compiler (src/unity.c)</div>
-      </div>
-      <div class="stat-cell">
-        <div class="stat-val"><span>C11</span> / C23</div>
-        <div class="stat-label">Readable C output + built-in libtcc JIT</div>
-      </div>
-      <div class="stat-cell">
-        <div class="stat-val"><span>1</span> binary</div>
-        <div class="stat-label">build, run, test, emit, fmt, pkg, lsp, target</div>
-      </div>
-      <div class="stat-cell">
-        <div class="stat-val"><span>25</span> std packages</div>
-        <div class="stat-label">Allocators, collections, json, net, http, crypto</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Band 01: Interactive Tinoc -> C11 Live Transpile Explorer -->
-<section id="transpile" class="band">
-  <div class="container band-grid">
-    <div class="band-rail">
-      <span class="band-num">01 / CODEGEN</span>
-      <h2>Readable C11</h2>
-      <p>Nothing happens behind your back. Mutable borrows use <code>&amp;mut</code>, references dereference with <code>.&amp;</code>, raw pointers with <code>.*</code>, and <code>tinoc emit</code> prints clean, auditable C11 you can compile with <code>clang</code>, <code>gcc</code>, or <code>tcc</code>.</p>
-      <a class="rail-link" href="/docs.html">Language quick reference →</a>
-    </div>
-
-    <div class="band-body" data-showcase="transpile">
-      <div class="tc-tabs" role="tablist" aria-label="Tinoc to C11 examples">
-        <button type="button" role="tab" data-ex="borrows" aria-selected="true" tabindex="0">Explicit Borrows</button>
-        <button type="button" role="tab" data-ex="interop" aria-selected="false" tabindex="-1">C11 Interop</button>
-        <button type="button" role="tab" data-ex="arena" aria-selected="false" tabindex="-1">Arena + Defer</button>
-        <button type="button" role="tab" data-ex="comptime" aria-selected="false" tabindex="-1">Generics &amp; when</button>
-        <button type="button" role="tab" data-ex="errors" aria-selected="false" tabindex="-1">Error Unions</button>
-      </div>
-
-      <p class="try-cue">Every snippet below was verified with <code>tinoc emit</code> (<code>beta-v1.0-p1</code>). <strong>Hover or click any line</strong> to inspect its exact C11 lowering.</p>
-
-      <div class="tc-split-panes">
-        <div class="tc-pane" data-pane="tnc">
-          <div class="tc-pane-head"><strong data-tnc-file>borrows.tnc</strong><span>Tinoc</span></div>
-          <pre class="tc-code" data-tnc-code></pre>
+      <div class="tab-panel" role="tabpanel" id="panel-memory" aria-labelledby="tab-memory" hidden>
+        <div class="tab-panel__info">
+          <h3>Allocators are just values</h3>
+          <p>
+            Tinoc never allocates memory without you asking. Pass an <code>Arena</code>, stack buffer, pool, or tracking allocator into collections and free it cleanly with <code>defer</code>.
+          </p>
+          <ul class="check-list">
+            <li><code>Arena</code>, <code>FixedBufferAllocator</code>, and <code>PoolAllocator</code> in <code>std.mem</code></li>
+            <li><code>TrackingAllocator</code> catches leaks during testing</li>
+            <li><code>defer</code> runs cleanup when the scope ends</li>
+          </ul>
         </div>
-        <div class="tc-pane" data-pane="c11">
-          <div class="tc-pane-head"><strong data-c-file>borrows.c</strong><span>Emitted C11</span></div>
-          <pre class="tc-code" data-c-code></pre>
-        </div>
-      </div>
-      <div class="tc-caption" data-pair-note aria-live="polite">Hover or click any line to inspect how Tinoc lowers it to clean C11.</div>
-    </div>
-  </div>
-</section>
+        <div class="tab-panel__code">
+          <pre><code><span class="code-keyword">import</span> std;
+<span class="code-keyword">import</span> std.collections : <span class="code-type">Vec</span>;
+<span class="code-keyword">import</span> std.mem : <span class="code-type">Arena</span>, kb;
 
-<!-- Band 02: Explicit Memory & Allocator Explorer -->
-<section id="memory" class="band">
-  <div class="container band-grid">
-    <div class="band-rail">
-      <span class="band-num">02 / MEMORY</span>
-      <h2>Explicit Allocators</h2>
-      <p>No garbage collector and no hidden heap allocations. Collections accept an explicit <code>Allocator</code> interface backed by <code>Arena</code>, <code>FixedBufferAllocator</code>, <code>PoolAllocator</code>, or <code>TrackingAllocator</code> for leak detection in tests.</p>
-      <a class="rail-link" href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Chapter 24: Allocators ↗</a>
-    </div>
+<span class="code-keyword">proc</span> <span class="code-fn">main</span>(): <span class="code-type">i32</span> {
+    <span class="code-keyword">mut</span> arena = <span class="code-type">Arena</span>.<span class="code-fn">create</span>(<span class="code-fn">kb</span>(<span class="code-number">16</span>));
+    <span class="code-keyword">defer</span> arena.<span class="code-fn">destroy</span>();
 
-    <div class="band-body" data-showcase="alloc">
-      <div class="tc-tabs" role="tablist" aria-label="Allocator strategies">
-        <button type="button" role="tab" data-alloc="arena" aria-selected="true" tabindex="0">Arena</button>
-        <button type="button" role="tab" data-alloc="fba" aria-selected="false" tabindex="-1">FixedBuffer</button>
-        <button type="button" role="tab" data-alloc="pool" aria-selected="false" tabindex="-1">Pool</button>
-        <button type="button" role="tab" data-alloc="tracking" aria-selected="false" tabindex="-1">Tracking</button>
-      </div>
-
-      <p class="try-cue">Compare how each <code>std.mem</code> allocator manages slots. <strong>Click + alloc, free last, or reset.</strong></p>
-
-      <div class="tc-alloc-toolbar">
-        <div class="tc-alloc-actions">
-          <button type="button" data-act="alloc">+ alloc</button>
-          <button type="button" data-act="free" data-free-btn>free last</button>
-          <button type="button" data-act="reset">reset / destroy</button>
-        </div>
-        <div class="tc-alloc-stats" aria-live="polite">
-          <span>used: <strong data-stat="used">4 KB</strong></span>
-          <span>cap: <strong data-stat="cap">16 KB</strong></span>
-          <span data-stat-extra></span>
+    <span class="code-keyword">mut</span> nums = <span class="code-type">Vec</span>(<span class="code-type">i32</span>).<span class="code-fn">init_in</span>(arena.<span class="code-fn">allocator</span>());
+    <span class="code-keyword">for</span> <span class="code-number">0</span>..<span class="code-number">5</span> -> i {
+        nums.<span class="code-fn">push</span>(<span class="code-operator">@cast</span>(<span class="code-type">i32</span>, i * i));
+    }
+    std.io.<span class="code-fn">printlnf</span>(<span class="code-string">"count={}, last={}"</span>, nums.<span class="code-fn">len</span>(), nums.<span class="code-fn">at</span>(<span class="code-number">4</span>));
+    <span class="code-keyword">return</span> <span class="code-number">0</span>;
+}</code></pre>
         </div>
       </div>
 
-      <div class="tc-mem-strip" role="img" data-mem-strip aria-label="Allocator memory block layout"></div>
-      <p class="tc-alloc-desc" data-alloc-desc></p>
-
-      <div class="code-box">
-        <div class="code-box-head"><span>std.mem usage</span><span>Tinoc</span></div>
-        <pre><code data-alloc-code></code></pre>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Band 03: One-Binary Toolchain Terminal -->
-<section id="toolchain" class="band">
-  <div class="container band-grid">
-    <div class="band-rail">
-      <span class="band-num">03 / TOOLCHAIN</span>
-      <h2>One Binary</h2>
-      <p>Compiler, <code>libtcc</code> JIT runner, formatter, built-in <code>#test</code> runner, JSON-RPC language server, package manager with SHA-256 <code>tinoc.lock</code>, and cross-compilation sysroots all ship in a single executable.</p>
-      <a class="rail-link" href="/install.html">Install &amp; editor setup →</a>
-    </div>
-
-    <div class="band-body" data-showcase="term">
-      <div class="tc-tabs" role="tablist" aria-label="Toolchain subcommands">
-        <button type="button" role="tab" data-cmd="new" aria-selected="true" tabindex="0">new</button>
-        <button type="button" role="tab" data-cmd="run" aria-selected="false" tabindex="-1">run (JIT)</button>
-        <button type="button" role="tab" data-cmd="build" aria-selected="false" tabindex="-1">build</button>
-        <button type="button" role="tab" data-cmd="test" aria-selected="false" tabindex="-1">test</button>
-        <button type="button" role="tab" data-cmd="emit" aria-selected="false" tabindex="-1">emit</button>
-        <button type="button" role="tab" data-cmd="fmt" aria-selected="false" tabindex="-1">fmt</button>
-        <button type="button" role="tab" data-cmd="pkg" aria-selected="false" tabindex="-1">pkg</button>
-        <button type="button" role="tab" data-cmd="lsp" aria-selected="false" tabindex="-1">lsp</button>
-      </div>
-
-      <p class="try-cue">Real output captured from <code>tinoc beta-v1.0-p1</code>. <strong>Select a subcommand</strong> to inspect its flags and output.</p>
-
-      <div class="tc-term-win">
-        <div class="tc-term-head">
-          <span>tinoc · beta-v1.0-p1</span>
-          <button type="button" class="copy-btn" data-term-copy data-copy-text="tinoc new demo_proj">copy</button>
+      <div class="tab-panel" role="tabpanel" id="panel-c" aria-labelledby="tab-c" hidden>
+        <div class="tab-panel__info">
+          <h3>Call C directly without wrappers</h3>
+          <p>
+            Use <code>extern &lt;header&gt;</code> blocks and <code>#link</code> to call system or C libraries straight from Tinoc. No FFI glue code is needed.
+          </p>
+          <ul class="check-list">
+            <li>Direct <code>c_int</code>, <code>c_str</code>, and variadic C calls</li>
+            <li>Works with <code>clang</code>, <code>gcc</code>, and built-in <code>tcc</code></li>
+            <li>Emit C11 headers with <code>--emit-header</code> for <code>#export</code> procs</li>
+          </ul>
         </div>
-        <pre class="tc-term-body" role="tabpanel" aria-live="polite" data-term-out></pre>
-        <div class="tc-term-flags" data-term-flags></div>
-      </div>
-    </div>
-  </div>
-</section>
+        <div class="tab-panel__code">
+          <pre><code><span class="code-operator">#link</span> <span class="code-string">"m"</span>
+<span class="code-keyword">extern</span> &lt;math.h&gt; {
+    <span class="code-keyword">proc</span> <span class="code-fn">sqrt</span>(x: <span class="code-type">f64</span>): <span class="code-type">f64</span>;
+}
 
-<!-- Band 04: Standard Library -->
-<section id="stdlib" class="band">
-  <div class="container band-grid">
-    <div class="band-rail">
-      <span class="band-num">04 / STDLIB</span>
-      <h2>Batteries Included</h2>
-      <p>19 top-level modules and 6 sub-packages written in pure Tinoc. Portable core runs everywhere; OS/network modules currently target POSIX.</p>
-      <a class="rail-link" href="https://github.com/tinoc-lang/tinoc/blob/main/std/README.md" target="_blank" rel="noopener noreferrer">Browse std/README.md ↗</a>
-    </div>
+<span class="code-keyword">extern</span> &lt;stdio.h&gt; {
+    <span class="code-keyword">proc</span> <span class="code-fn">printf</span>(fmt: <span class="code-type">c_str</span>, ...): <span class="code-type">c_int</span>;
+}
 
-    <div class="band-body">
-      <div class="grid-3">
-        <div class="card card-accent">
-          <span class="card-tag">Portable Core</span>
-          <h3>Memory &amp; Collections</h3>
-          <p><code>std.mem</code> (Arena, FixedBuffer, Pool, Tracking), <code>Vec($T)</code>, <code>String</code>, <code>HashMap</code>, <code>HashSet</code>, <code>Deque</code>, <code>BitSet</code>, <code>StrPool</code>, <code>Option($T)</code>.</p>
-        </div>
-        <div class="card">
-          <span class="card-tag">Portable Core</span>
-          <h3>Data, Formatting &amp; Crypto</h3>
-          <p><code>std.json</code> (RFC 8259 DOM + writer), <code>std.fmt</code>, <code>std.string</code>, <code>std.utf8</code>, <code>std.encoding</code> (hex, base64, url), <code>std.crypto</code> (SHA-256, SHA-1, HMAC), <code>std.math</code>, <code>std.rand</code>.</p>
-        </div>
-        <div class="card">
-          <span class="card-tag">POSIX</span>
-          <h3>System, Net &amp; HTTP</h3>
-          <p><code>std.io</code>, <code>std.fs</code>, <code>std.path</code>, <code>std.os</code>, <code>std.time</code>, <code>std.term</code>, <code>std.sync</code>, <code>std.log</code>, <code>std.net</code> (TCP/UDP IPv4), <code>std.http</code> (HTTP/1.1 client &amp; parser).</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Band 05: Roadmap (p1 / p2 PP -> p3 DDPP) -->
-<section id="roadmap" class="band">
-  <div class="container band-grid">
-    <div class="band-rail">
-      <span class="band-num">05 / ROADMAP</span>
-      <h2>Three Clear Phases</h2>
-      <p>Tinoc evolves deliberately. <code>p1</code> and <code>p2</code> are Procedural Programming (PP); Data-Driven Procedural Programming (DDPP) arrives in <code>p3</code>.</p>
-      <a class="rail-link" href="/changelog.html">Release status &amp; roadmap →</a>
-    </div>
-
-    <div class="band-body">
-      <div class="grid-3">
-        <div class="card card-accent">
-          <span class="card-tag">Current · p1</span>
-          <h3>beta-v1.0-p1 → v1.0-p1</h3>
-          <p><strong>Procedural Programming (PP).</strong> Zero-dependency C23 compiler, clean C11/C23 output, <code>libtcc</code> JIT, full <code>std/</code>, <code>tinoc.tncc</code>, LSP, formatter, test runner, and package manager.</p>
-        </div>
-        <div class="card">
-          <span class="card-tag">Next · p2</span>
-          <h3>v2.0-p2 (Self-Hosted)</h3>
-          <p><strong>Procedural Programming (PP).</strong> Self-hosted compiler rewritten in Tinoc using its own <code>Arena</code>/<code>StrPool</code>/<code>Vec</code>, native TLS &amp; async I/O, deeper optimization, and faster builds.</p>
-        </div>
-        <div class="card">
-          <span class="card-tag">Planned · p3</span>
-          <h3>v3.0-p3 (DDPP)</h3>
-          <p><strong>Data-Driven Procedural Programming.</strong> First-class data-oriented layout tools: built-in Struct-of-Arrays (SoA) tables, batch pipelines, and cache-friendly slice transforms.</p>
+<span class="code-keyword">proc</span> <span class="code-fn">main</span>(): <span class="code-type">c_int</span> {
+    <span class="code-keyword">let</span> root: <span class="code-type">f64</span> = <span class="code-fn">sqrt</span>(<span class="code-number">25.0</span>);
+    <span class="code-fn">printf</span>(<span class="code-string">"sqrt(25) = %.1f\n"</span>, root);
+    <span class="code-keyword">return</span> <span class="code-number">0</span>;
+}</code></pre>
         </div>
       </div>
 
-      <div class="callout" style="margin-top:16px;">
-        <strong>Honest trade-offs (beta-v1.0-p1):</strong> Tinoc is in public beta and does not have Rust-style borrow checking. <code>std.http.client</code> is plain HTTP/1.1 (no TLS yet), <code>std.net</code> is IPv4-only, OS modules target POSIX, and <code>std.crypto</code> is unaudited beta code.
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Band 06: Book & AI Agents -->
-<section class="band">
-  <div class="container band-grid">
-    <div class="band-rail">
-      <span class="band-num">06 / LEARN</span>
-      <h2>Book &amp; Agent Skill</h2>
-      <p>Read the 43-chapter Tinoc Programming Book online or as a PDF, or point your AI coding agent straight at the verified skill in the repo.</p>
-    </div>
-
-    <div class="band-body grid-2">
-      <div class="card card-accent">
-        <span class="card-tag">8 Parts · 43 Chapters · 4 Appendices</span>
-        <h3>The Tinoc Programming Book</h3>
-        <p>Every listing (121 <code>.tnc</code> files) is compiled and tested against the real Tinoc compiler. Available as a searchable web book and rolling PDF release.</p>
-        <div class="hero-links" style="margin-top:8px;">
-          <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Open Web Book ↗</a>
-          <a href="https://github.com/tinoc-lang/tinoc_book/releases/download/latest-pdf/tinoc-book.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
+      <div class="tab-panel" role="tabpanel" id="panel-jit" aria-labelledby="tab-jit" hidden>
+        <div class="tab-panel__info">
+          <h3>Instant runs with built-in libtcc</h3>
+          <p>
+            During development, <code>tinoc run</code> compiles and runs your program in memory with <code>libtcc</code> in milliseconds. When you ship, switch to <code>--release</code> with <code>clang</code> or <code>gcc</code>.
+          </p>
+          <ul class="check-list">
+            <li>Quick test runs without waiting for a slow linker</li>
+            <li>Same compiler binary handles build, run, test, fmt, and LSP</li>
+            <li>Optional <code>--keep-c</code> flag lets you inspect the C output anytime</li>
+          </ul>
+        </div>
+        <div class="tab-panel__code">
+          <pre><code><span class="code-prompt">$</span> tinoc run interop.tnc
+<span class="code-operator">tinoc[RUN]:</span> interop.tnc
+  ╭─[ debug · builtin ]
+  ├─ front    0.71 ms  lex · parse · sema · codegen
+  ├─ cc      28.84 ms  &lt;jit&gt;
+  ╰─ <span class="code-success">ok</span>      29.55 ms
+sqrt(25) = 5.0</code></pre>
         </div>
       </div>
+    </section>
 
-      <div class="card">
-        <span class="card-tag">AI Coding Agents</span>
-        <h3>Verified <code>skills/tinoc/SKILL.md</code></h3>
-        <p>Ships directly in the compiler repo with <code>references/</code>, runnable <code>examples/</code>, <code>AGENTS.md</code>, and <code>CLAUDE.md</code> so Claude Code, Cursor, OpenCode, Codex, and Gemini write valid <code>p1</code> Tinoc on the first try.</p>
-        <div class="hero-links" style="margin-top:8px;">
-          <a href="https://github.com/tinoc-lang/tinoc/blob/main/skills/tinoc/SKILL.md" target="_blank" rel="noopener noreferrer">Inspect SKILL.md ↗</a>
-          <a href="/install.html#agent">Agent setup →</a>
-        </div>
+    <section class="content home-pair">
+      <div class="pair-text">
+        <h2>Readable C11 output</h2>
+        <p>
+          Tinoc compiles to clean C11 (with optional <code>--c23</code>), so you can target almost any platform with a standard C compiler. Because the generated C is straightforward, you can debug it with normal C tools or inspect it with <code>tinoc emit</code>.
+        </p>
       </div>
-    </div>
-  </div>
-</section>
+      <div class="pair-code">
+        <pre><code><span class="code-comment">/* emitted by: tinoc emit point.tnc */</span>
+<span class="code-keyword">struct</span> <span class="code-type">tnc_m1__Point</span>
+{
+    <span class="code-type">int32_t</span> x;
+    <span class="code-type">int32_t</span> y;
+};
 
-</main>
+<span class="code-keyword">static</span> <span class="code-type">tnc_m1__Point</span> <span class="code-fn">tnc_m1__add</span>(<span class="code-type">tnc_m1__Point</span> a, <span class="code-type">tnc_m1__Point</span> b)
+{
+    <span class="code-keyword">return</span> (<span class="code-type">tnc_m1__Point</span>){
+        .x = <span class="code-fn">tinoc_add_i32</span>(a.x, b.x),
+        .y = <span class="code-fn">tinoc_add_i32</span>(a.y, b.y)
+    };
+}</code></pre>
+      </div>
+    </section>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-left">
-      <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true">
-        <rect width="512" height="512" rx="112" fill="#0B0E0D"/>
-        <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#1F2A25" stroke-width="12"/>
-        <g transform="translate(66.56 66.56) scale(0.74)">
-          <path d="M 110 72 L 354 72 L 306 172 L 306 394 L 260 440 L 206 440 L 206 172 L 64 172 L 64 118 Z" fill="#10D48B"/>
-          <path d="M 392 72 L 448 72 L 448 126 L 402 172 L 344 172 Z" fill="#4AF2B3"/>
-        </g>
-      </svg>
-      <span>Tinoc <code>beta-v1.0-p1</code> · MIT / Apache-2.0</span>
-    </div>
-    <div class="footer-links">
-      <a href="/docs.html">Docs</a>
-      <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Book</a>
-      <a href="/install.html">Install</a>
-      <a href="/changelog.html">Changelog</a>
-      <a href="/community.html">Community</a>
-      <a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Discord</a>
-    </div>
-  </div>
-</footer>
+    <section class="content home-pair home-pair--reverse">
+      <div class="pair-text">
+        <h2>One binary, full toolchain</h2>
+        <p>
+          You do not need five separate tools. One zero-dependency binary includes the compiler, formatter (<code>tinoc fmt</code>), test runner (<code>tinoc test</code>), package manager (<code>tinoc pkg</code>), and language server (<code>tinoc lsp</code>).
+        </p>
+      </div>
+      <div class="pair-code">
+        <pre><code><span class="code-prompt">$</span> tinoc new hello
+<span class="code-prompt">$</span> cd hello
+<span class="code-prompt">$</span> tinoc check src/main.tnc
+<span class="code-operator">tinoc[CHECK]:</span> src/main.tnc
+  ╭─[ lex 0.09 ms · parse 0.13 ms · sema 0.48 ms ]
+  ╰─ <span class="code-success">ok</span>    0.70 ms
 
-<script src="/assets/js/site.js" defer></script>
-<script src="/assets/js/showcases.js" defer></script>
+<span class="code-prompt">$</span> tinoc build --release
+<span class="code-prompt">$</span> tinoc fmt --check</code></pre>
+      </div>
+    </section>
+
+    <section class="content home-pair">
+      <div class="pair-text">
+        <h2>Clear compiler errors</h2>
+        <p>
+          When something is wrong, Tinoc points straight to the exact line and column with a short message, so you spend your time fixing the bug instead of reading long template errors.
+        </p>
+      </div>
+      <div class="pair-code">
+        <pre><code><span class="code-error">error[TYPE]:</span> unknown field 'alias' on struct 'User'
+  ╭─[ app.tnc:7:13 ]
+  │
+6 │     let user = User{ .name = "tinoc" };
+7 │     let _ = user.alias;
+  │             <span class="code-error">^^^^^^^^^^ no such field on struct</span>
+8 │     return 0;
+  ╰─</code></pre>
+      </div>
+    </section>
+
+    <div class="closing-wave-wrap" aria-hidden="true">
+      <img class="closing-wave" src="/assets/images/waves-closing.svg" alt="">
+    </div>
+
+    <section class="home-closing">
+      <div class="content">
+        <h2>Ready to try Tinoc?</h2>
+        <p>
+          Install the compiler in one command, or read the 43-chapter Tinoc Book to learn the language step by step.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="/install.html">Install Tinoc</a>
+          <a class="button button--secondary" href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Open the Book</a>
+        </div>
+        <p class="phase-note">
+          Current release: <code>beta-v1.0-p1</code> (Procedural Programming). See the <a href="/changelog.html">changelog and roadmap</a> for what is coming in <code>p2</code> and <code>p3</code>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="content">
+      <div class="footer-brand">
+        <a class="logo" href="/">
+          <img src="/assets/images/tinoc-hero-mark.svg" alt="" width="30" height="30">
+          <span>Tinoc</span>
+        </a>
+        <p>Meaningful. Accurate. Small. Performance.</p>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="/install.html">Install</a></li>
+        <li><a href="/docs.html">Documentation</a></li>
+        <li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book</a></li>
+        <li><a href="/changelog.html">Changelog &amp; Roadmap</a></li>
+        <li><a href="/community.html">Community</a></li>
+        <li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">Compiler on GitHub</a></li>
+        <li><a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc</a></li>
+        <li><a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Discord</a></li>
+      </ul>
+
+      <ul class="footer-meta">
+        <li>Tinoc <code>beta-v1.0-p1</code></li>
+        <li>Dual-licensed MIT / Apache-2.0</li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js" defer></script>
 </body>
 </html>

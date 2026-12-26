@@ -1,29 +1,27 @@
-# tinoc-website
+# Tinoc Website
 
-Official static website for [**Tinoc**](https://github.com/tinoc-lang/tinoc) (`beta-v1.0-p1`) — a procedural systems programming language with zero hidden costs, direct C11/C23 interop, explicit allocators, and a one-binary toolchain.
-
-Live at **https://tinoc-lang.vercel.app/**
+Static website for the [Tinoc](https://github.com/tinoc-lang/tinoc) programming language (`beta-v1.0-p1`).
 
 ## Pages
 
-| Page | Purpose |
-| --- | --- |
-| [`index.html`](index.html) | Landing page with Agent/Terminal install switcher, live Tinoc → C11 transpile explorer, allocator visualizer, toolchain terminal, stdlib overview, and `p1`/`p2`/`p3` roadmap |
-| [`docs.html`](docs.html) | `beta-v1.0-p1` quick reference, `tinoc.tncc` manifest example, and portal to [The Tinoc Programming Book](https://tinoc-book.vercel.app) |
-| [`install.html`](install.html) | Verified Linux/macOS/Termux (`install.sh`), Windows PowerShell (`install.ps1`), build-from-source, Helix/Neovim/Zed LSP, and AI Agent skill setup |
-| [`changelog.html`](changelog.html) | `beta-v1.0-p1` highlights, rolling builds, and `p2`/`p3` roadmap milestones |
-| [`community.html`](community.html) | Official `tinoc-lang` repositories, Discord, and contributor workflow |
-| [`404.html`](404.html) | Branded error recovery page with root-relative assets |
+- `index.html` — Homepage with intro snippet, 4-tab code switcher (`structs & procs`, `explicit memory`, `c interop`, `libtcc jit`), C11 output example, toolchain CLI example, and compiler error example.
+- `install.html` — Quick install scripts for Linux, macOS, Termux, and Windows, plus build-from-source and editor setup instructions.
+- `docs.html` — Portal to [The Tinoc Book](https://tinoc-book.vercel.app), compiler CLI reference, `std` library overview, and editor/C backend tooling.
+- `changelog.html` — Current `beta-v1.0-p1` release summary and vertical timeline for `p2` and `p3`.
+- `community.html` — Links to Discord, GitHub, The Tinoc Book, and Tinocord.
+- `404.html` — Clean fallback page.
 
 ## Stack
 
-Zero-build static HTML + CSS + vanilla JS:
-- `assets/css/style.css` — Industrial-editorial 2-column design system (Obsidian + Signal Emerald dark mode, Paper + Pine Jade light mode, WCAG AA/AAA).
-- `assets/js/site.js` — Theme toggle, mobile nav drawer, copy-to-clipboard, cached GitHub stats.
-- `assets/js/showcases.js` — Zero-dependency interactive landing-page demos.
+- Pure static HTML, CSS, and minimal vanilla JS (zero build step).
+- Self-hosted open-source fonts in `assets/fonts/` (`Lexend`, `Outfit`, `Cascadia Mono`).
+- `assets/css/style.css` — Single stylesheet using Tinoc's Obsidian (`#0B0E0D`), Pine Jade (`#0D6E4D`), and Signal Emerald (`#10D48B`) palette.
+- `assets/js/site.js` — Tabbed code switcher, sticky section jump bar, and copy-to-clipboard buttons.
 
 ## Local Preview
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8080
 ```
+
+Then open `http://localhost:8080`.

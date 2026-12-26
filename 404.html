@@ -1,137 +1,101 @@
-<!doctype html>
-<html lang="en" data-theme="dark">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>404 — Page Not Found · Tinoc</title>
-<meta name="description" content="Page not found on the Tinoc Programming Language website.">
-<meta name="robots" content="noindex, follow">
-<meta name="author" content="The Tinoc Contributors">
-<meta name="theme-color" content="#0B0E0D" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F6F8F7" media="(prefers-color-scheme: light)">
-<link rel="canonical" href="https://tinoc-lang.vercel.app/404.html">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Tinoc">
-<meta property="og:title" content="404 — Page Not Found · Tinoc">
-<meta property="og:description" content="Page not found on the Tinoc Programming Language website.">
-<meta property="og:url" content="https://tinoc-lang.vercel.app/404.html">
-<meta property="og:image" content="https://tinoc-lang.vercel.app/og-card.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tinoc — Procedural Systems Language">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="404 — Page Not Found · Tinoc">
-<meta name="twitter:description" content="Page not found on the Tinoc Programming Language website.">
-<meta name="twitter:image" content="https://tinoc-lang.vercel.app/og-card.png">
-
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
-<script>
-(() => {
-  try {
-    const s = localStorage.getItem("tinoc-theme");
-    document.documentElement.dataset.theme = (s === "light" || s === "dark") ? s : "dark";
-  } catch { document.documentElement.dataset.theme = "dark"; }
-})();
-</script>
-<link rel="stylesheet" href="/assets/css/style.css">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Tinoc programming language</title>
+  <meta name="description" content="Page not found on the Tinoc programming language website.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="nav-brand" href="/" aria-label="Tinoc home">
-      <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true">
-        <rect width="512" height="512" rx="112" fill="#0B0E0D"/>
-        <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#1F2A25" stroke-width="12"/>
-        <g transform="translate(66.56 66.56) scale(0.74)">
-          <path d="M 110 72 L 354 72 L 306 172 L 306 394 L 260 440 L 206 440 L 206 172 L 64 172 L 64 118 Z" fill="#10D48B"/>
-          <path d="M 392 72 L 448 72 L 448 126 L 402 172 L 344 172 Z" fill="#4AF2B3"/>
-        </g>
-      </svg>
-      <span>TINOC</span>
-      <span class="nav-ver">beta-v1.0-p1</span>
-    </a>
-
-    <nav aria-label="Primary">
-      <ul class="nav-links">
-        <li><a class="nav-link" href="/docs.html">Docs</a></li><li><a class="nav-link" href="/install.html">Install</a></li><li><a class="nav-link" href="/changelog.html">Changelog</a></li><li><a class="nav-link" href="/community.html">Community</a></li><li><a class="nav-link" href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Book ↗</a></li>
-      </ul>
+  <div class="page-header">
+    <nav class="navbar" aria-label="Primary">
+      <div class="content">
+        <a class="logo" href="/">
+          <img src="/assets/images/tinoc-hero-mark.svg" alt="" width="34" height="34">
+          <span>Tinoc</span>
+        </a>
+        <div class="nav-links">
+          <a class="nav-item" href="/install.html">Install</a>
+          <a class="nav-item" href="/docs.html">Docs</a>
+          <a class="nav-item" href="/changelog.html">Changelog</a>
+          <a class="nav-item" href="/community.html">Community</a>
+          <a class="nav-item" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
     </nav>
 
-    <div class="nav-actions">
-      <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme"></button>
-      <a class="btn btn-hide-sm" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a class="btn btn-primary btn-hide-sm" href="/install.html">Install</a>
-      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-    </div>
+    <header class="hero hero--subpage">
+      <div class="content">
+        <h1>404 — Page not found</h1>
+        <p class="hero-subtitle">We could not find that page, so try one of these links instead.</p>
+        <div class="hero-actions">
+          <a class="button" href="/">Go to homepage</a>
+          <a class="button button--secondary" href="/docs.html">Read the docs</a>
+        </div>
+      </div>
+      <img class="home-waves" src="/assets/images/waves.svg" alt="" aria-hidden="true">
+    </header>
   </div>
-</header>
 
-<div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
-  <nav aria-label="Mobile navigation">
-    <ul>
-      <li><a href="/">Home</a></li><li><a href="/docs.html">Docs</a></li><li><a href="/install.html">Install</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/community.html">Community</a></li><li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book ↗</a></li><li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
-    </ul>
-  </nav>
-</div>
+  <main id="main" class="page content">
+    <section class="page-section">
+      <h2>Popular pages</h2>
+      <ul class="doc-links">
+        <li>
+          <a href="/install.html">
+            <h3>Install Tinoc</h3>
+            <p>Download beta-v1.0-p1 or build the compiler from source.</p>
+          </a>
+        </li>
+        <li>
+          <a href="/docs.html">
+            <h3>Documentation</h3>
+            <p>Read the 43-chapter Tinoc Book, CLI reference, and std overview.</p>
+          </a>
+        </li>
+        <li>
+          <a href="/changelog.html">
+            <h3>Changelog &amp; Roadmap</h3>
+            <p>See what works in p1 and what is planned for p2 and p3.</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
 
-<main id="main">
+  <footer class="footer">
+    <div class="content">
+      <div class="footer-brand">
+        <a class="logo" href="/">
+          <img src="/assets/images/tinoc-hero-mark.svg" alt="" width="30" height="30">
+          <span>Tinoc</span>
+        </a>
+        <p>Meaningful. Accurate. Small. Performance.</p>
+      </div>
 
-<section class="band" style="border-bottom:0; padding: clamp(72px, 12vw, 130px) 0;">
-  <div class="container" style="max-width:680px;">
-    <span class="band-num">ERROR 404</span>
-    <h1 style="font-size:clamp(2rem, 5vw, 3.2rem); margin-bottom:14px;">This page didn't compile.</h1>
-    <p style="color:var(--muted); margin-bottom:24px;">The route you requested doesn't exist on <code>tinoc-lang.vercel.app</code>. Jump back to the homepage, install guide, or the 43-chapter Tinoc Book.</p>
-    <div style="display:flex; flex-wrap:wrap; gap:10px;">
-      <a class="btn btn-primary" href="/">Back to Home</a>
-      <a class="btn" href="/docs.html">Docs</a>
-      <a class="btn" href="/install.html">Install</a>
-      <a class="btn" href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Tinoc Book ↗</a>
+      <ul class="footer-links">
+        <li><a href="/install.html">Install</a></li>
+        <li><a href="/docs.html">Documentation</a></li>
+        <li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book</a></li>
+        <li><a href="/changelog.html">Changelog &amp; Roadmap</a></li>
+        <li><a href="/community.html">Community</a></li>
+        <li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">Compiler on GitHub</a></li>
+        <li><a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc</a></li>
+        <li><a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Discord</a></li>
+      </ul>
+
+      <ul class="footer-meta">
+        <li>Tinoc <code>beta-v1.0-p1</code></li>
+        <li>Dual-licensed MIT / Apache-2.0</li>
+      </ul>
     </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-left">
-      <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true">
-        <rect width="512" height="512" rx="112" fill="#0B0E0D"/>
-        <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#1F2A25" stroke-width="12"/>
-        <g transform="translate(66.56 66.56) scale(0.74)">
-          <path d="M 110 72 L 354 72 L 306 172 L 306 394 L 260 440 L 206 440 L 206 172 L 64 172 L 64 118 Z" fill="#10D48B"/>
-          <path d="M 392 72 L 448 72 L 448 126 L 402 172 L 344 172 Z" fill="#4AF2B3"/>
-        </g>
-      </svg>
-      <span>Tinoc <code>beta-v1.0-p1</code> · MIT / Apache-2.0</span>
-    </div>
-    <div class="footer-links">
-      <a href="/docs.html">Docs</a>
-      <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Book</a>
-      <a href="/install.html">Install</a>
-      <a href="/changelog.html">Changelog</a>
-      <a href="/community.html">Community</a>
-      <a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Discord</a>
-    </div>
-  </div>
-</footer>
-
-<script src="/assets/js/site.js" defer></script>
-
+  </footer>
 </body>
 </html>

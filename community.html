@@ -1,218 +1,139 @@
-<!doctype html>
-<html lang="en" data-theme="dark">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Community — Tinoc Programming Language</title>
-<meta name="description" content="Join the Tinoc community on GitHub and Discord, explore official repositories, and contribute to the beta-v1.0-p1 compiler and standard library.">
-<meta name="robots" content="index, follow">
-<meta name="author" content="The Tinoc Contributors">
-<meta name="theme-color" content="#0B0E0D" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F6F8F7" media="(prefers-color-scheme: light)">
-<link rel="canonical" href="https://tinoc-lang.vercel.app/community.html">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Tinoc">
-<meta property="og:title" content="Community — Tinoc Programming Language">
-<meta property="og:description" content="Join the Tinoc community on GitHub and Discord, explore official repositories, and contribute to the beta-v1.0-p1 compiler and standard library.">
-<meta property="og:url" content="https://tinoc-lang.vercel.app/community.html">
-<meta property="og:image" content="https://tinoc-lang.vercel.app/og-card.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tinoc — Procedural Systems Language">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Community — Tinoc Programming Language">
-<meta name="twitter:description" content="Join the Tinoc community on GitHub and Discord, explore official repositories, and contribute to the beta-v1.0-p1 compiler and standard library.">
-<meta name="twitter:image" content="https://tinoc-lang.vercel.app/og-card.png">
-
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
-<script>
-(() => {
-  try {
-    const s = localStorage.getItem("tinoc-theme");
-    document.documentElement.dataset.theme = (s === "light" || s === "dark") ? s : "dark";
-  } catch { document.documentElement.dataset.theme = "dark"; }
-})();
-</script>
-<link rel="stylesheet" href="/assets/css/style.css">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community | Tinoc programming language</title>
+  <meta name="description" content="Join the Tinoc community on GitHub and Discord, read the book, or help improve the compiler and tooling.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="nav-brand" href="/" aria-label="Tinoc home">
-      <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true">
-        <rect width="512" height="512" rx="112" fill="#0B0E0D"/>
-        <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#1F2A25" stroke-width="12"/>
-        <g transform="translate(66.56 66.56) scale(0.74)">
-          <path d="M 110 72 L 354 72 L 306 172 L 306 394 L 260 440 L 206 440 L 206 172 L 64 172 L 64 118 Z" fill="#10D48B"/>
-          <path d="M 392 72 L 448 72 L 448 126 L 402 172 L 344 172 Z" fill="#4AF2B3"/>
-        </g>
-      </svg>
-      <span>TINOC</span>
-      <span class="nav-ver">beta-v1.0-p1</span>
-    </a>
-
-    <nav aria-label="Primary">
-      <ul class="nav-links">
-        <li><a class="nav-link" href="/docs.html">Docs</a></li><li><a class="nav-link" href="/install.html">Install</a></li><li><a class="nav-link" href="/changelog.html">Changelog</a></li><li><a class="nav-link" href="/community.html" aria-current="page">Community</a></li><li><a class="nav-link" href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Book ↗</a></li>
-      </ul>
+  <div class="page-header">
+    <nav class="navbar" aria-label="Primary">
+      <div class="content">
+        <a class="logo" href="/">
+          <img src="/assets/images/tinoc-hero-mark.svg" alt="" width="34" height="34">
+          <span>Tinoc</span>
+        </a>
+        <div class="nav-links">
+          <a class="nav-item" href="/install.html">Install</a>
+          <a class="nav-item" href="/docs.html">Docs</a>
+          <a class="nav-item" href="/changelog.html">Changelog</a>
+          <a class="nav-item" href="/community.html" aria-current="page">Community</a>
+          <a class="nav-item" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
     </nav>
 
-    <div class="nav-actions">
-      <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme"></button>
-      <a class="btn btn-hide-sm" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a class="btn btn-primary btn-hide-sm" href="/install.html">Install</a>
-      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-    </div>
+    <header class="hero hero--subpage">
+      <div class="content">
+        <h1>Community</h1>
+        <p class="hero-subtitle">Where Tinoc developers hang out, share projects, and work on the language.</p>
+      </div>
+      <img class="home-waves" src="/assets/images/waves.svg" alt="" aria-hidden="true">
+    </header>
   </div>
-</header>
 
-<div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
-  <nav aria-label="Mobile navigation">
-    <ul>
-      <li><a href="/">Home</a></li><li><a href="/docs.html">Docs</a></li><li><a href="/install.html">Install</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/community.html" aria-current="page">Community</a></li><li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book ↗</a></li><li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
-    </ul>
-  </nav>
-</div>
+  <main id="main" class="page content">
+    <section class="page-section">
+      <h2>Places to connect</h2>
+      <p>
+        Tinoc is an open-source project dual-licensed under MIT and Apache-2.0. Whether you are trying your first <code>.tnc</code> file or reporting a compiler bug, you are welcome to join in.
+      </p>
 
-<main id="main">
+      <ul class="community-socials">
+        <li>
+          <a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">
+            <span class="community-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <div>
+              <h3>Discord</h3>
+              <p>Ask questions, share what you are building, and chat with compiler authors.</p>
+            </div>
+          </a>
+        </li>
 
-<section class="page-hero">
-  <div class="container">
-    <h1>Community &amp; Contributing</h1>
-    <p>Tinoc is open source under a dual <strong>MIT / Apache-2.0</strong> license. Join the Discord, report compiler bugs with minimal <code>.tnc</code> reproductions, or contribute to the compiler, standard library, book, or editor grammars.</p>
-  </div>
-</section>
+        <li>
+          <a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">
+            <span class="community-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </span>
+            <div>
+              <h3>GitHub (tinoc)</h3>
+              <p>Browse the C compiler source, open issues, and send pull requests.</p>
+            </div>
+          </a>
+        </li>
 
-<section class="band">
-  <div class="container band-grid">
-    <div class="band-rail">
-      <span class="band-num">01 / ECOSYSTEM</span>
-      <h2>Official Repositories</h2>
-      <p>Every core piece of the Tinoc ecosystem lives under <a href="https://github.com/tinoc-lang" target="_blank" rel="noopener noreferrer">github.com/tinoc-lang ↗</a>. Stars on <code>tinoc</code>: <strong data-gh-stars>—</strong>.</p>
+        <li>
+          <a href="https://github.com/tinoc-lang/tinoc_book" target="_blank" rel="noopener noreferrer">
+            <span class="community-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </span>
+            <div>
+              <h3>The Tinoc Book</h3>
+              <p>Help improve the 43 chapters, appendices, and code examples.</p>
+            </div>
+          </a>
+        </li>
+
+        <li>
+          <a href="https://github.com/tinoc-lang/tinocord" target="_blank" rel="noopener noreferrer">
+            <span class="community-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            </span>
+            <div>
+              <h3>Tinocord</h3>
+              <p>Community tooling and Discord bot repository under tinoc-lang.</p>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="page-section">
+      <h2>How to contribute</h2>
+      <p>
+        Good places to start are small bug fixes in the compiler, new examples or fixes in the Tinoc Book, and editor improvements in <a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc</a>. Before opening a large pull request, feel free to start an issue or ask on Discord so we can agree on the design.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="content">
+      <div class="footer-brand">
+        <a class="logo" href="/">
+          <img src="/assets/images/tinoc-hero-mark.svg" alt="" width="30" height="30">
+          <span>Tinoc</span>
+        </a>
+        <p>Meaningful. Accurate. Small. Performance.</p>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="/install.html">Install</a></li>
+        <li><a href="/docs.html">Documentation</a></li>
+        <li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book</a></li>
+        <li><a href="/changelog.html">Changelog &amp; Roadmap</a></li>
+        <li><a href="/community.html">Community</a></li>
+        <li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">Compiler on GitHub</a></li>
+        <li><a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc</a></li>
+        <li><a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Discord</a></li>
+      </ul>
+
+      <ul class="footer-meta">
+        <li>Tinoc <code>beta-v1.0-p1</code></li>
+        <li>Dual-licensed MIT / Apache-2.0</li>
+      </ul>
     </div>
+  </footer>
 
-    <div class="band-body grid-3">
-      <div class="card card-accent">
-        <span class="card-tag">Compiler &amp; Stdlib</span>
-        <h3>tinoc-lang/tinoc</h3>
-        <p>Zero-dependency C23 compiler, C11/C23 codegen, <code>libtcc</code> JIT, <code>std/</code> library, LSP, formatter, and AI Agent skill.</p>
-        <a class="rail-link" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">Open repo ↗</a>
-      </div>
-
-      <div class="card">
-        <span class="card-tag">Documentation</span>
-        <h3>tinoc-lang/tinoc_book</h3>
-        <p>The 43-chapter Tinoc Programming Book (Zola web book + Typst PDF) with 121 compiler-tested <code>.tnc</code> listings.</p>
-        <a class="rail-link" href="https://github.com/tinoc-lang/tinoc_book" target="_blank" rel="noopener noreferrer">Open repo ↗</a>
-      </div>
-
-      <div class="card">
-        <span class="card-tag">Editor Grammars</span>
-        <h3>tinoc-lang/tree-sitter-tinoc</h3>
-        <p>Tree-sitter grammars and queries for <code>.tnc</code> and <code>.tncc</code> across Helix, Neovim, Zed, and bindings.</p>
-        <a class="rail-link" href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">Open repo ↗</a>
-      </div>
-
-      <div class="card">
-        <span class="card-tag">Chat</span>
-        <h3>Discord Server</h3>
-        <p>Ask language questions, share projects, discuss compiler internals, and follow <code>beta-v1.0-p1</code> progress.</p>
-        <a class="rail-link" href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Join Discord ↗</a>
-      </div>
-
-      <div class="card">
-        <span class="card-tag">Library</span>
-        <h3>tinoc-lang/tinocord</h3>
-        <p>Discord API v10 library written in Tinoc.</p>
-        <a class="rail-link" href="https://github.com/tinoc-lang/tinocord" target="_blank" rel="noopener noreferrer">Open repo ↗</a>
-      </div>
-
-      <div class="card">
-        <span class="card-tag">Brand &amp; Media</span>
-        <h3>Brand &amp; Media Kit</h3>
-        <p>Official T-monolith SVGs, retina PNGs, README banners, social card, and color guidelines in <code>assets/BRAND.md</code>.</p>
-        <a class="rail-link" href="https://github.com/tinoc-lang/tinoc/blob/main/assets/BRAND.md" target="_blank" rel="noopener noreferrer">View BRAND.md ↗</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="container band-grid">
-    <div class="band-rail">
-      <span class="band-num">02 / CONTRIBUTE</span>
-      <h2>Contributor Workflow</h2>
-      <p>The compiler is a small C23 unity build with zero external dependencies. See <a href="https://github.com/tinoc-lang/tinoc/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md ↗</a> for the full guide.</p>
-    </div>
-
-    <div class="band-body">
-      <div class="code-box">
-        <div class="code-box-head">
-          <span>Full test suite before opening a PR</span>
-          <button type="button" class="copy-btn" data-copy-text="./build.sh
-./test.sh
-sh tests/test_module_system.sh
-sh tests/test_project_pkg.sh
-python3 tests/test_lsp.py --bin ./out/tinoc
-python3 tests/test_lsp_comprehensive.py --bin ./out/tinoc">copy</button>
-        </div>
-<pre><code>./build.sh
-./test.sh
-sh tests/test_module_system.sh
-sh tests/test_project_pkg.sh
-python3 tests/test_lsp.py --bin ./out/tinoc
-python3 tests/test_lsp_comprehensive.py --bin ./out/tinoc</code></pre>
-      </div>
-
-      <div class="callout" style="margin-top:16px;">
-        <strong>Filing a bug report?</strong> Include your OS/architecture, <code>tinoc --version</code>, C compiler version, a minimal <code>.tnc</code> reproduction, and the exact command + full error output on <a href="https://github.com/tinoc-lang/tinoc/issues" target="_blank" rel="noopener noreferrer">GitHub Issues ↗</a>.
-      </div>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-left">
-      <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true">
-        <rect width="512" height="512" rx="112" fill="#0B0E0D"/>
-        <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#1F2A25" stroke-width="12"/>
-        <g transform="translate(66.56 66.56) scale(0.74)">
-          <path d="M 110 72 L 354 72 L 306 172 L 306 394 L 260 440 L 206 440 L 206 172 L 64 172 L 64 118 Z" fill="#10D48B"/>
-          <path d="M 392 72 L 448 72 L 448 126 L 402 172 L 344 172 Z" fill="#4AF2B3"/>
-        </g>
-      </svg>
-      <span>Tinoc <code>beta-v1.0-p1</code> · MIT / Apache-2.0</span>
-    </div>
-    <div class="footer-links">
-      <a href="/docs.html">Docs</a>
-      <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Book</a>
-      <a href="/install.html">Install</a>
-      <a href="/changelog.html">Changelog</a>
-      <a href="/community.html">Community</a>
-      <a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Discord</a>
-    </div>
-  </div>
-</footer>
-
-<script src="/assets/js/site.js" defer></script>
-
+  <script src="/assets/js/site.js" defer></script>
 </body>
 </html>

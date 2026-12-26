@@ -1,198 +1,121 @@
-<!doctype html>
-<html lang="en" data-theme="dark">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Changelog — Tinoc Programming Language</title>
-<meta name="description" content="Tinoc beta-v1.0-p1 release highlights, rolling builds, and the p1, p2 (PP), and p3 (DDPP) roadmap.">
-<meta name="robots" content="index, follow">
-<meta name="author" content="The Tinoc Contributors">
-<meta name="theme-color" content="#0B0E0D" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F6F8F7" media="(prefers-color-scheme: light)">
-<link rel="canonical" href="https://tinoc-lang.vercel.app/changelog.html">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Tinoc">
-<meta property="og:title" content="Changelog — Tinoc Programming Language">
-<meta property="og:description" content="Tinoc beta-v1.0-p1 release highlights, rolling builds, and the p1, p2 (PP), and p3 (DDPP) roadmap.">
-<meta property="og:url" content="https://tinoc-lang.vercel.app/changelog.html">
-<meta property="og:image" content="https://tinoc-lang.vercel.app/og-card.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tinoc — Procedural Systems Language">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Changelog — Tinoc Programming Language">
-<meta name="twitter:description" content="Tinoc beta-v1.0-p1 release highlights, rolling builds, and the p1, p2 (PP), and p3 (DDPP) roadmap.">
-<meta name="twitter:image" content="https://tinoc-lang.vercel.app/og-card.png">
-
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
-<script>
-(() => {
-  try {
-    const s = localStorage.getItem("tinoc-theme");
-    document.documentElement.dataset.theme = (s === "light" || s === "dark") ? s : "dark";
-  } catch { document.documentElement.dataset.theme = "dark"; }
-})();
-</script>
-<link rel="stylesheet" href="/assets/css/style.css">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changelog &amp; Roadmap | Tinoc programming language</title>
+  <meta name="description" content="Current beta-v1.0-p1 release notes and the roadmap for Tinoc p2 and p3.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="nav-brand" href="/" aria-label="Tinoc home">
-      <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true">
-        <rect width="512" height="512" rx="112" fill="#0B0E0D"/>
-        <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#1F2A25" stroke-width="12"/>
-        <g transform="translate(66.56 66.56) scale(0.74)">
-          <path d="M 110 72 L 354 72 L 306 172 L 306 394 L 260 440 L 206 440 L 206 172 L 64 172 L 64 118 Z" fill="#10D48B"/>
-          <path d="M 392 72 L 448 72 L 448 126 L 402 172 L 344 172 Z" fill="#4AF2B3"/>
-        </g>
-      </svg>
-      <span>TINOC</span>
-      <span class="nav-ver">beta-v1.0-p1</span>
-    </a>
-
-    <nav aria-label="Primary">
-      <ul class="nav-links">
-        <li><a class="nav-link" href="/docs.html">Docs</a></li><li><a class="nav-link" href="/install.html">Install</a></li><li><a class="nav-link" href="/changelog.html" aria-current="page">Changelog</a></li><li><a class="nav-link" href="/community.html">Community</a></li><li><a class="nav-link" href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Book ↗</a></li>
-      </ul>
+  <div class="page-header">
+    <nav class="navbar" aria-label="Primary">
+      <div class="content">
+        <a class="logo" href="/">
+          <img src="/assets/images/tinoc-hero-mark.svg" alt="" width="34" height="34">
+          <span>Tinoc</span>
+        </a>
+        <div class="nav-links">
+          <a class="nav-item" href="/install.html">Install</a>
+          <a class="nav-item" href="/docs.html">Docs</a>
+          <a class="nav-item" href="/changelog.html" aria-current="page">Changelog</a>
+          <a class="nav-item" href="/community.html">Community</a>
+          <a class="nav-item" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
     </nav>
 
-    <div class="nav-actions">
-      <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme"></button>
-      <a class="btn btn-hide-sm" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a class="btn btn-primary btn-hide-sm" href="/install.html">Install</a>
-      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-    </div>
+    <header class="hero hero--subpage">
+      <div class="content">
+        <h1>Changelog &amp; Roadmap</h1>
+        <p class="hero-subtitle">Where Tinoc is right now, and what is planned for the next phases.</p>
+      </div>
+      <img class="home-waves" src="/assets/images/waves.svg" alt="" aria-hidden="true">
+    </header>
   </div>
-</header>
 
-<div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
-  <nav aria-label="Mobile navigation">
-    <ul>
-      <li><a href="/">Home</a></li><li><a href="/docs.html">Docs</a></li><li><a href="/install.html">Install</a></li><li><a href="/changelog.html" aria-current="page">Changelog</a></li><li><a href="/community.html">Community</a></li><li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book ↗</a></li><li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
-    </ul>
-  </nav>
-</div>
+  <main id="main" class="page content">
+    <section class="page-section">
+      <h2>Release timeline</h2>
+      <p>
+        Tinoc is built in three clear phases. Right now, <code>p1</code> is live and usable, and we keep what works today clearly separate from what is still planned.
+      </p>
 
-<main id="main">
+      <ul class="timeline">
+        <li class="timeline-item timeline-item--current">
+          <h3>beta-v1.0-p1 — Current release</h3>
+          <div class="timeline-meta">Phase 1 · Procedural Programming · Zero-dependency C compiler</div>
+          <ul>
+            <li>Unity-build compiler written in C with zero external dependencies.</li>
+            <li>Emits clean C11 code (with optional <code>--c23</code>) for <code>clang</code>, <code>gcc</code>, and <code>tcc</code>, plus built-in <code>libtcc</code> JIT execution for <code>tinoc run</code>.</li>
+            <li>Explicit memory and pointers: <code>&amp;mut</code> borrows, <code>.&amp;</code> reference dereference, <code>.*</code> raw pointer dereference, and <code>defer</code>.</li>
+            <li>Direct C interop with <code>extern &lt;header&gt;</code>, <code>#link</code>, and <code>--emit-header</code> for <code>#export</code> procs.</li>
+            <li>One toolchain: <code>tinoc build</code>, <code>run</code>, <code>check</code>, <code>emit</code>, <code>test</code>, <code>fmt</code>, <code>pkg</code>, <code>lsp</code>, and <code>target</code>.</li>
+            <li>Standard library (<code>std</code>) with explicit allocators, collections, I/O, networking, JSON, HTTP, crypto, and testing.</li>
+            <li>Official 43-chapter <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Tinoc Book</a> and <a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc</a> grammar.</li>
+          </ul>
+        </li>
 
-<section class="page-hero">
-  <div class="container">
-    <h1>Changelog &amp; Releases</h1>
-    <p>Current public beta is <code>beta-v1.0-p1</code>, with automated <code>rolling</code> builds published from <code>main</code> on GitHub Releases.</p>
-    <div class="hero-links" style="margin-top:16px;">
-      <a class="btn btn-primary" href="https://github.com/tinoc-lang/tinoc/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a>
-      <a class="btn" href="https://github.com/tinoc-lang/tinoc/commits/main" target="_blank" rel="noopener noreferrer">Commit History ↗</a>
-    </div>
-  </div>
-</section>
+        <li class="timeline-item">
+          <h3>Phase 2 (p2) — Planned</h3>
+          <div class="timeline-meta">Procedural Programming · Self-hosted compiler</div>
+          <ul>
+            <li>Rewriting and self-hosting the Tinoc compiler in Tinoc itself.</li>
+            <li>Making the procedural language rules, error messages, and standard library more reliable.</li>
+            <li>Broader cross-compilation targets and faster incremental builds.</li>
+          </ul>
+        </li>
 
-<section class="band">
-  <div class="container band-grid">
-    <div class="band-rail">
-      <span class="band-num">CURRENT</span>
-      <h2>beta-v1.0-p1</h2>
-      <p>Public beta on the road to <code>v1.0-p1</code>. Procedural Programming (PP) compiler written in zero-dependency C23.</p>
-    </div>
+        <li class="timeline-item">
+          <h3>Phase 3 (p3) — Planned later</h3>
+          <div class="timeline-meta">Data-Driven Procedural Programming (DDPP)</div>
+          <ul>
+            <li>Adding Data-Driven Procedural Programming (DDPP) features to procedural Tinoc.</li>
+            <li>Built on top of the stable, self-hosted <code>p2</code> foundation.</li>
+          </ul>
+        </li>
+      </ul>
 
-    <div class="band-body">
-      <div class="card card-accent" style="margin-bottom:16px;">
-        <span class="card-tag">Compiler &amp; Codegen</span>
-        <h3>C23 Unity Build + C11/C23 Output + libtcc JIT</h3>
-        <ul>
-          <li>Zero-dependency C23 compiler (<code>src/unity.c</code>) emitting clean, portable C11 (optional C23 via <code>--c23</code>).</li>
-          <li>Built-in <code>libtcc</code> JIT execution for fast debug <code>tinoc run</code> and <code>tinoc test</code> loops.</li>
-          <li>Explicit procedural model: plain <code>struct</code>s, standalone <code>proc</code>s, <code>&amp;mut</code> / <code>.&amp;</code> references, <code>*mut</code> / <code>.*</code> raw pointers, <code>defer</code>/<code>errdefer</code>, tagged <code>Err!T</code> error unions with <code>try</code>/<code>catch</code>, <code>$T</code> generics, and compile-time <code>when</code>.</li>
-          <li>Direct C interop via <code>extern &lt;header&gt;</code> blocks and <code>#link</code> directives.</li>
-        </ul>
+      <p>
+        For commit-by-commit history and pre-built binaries, check <a href="https://github.com/tinoc-lang/tinoc/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="content">
+      <div class="footer-brand">
+        <a class="logo" href="/">
+          <img src="/assets/images/tinoc-hero-mark.svg" alt="" width="30" height="30">
+          <span>Tinoc</span>
+        </a>
+        <p>Meaningful. Accurate. Small. Performance.</p>
       </div>
 
-      <div class="card" style="margin-bottom:16px;">
-        <span class="card-tag">Tooling &amp; Installers</span>
-        <h3>One-Binary Toolchain &amp; Remote Install</h3>
-        <ul>
-          <li>Single executable covering <code>new</code>, <code>init</code>, <code>build</code>, <code>run</code>, <code>test</code>, <code>check</code>, <code>emit</code>, <code>fmt</code> (modern/classic), <code>pkg</code> (SHA-256 <code>tinoc.lock</code>), <code>lsp</code>, <code>target</code>, and <code>clean</code>.</li>
-          <li>Standalone remote installers (<code>install.sh</code> for Linux/macOS/Termux, <code>install.ps1</code> for Windows PowerShell) with SHA-256 verification, <code>--rolling</code>, <code>--version</code>, <code>--helix</code>, <code>--check</code>, and <code>--uninstall</code>.</li>
-          <li>Verified AI Coding Agent skill shipped directly in <code>skills/tinoc/SKILL.md</code> with <code>AGENTS.md</code> and <code>CLAUDE.md</code>.</li>
-        </ul>
-      </div>
+      <ul class="footer-links">
+        <li><a href="/install.html">Install</a></li>
+        <li><a href="/docs.html">Documentation</a></li>
+        <li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book</a></li>
+        <li><a href="/changelog.html">Changelog &amp; Roadmap</a></li>
+        <li><a href="/community.html">Community</a></li>
+        <li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">Compiler on GitHub</a></li>
+        <li><a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc</a></li>
+        <li><a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Discord</a></li>
+      </ul>
 
-      <div class="card">
-        <span class="card-tag">Standard Library &amp; Docs</span>
-        <h3>25 Stdlib Packages + 43-Chapter Book</h3>
-        <ul>
-          <li>Explicit allocators (<code>Arena</code>, <code>FixedBufferAllocator</code>, <code>PoolAllocator</code>, <code>TrackingAllocator</code>), collections (<code>Vec</code>, <code>String</code>, <code>HashMap</code>, <code>HashSet</code>, <code>Deque</code>, <code>BitSet</code>, <code>StrPool</code>), <code>std.json</code>, <code>std.encoding</code>, <code>std.crypto</code>, <code>std.net</code>, <code>std.http</code>, <code>std.sync</code>, and <code>std.log</code>.</li>
-          <li>Companion <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Tinoc Programming Book ↗</a> (8 parts, 43 chapters, 4 appendices, 121 compiler-tested <code>.tnc</code> programs) and PDF release.</li>
-        </ul>
-      </div>
+      <ul class="footer-meta">
+        <li>Tinoc <code>beta-v1.0-p1</code></li>
+        <li>Dual-licensed MIT / Apache-2.0</li>
+      </ul>
     </div>
-  </div>
-</section>
+  </footer>
 
-<section class="band">
-  <div class="container band-grid">
-    <div class="band-rail">
-      <span class="band-num">NEXT PHASES</span>
-      <h2>p2 &amp; p3 Milestones</h2>
-      <p>Clear separation between self-hosting (<code>p2</code>) and Data-Driven Procedural Programming (<code>p3</code>).</p>
-    </div>
-    <div class="band-body grid-2">
-      <div class="card">
-        <span class="card-tag">Phase 2 · PP</span>
-        <h3>v2.0-p2 — Self-Hosted Compiler</h3>
-        <p>Rewrite the compiler in Tinoc itself using its own <code>Arena</code>, <code>StrPool</code>, and <code>Vec</code>. Adds native TLS, async I/O, deeper optimization passes, and expanded cross-platform stdlib coverage.</p>
-      </div>
-      <div class="card">
-        <span class="card-tag">Phase 3 · Planned DDPP</span>
-        <h3>v3.0-p3 — Data-Driven Procedural Programming</h3>
-        <p>First-class data-oriented layout features built into the language: Struct-of-Arrays (SoA) tables, batch pipelines, and cache-friendly slice transformations.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-left">
-      <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true">
-        <rect width="512" height="512" rx="112" fill="#0B0E0D"/>
-        <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#1F2A25" stroke-width="12"/>
-        <g transform="translate(66.56 66.56) scale(0.74)">
-          <path d="M 110 72 L 354 72 L 306 172 L 306 394 L 260 440 L 206 440 L 206 172 L 64 172 L 64 118 Z" fill="#10D48B"/>
-          <path d="M 392 72 L 448 72 L 448 126 L 402 172 L 344 172 Z" fill="#4AF2B3"/>
-        </g>
-      </svg>
-      <span>Tinoc <code>beta-v1.0-p1</code> · MIT / Apache-2.0</span>
-    </div>
-    <div class="footer-links">
-      <a href="/docs.html">Docs</a>
-      <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Book</a>
-      <a href="/install.html">Install</a>
-      <a href="/changelog.html">Changelog</a>
-      <a href="/community.html">Community</a>
-      <a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Discord</a>
-    </div>
-  </div>
-</footer>
-
-<script src="/assets/js/site.js" defer></script>
-
+  <script src="/assets/js/site.js" defer></script>
 </body>
 </html>
