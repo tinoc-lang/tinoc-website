@@ -20,7 +20,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-sans-latin-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/CascadiaMono.woff2" crossorigin>
   <script>document.documentElement.classList.add("js-motion");setTimeout(function(){if(!window.__tinocReady)document.documentElement.classList.remove("js-motion");},1200);</script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=13">
+  <link rel="stylesheet" href="/assets/css/style.css?v=14">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -79,7 +79,7 @@
           </div>
         </div>
       </div>
-      <img class="home-waves" src="/assets/images/waves.svg?v=13" width="1920" height="122" alt="" aria-hidden="true">
+      <img class="home-waves" src="/assets/images/waves.svg?v=14" width="1920" height="122" alt="" aria-hidden="true">
     </header>
   </div>
 
@@ -278,33 +278,43 @@ sqrt(25) = 5.0</code></pre>
             <h3>One front end, two backends</h3>
             <div class="pipeline-scroll">
               <svg class="pipeline-svg" viewBox="0 0 500 174" width="500" height="174" role="img" aria-label="Interactive Tinoc compiler pipeline. Click any stage to inspect it.">
+                <defs>
+                  <pattern id="oxc-dots-pipe" width="16" height="16" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="0.9" fill="rgba(16, 212, 139, 0.14)"/>
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="500" height="174" rx="8" fill="url(#oxc-dots-pipe)"/>
                 <path class="pipe-edge" d="M 106 87 L 146 87"/>
                 <path class="pipe-edge" d="M 280 87 C 306 87, 306 43, 334 43"/>
                 <path class="pipe-edge" d="M 280 87 C 306 87, 306 131, 334 131"/>
 
-                <path class="pipe-pulse" d="M 106 87 L 146 87 M 280 87 C 306 87, 306 43, 334 43"/>
-                <path class="pipe-pulse pipe-pulse--slow" d="M 106 87 L 146 87 M 280 87 C 306 87, 306 131, 334 131"/>
+                <path class="pipe-pulse pipe-pulse--jit" d="M 106 87 L 146 87 M 280 87 C 306 87, 306 43, 334 43"/>
+                <path class="pipe-pulse pipe-pulse--slow pipe-pulse--c11" d="M 106 87 L 146 87 M 280 87 C 306 87, 306 131, 334 131"/>
 
                 <g class="pipe-node" data-pipe-stage="source" role="button" tabindex="0" aria-pressed="false">
                   <rect class="pipe-box" x="4" y="59" width="102" height="56" rx="6"/>
+                  <circle class="pipe-dot" cx="15" cy="70" r="2.6"/>
                   <text class="pipe-label" x="55" y="82" text-anchor="middle">source.tnc</text>
                   <text class="pipe-sub" x="55" y="101" text-anchor="middle">structs &middot; procs</text>
                 </g>
 
                 <g class="pipe-node" data-pipe-stage="frontend" role="button" tabindex="0" aria-pressed="false">
                   <rect class="pipe-box" x="146" y="55" width="134" height="64" rx="6"/>
+                  <circle class="pipe-dot" cx="157" cy="66" r="2.6"/>
                   <text class="pipe-label" x="213" y="81" text-anchor="middle">tinoc front end</text>
                   <text class="pipe-sub" x="213" y="101" text-anchor="middle">lex &middot; parse &middot; sema</text>
                 </g>
 
                 <g class="pipe-node is-active" data-pipe-stage="jit" role="button" tabindex="0" aria-pressed="true">
                   <rect class="pipe-box pipe-box--accent" x="334" y="14" width="162" height="58" rx="6"/>
+                  <circle class="pipe-dot" cx="346" cy="26" r="2.6"/>
                   <text class="pipe-label" x="415" y="39" text-anchor="middle">libtcc JIT</text>
                   <text class="pipe-sub" x="415" y="57" text-anchor="middle">tinoc run (in-memory)</text>
                 </g>
 
                 <g class="pipe-node" data-pipe-stage="c11" role="button" tabindex="0" aria-pressed="false">
                   <rect class="pipe-box" x="334" y="102" width="162" height="58" rx="6"/>
+                  <circle class="pipe-dot" cx="346" cy="114" r="2.6"/>
                   <text class="pipe-label" x="415" y="127" text-anchor="middle">C11 / C23 emit</text>
                   <text class="pipe-sub" x="415" y="145" text-anchor="middle">clang / gcc (-O2)</text>
                 </g>
@@ -385,12 +395,225 @@ sqrt(25) = 5.0</code></pre>
       </div>
     </section>
 
+    <div class="showcase-band use-cases-band">
+      <section class="content use-cases-section" data-tabs data-reveal>
+        <h2 class="showcase-heading">Use Tinoc for</h2>
+        <p class="showcase-lead">
+          One small language for tools, C libraries, network services, and custom memory layouts.
+        </p>
+
+        <div class="tab-bar-shell">
+          <div class="tab-bar-wrap">
+            <div class="tab-bar-scroll">
+              <div class="tab-bar" role="tablist" aria-label="Tinoc use cases">
+                <button class="tab-bar__btn" type="button" role="tab" id="uc-tab-cli" aria-controls="uc-panel-cli" aria-selected="true" tabindex="0">CLI &amp; tools</button>
+                <button class="tab-bar__btn" type="button" role="tab" id="uc-tab-c" aria-controls="uc-panel-c" aria-selected="false" tabindex="-1">C drop-ins</button>
+                <button class="tab-bar__btn" type="button" role="tab" id="uc-tab-net" aria-controls="uc-panel-net" aria-selected="false" tabindex="-1">network &amp; bots</button>
+                <button class="tab-bar__btn" type="button" role="tab" id="uc-tab-sys" aria-controls="uc-panel-sys" aria-selected="false" tabindex="-1">custom memory</button>
+              </div>
+              <div class="tab-bar__underline" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="uc-panel-cli" aria-labelledby="uc-tab-cli">
+          <div class="tab-panel__info">
+            <h3>Fast single-file CLI tools</h3>
+            <p>
+              Compile straight to a native binary with <code>clang</code> or <code>gcc</code>, with no runtime to ship. The standard library gives you files, paths, arguments, and formatting out of the box.
+            </p>
+            <div class="uc-pills">
+              <span>std.os</span>
+              <span>std.fs</span>
+              <span>std.path</span>
+              <span>std.fmt</span>
+            </div>
+          </div>
+          <div class="tab-panel__code">
+            <div class="code-card">
+              <div class="code-card__bar">
+                <span class="code-card__file">wc.tnc</span>
+                <button class="copy-btn" type="button" data-copy-code aria-label="Copy wc.tnc">Copy</button>
+              </div>
+              <pre><code><span class="code-keyword">import</span> std;
+<span class="code-keyword">import</span> std.fs;
+
+<span class="code-keyword">proc</span> <span class="code-fn">main</span>(): <span class="code-type">i32</span> {
+    <span class="code-keyword">let</span> data = std.fs.<span class="code-fn">read_file</span>(<span class="code-string">"README.md"</span>);
+    std.io.<span class="code-fn">printlnf</span>(<span class="code-string">"bytes: {}"</span>, data.<span class="code-fn">len</span>());
+    <span class="code-keyword">return</span> <span class="code-number">0</span>;
+}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="uc-panel-c" aria-labelledby="uc-tab-c" hidden>
+          <div class="tab-panel__info">
+            <h3>Drop into existing C codebases</h3>
+            <p>
+              Link C libraries directly with <code>extern &lt;header&gt;</code> and <code>#link</code>, or export Tinoc procs back to C with <code>#export</code> and <code>--emit-header</code>.
+            </p>
+            <svg class="oxc-svg oxc-svg--bridge" viewBox="0 0 420 108" width="420" height="108" role="img" aria-label="Tinoc C interop bridge: app.tnc connects directly through extern and #link to C libraries with no wrapper layer.">
+              <defs>
+                <pattern id="oxc-dots-bridge" width="14" height="14" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="0.85" fill="rgba(16, 212, 139, 0.14)"/>
+                </pattern>
+              </defs>
+              <rect x="0" y="0" width="420" height="108" rx="8" fill="url(#oxc-dots-bridge)"/>
+              <path class="pipe-edge" d="M 104 44 L 154 44 M 266 44 L 316 44"/>
+              <path class="pipe-edge" d="M 104 64 L 154 64 M 266 64 L 316 64"/>
+              <path class="pipe-pulse" d="M 104 44 L 154 44 M 266 44 L 316 44"/>
+              <path class="pipe-pulse pipe-pulse--rev" d="M 316 64 L 266 64 M 154 64 L 104 64"/>
+
+              <rect class="pipe-box" x="10" y="24" width="94" height="60" rx="6"/>
+              <text class="pipe-label" x="57" y="49" text-anchor="middle">app.tnc</text>
+              <text class="pipe-sub" x="57" y="67" text-anchor="middle">#export</text>
+
+              <rect class="pipe-box pipe-box--accent" x="154" y="20" width="112" height="68" rx="6"/>
+              <text class="pipe-label" x="210" y="48" text-anchor="middle">extern / #link</text>
+              <text class="pipe-sub" x="210" y="67" text-anchor="middle">zero wrappers</text>
+
+              <rect class="pipe-box" x="316" y="24" width="94" height="60" rx="6"/>
+              <text class="pipe-label" x="363" y="49" text-anchor="middle">C libs</text>
+              <text class="pipe-sub" x="363" y="67" text-anchor="middle">libc &middot; ssl</text>
+            </svg>
+            <div class="uc-pills">
+              <span>extern &lt;header&gt;</span>
+              <span>#link</span>
+              <span>#export</span>
+              <span>--emit-header</span>
+            </div>
+          </div>
+          <div class="tab-panel__code">
+            <div class="code-card">
+              <div class="code-card__bar">
+                <span class="code-card__file">math_export.tnc</span>
+                <button class="copy-btn" type="button" data-copy-code aria-label="Copy math_export.tnc">Copy</button>
+              </div>
+              <pre><code><span class="code-operator">#export</span>
+<span class="code-keyword">proc</span> <span class="code-fn">clamp_i32</span>(v: <span class="code-type">i32</span>, lo: <span class="code-type">i32</span>, hi: <span class="code-type">i32</span>): <span class="code-type">i32</span> {
+    <span class="code-keyword">if</span> v &lt; lo { <span class="code-keyword">return</span> lo; }
+    <span class="code-keyword">if</span> v &gt; hi { <span class="code-keyword">return</span> hi; }
+    <span class="code-keyword">return</span> v;
+}
+<span class="code-comment">// tinoc build --emit-header math_export.tnc</span></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="uc-panel-net" aria-labelledby="uc-tab-net" hidden>
+          <div class="tab-panel__info">
+            <h3>Network clients and Discord bots</h3>
+            <p>
+              Combine <code>std.net</code>, <code>std.json</code>, and <code>std.http</code> with C TLS libraries via <code>extern</code>. <a href="https://github.com/tinoc-lang/tinocord" target="_blank" rel="noopener noreferrer">Tinocord<span class="sr-only"> (opens in new tab)</span></a> is a real Discord API v10 library written in pure Tinoc.
+            </p>
+            <div class="uc-pills">
+              <span>std.net</span>
+              <span>std.http</span>
+              <span>std.json</span>
+              <span>Tinocord</span>
+            </div>
+          </div>
+          <div class="tab-panel__code">
+            <div class="code-card">
+              <div class="code-card__bar">
+                <span class="code-card__file">bot_ping.tnc</span>
+                <button class="copy-btn" type="button" data-copy-code aria-label="Copy bot_ping.tnc">Copy</button>
+              </div>
+              <pre><code><span class="code-keyword">import</span> std;
+<span class="code-keyword">import</span> std.json;
+
+<span class="code-keyword">proc</span> <span class="code-fn">on_message</span>(content: <span class="code-type">str</span>): <span class="code-type">str</span> {
+    <span class="code-keyword">if</span> content == <span class="code-string">"!ping"</span> {
+        <span class="code-keyword">return</span> <span class="code-string">"pong from tinoc"</span>;
+    }
+    <span class="code-keyword">return</span> <span class="code-string">""</span>;
+}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="uc-panel-sys" aria-labelledby="uc-tab-sys" hidden>
+          <div class="tab-panel__info">
+            <h3>Parsers and predictable memory</h3>
+            <p>
+              Use stack-backed <code>FixedBufferAllocator</code> or scratch <code>Arena</code> slabs when you want zero heap fragmentation and deterministic cleanup with <code>defer</code>.
+            </p>
+            <div class="uc-pills">
+              <span>Arena</span>
+              <span>FixedBufferAllocator</span>
+              <span>PoolAllocator</span>
+              <span>TrackingAllocator</span>
+            </div>
+          </div>
+          <div class="tab-panel__code">
+            <div class="code-card">
+              <div class="code-card__bar">
+                <span class="code-card__file">scratch.tnc</span>
+                <button class="copy-btn" type="button" data-copy-code aria-label="Copy scratch.tnc">Copy</button>
+              </div>
+              <pre><code><span class="code-keyword">import</span> std.mem : <span class="code-type">FixedBufferAllocator</span>;
+<span class="code-keyword">import</span> std.collections : <span class="code-type">Vec</span>;
+
+<span class="code-keyword">proc</span> <span class="code-fn">parse_batch</span>(): <span class="code-type">i32</span> {
+    <span class="code-keyword">mut</span> buf: [<span class="code-number">4096</span>]<span class="code-type">u8</span> = <span class="code-number">0</span>;
+    <span class="code-keyword">mut</span> fba = <span class="code-type">FixedBufferAllocator</span>.<span class="code-fn">init</span>(buf[..]);
+    <span class="code-keyword">mut</span> tokens = <span class="code-type">Vec</span>(<span class="code-type">i32</span>).<span class="code-fn">init_in</span>(fba.<span class="code-fn">allocator</span>());
+    tokens.<span class="code-fn">push</span>(<span class="code-number">1</span>);
+    <span class="code-keyword">return</span> <span class="code-operator">@cast</span>(<span class="code-type">i32</span>, tokens.<span class="code-fn">len</span>());
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
     <section class="content home-pair" data-reveal>
       <div class="pair-text">
         <h2>All tools in one binary</h2>
         <p>
           Tinoc includes a formatter, test runner, package manager, and language server with the compiler, so you do not need extra tools.
         </p>
+        <svg class="oxc-svg oxc-svg--hub" viewBox="0 0 420 156" width="420" height="156" role="img" aria-label="Single tinoc binary powers build, run, check, fmt, and lsp commands.">
+          <defs>
+            <pattern id="oxc-dots-hub" width="14" height="14" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="0.85" fill="rgba(16, 212, 139, 0.14)"/>
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="420" height="156" rx="8" fill="url(#oxc-dots-hub)"/>
+
+          <path class="pipe-edge" d="M 122 78 C 190 78, 212 22, 286 22"/>
+          <path class="pipe-edge" d="M 122 78 C 190 78, 212 50, 286 50"/>
+          <path class="pipe-edge" d="M 122 78 L 286 78"/>
+          <path class="pipe-edge" d="M 122 78 C 190 78, 212 106, 286 106"/>
+          <path class="pipe-edge" d="M 122 78 C 190 78, 212 134, 286 134"/>
+
+          <path class="pipe-pulse" d="M 122 78 C 190 78, 212 22, 286 22"/>
+          <path class="pipe-pulse pipe-pulse--d1" d="M 122 78 C 190 78, 212 50, 286 50"/>
+          <path class="pipe-pulse pipe-pulse--d2" d="M 122 78 L 286 78"/>
+          <path class="pipe-pulse pipe-pulse--d3" d="M 122 78 C 190 78, 212 106, 286 106"/>
+          <path class="pipe-pulse pipe-pulse--d4" d="M 122 78 C 190 78, 212 134, 286 134"/>
+
+          <rect class="pipe-box pipe-box--accent" x="14" y="48" width="108" height="60" rx="7"/>
+          <circle class="pipe-dot pipe-dot--on" cx="26" cy="60" r="2.5"/>
+          <text class="pipe-label" x="68" y="75" text-anchor="middle">tinoc</text>
+          <text class="pipe-sub" x="68" y="93" text-anchor="middle">1 C23 binary</text>
+
+          <rect class="pipe-box" x="286" y="10" width="120" height="24" rx="5"/>
+          <text class="pipe-sub pipe-sub--hi" x="346" y="26" text-anchor="middle">build &middot; emit</text>
+
+          <rect class="pipe-box" x="286" y="38" width="120" height="24" rx="5"/>
+          <text class="pipe-sub pipe-sub--hi" x="346" y="54" text-anchor="middle">run (libtcc)</text>
+
+          <rect class="pipe-box" x="286" y="66" width="120" height="24" rx="5"/>
+          <text class="pipe-sub pipe-sub--hi" x="346" y="82" text-anchor="middle">check &middot; test</text>
+
+          <rect class="pipe-box" x="286" y="94" width="120" height="24" rx="5"/>
+          <text class="pipe-sub pipe-sub--hi" x="346" y="110" text-anchor="middle">fmt &middot; pkg</text>
+
+          <rect class="pipe-box" x="286" y="122" width="120" height="24" rx="5"/>
+          <text class="pipe-sub pipe-sub--hi" x="346" y="138" text-anchor="middle">tinoc lsp</text>
+        </svg>
       </div>
       <div class="pair-code">
         <div class="code-card">
@@ -440,7 +663,7 @@ tinoc fmt --check</code></pre>
     </section>
 
     <div class="closing-wave-wrap" aria-hidden="true">
-      <img class="closing-wave" src="/assets/images/waves-closing.svg?v=13" width="1920" height="122" alt="">
+      <img class="closing-wave" src="/assets/images/waves-closing.svg?v=14" width="1920" height="122" alt="">
     </div>
 
     <section class="home-closing">
@@ -464,7 +687,7 @@ tinoc fmt --check</code></pre>
     </section>
 
     <div class="closing-wave-wrap closing-wave-wrap--mist" aria-hidden="true">
-      <img class="closing-wave" src="/assets/images/waves-mist-footer.svg?v=13" width="1920" height="122" alt="">
+      <img class="closing-wave" src="/assets/images/waves-mist-footer.svg?v=14" width="1920" height="122" alt="">
     </div>
   </main>
 
@@ -497,6 +720,6 @@ tinoc fmt --check</code></pre>
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=13" defer></script>
+  <script src="/assets/js/site.js?v=14" defer></script>
 </body>
 </html>

@@ -887,4 +887,25 @@
     });
   });
 
+
+  // 12. Arrow-key keyboard navigation for interactive tablists
+  document.querySelectorAll('[data-install-switch] [role="tablist"], [data-c11-explorer] [role="tablist"], [data-mem-lab] [role="tablist"]').forEach(function (list) {
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    if (tabs.length < 2) return;
+    tabs.forEach(function (tab, idx) {
+      tab.addEventListener("keydown", function (e) {
+        var next = null;
+        if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = tabs.length - 1;
+        if (next !== null) {
+          e.preventDefault();
+          tabs[next].focus();
+          tabs[next].click();
+        }
+      });
+    });
+  });
+
 })();

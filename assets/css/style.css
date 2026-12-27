@@ -2604,6 +2604,99 @@ a:hover .ext-arrow {
   }
 }
 
+
+/* ==========================================================================
+   Elixir-Style Use Cases + Oxc-Style Animated SVGs (v14)
+   ========================================================================== */
+
+.use-cases-band {
+  margin-top: 32px;
+}
+
+.use-cases-section {
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.uc-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.uc-pills span {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-emerald-soft);
+  background-color: rgba(16, 212, 139, 0.08);
+  border: 1px solid rgba(16, 212, 139, 0.22);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.oxc-svg {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  display: block;
+  margin-top: 18px;
+  border: 1px solid var(--color-obsidian-hairline);
+  border-radius: 10px;
+  background-color: var(--color-code-bg);
+}
+
+.oxc-svg--bridge {
+  margin-top: 16px;
+}
+
+.pipe-dot {
+  fill: var(--color-obsidian-border);
+  transition: fill 180ms var(--ease-out-quart);
+}
+
+.pipe-node.is-active .pipe-dot,
+.pipe-dot--on {
+  fill: var(--color-emerald);
+  animation: dot-pulse 2.2s ease-in-out infinite;
+}
+
+.pipe-sub--hi {
+  fill: var(--color-text-main);
+}
+
+.pipe-pulse--rev {
+  animation-direction: reverse;
+  animation-duration: 3.1s;
+}
+
+.pipe-pulse--d1 { animation-delay: 0.4s; }
+.pipe-pulse--d2 { animation-delay: 0.8s; }
+.pipe-pulse--d3 { animation-delay: 1.2s; }
+.pipe-pulse--d4 { animation-delay: 1.6s; }
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.c11-explorer,
+.mem-lab__card {
+  position: relative;
+  background-image: radial-gradient(ellipse at 14% 0%, rgba(16, 212, 139, 0.06), transparent 52%);
+}
+
+@media (max-width: 719px) {
+  .use-cases-section {
+    padding-top: 52px;
+    padding-bottom: 52px;
+  }
+
+  .oxc-svg {
+    max-width: 100%;
+  }
+}
+
 /* ==========================================================================
    Reduced Motion Accessibility
    ========================================================================== */
