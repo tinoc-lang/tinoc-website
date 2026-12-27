@@ -768,7 +768,7 @@ li code {
   border-radius: 0;
   box-shadow: none;
   padding: 18px 20px;
-  min-height: 256px;
+  min-height: 0;
 }
 
 .jit-result {
@@ -2108,7 +2108,7 @@ a:hover .ext-arrow {
   }
 
   .inspector__modes {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
   }
 }
 
