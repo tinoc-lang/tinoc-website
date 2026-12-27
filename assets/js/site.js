@@ -543,4 +543,348 @@
       });
     });
   }
+
+  // 7. Hero Terminal / AI Agent install switcher
+  document.querySelectorAll("[data-install-switch]").forEach(function (box) {
+    var modes = {
+      terminal: "curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh",
+      agent: "Set up Tinoc from https://github.com/tinoc-lang/tinoc and read https://tinoc-book.vercel.app"
+    };
+    var tabs = box.querySelectorAll("[data-install-mode]");
+    var codeEl = box.querySelector("[data-install-text]");
+    var copyBtn = box.querySelector("[data-install-copy]");
+    if (!codeEl || !copyBtn) return;
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var mode = tab.getAttribute("data-install-mode");
+        var text = modes[mode] || modes.terminal;
+        tabs.forEach(function (t) {
+          t.setAttribute("aria-selected", t === tab ? "true" : "false");
+        });
+        codeEl.textContent = text;
+        copyBtn.setAttribute("data-copy", text);
+        copyBtn.textContent = "Copy";
+      });
+    });
+  });
+
+  // 8. Live synchronized Tinoc <-> C11 explorer
+  document.querySelectorAll("[data-c11-explorer]").forEach(function (root) {
+    var presets = {
+      point: {
+        srcName: "point.tnc",
+        outName: "tinoc emit point.tnc (C11)",
+        copyText: "struct Point {\n    x: i32;\n    y: i32;\n}\n\nproc add(a: Point, b: Point): Point {\n    return Point{ .x = a.x + b.x, .y = a.y + b.y };\n}\n\nproc main(): i32 {\n    let p = add(Point{ .x = 3, .y = 4 }, Point{ .x = 1, .y = 2 });\n    return p.x + p.y;\n}",
+        defaultCaption: "Hover or tap any Tinoc block to highlight the C11 lines it emits.",
+        blocks: [
+          {
+            id: "1",
+            caption: "struct Point compiles to a plain C11 struct with fixed-width int32_t fields.",
+            src: '<span class="code-keyword">struct</span> <span class="code-type">Point</span> {\n    x: <span class="code-type">i32</span>;\n    y: <span class="code-type">i32</span>;\n}',
+            out: '<span class="code-keyword">typedef struct</span> <span class="code-type">tnc_m1__Point</span> <span class="code-type">tnc_m1__Point</span>;\n<span class="code-keyword">struct</span> <span class="code-type">tnc_m1__Point</span> {\n    <span class="code-type">int32_t</span> x;\n    <span class="code-type">int32_t</span> y;\n};'
+          },
+          {
+            id: "2",
+            caption: "proc add becomes a static C11 function with checked integer addition helpers.",
+            src: '<span class="code-keyword">proc</span> <span class="code-fn">add</span>(a: <span class="code-type">Point</span>, b: <span class="code-type">Point</span>): <span class="code-type">Point</span> {\n    <span class="code-keyword">return</span> <span class="code-type">Point</span>{ .x = a.x + b.x, .y = a.y + b.y };\n}',
+            out: '<span class="code-keyword">static</span> <span class="code-type">tnc_m1__Point</span> <span class="code-fn">tnc_m1__add</span>(<span class="code-type">tnc_m1__Point</span> a, <span class="code-type">tnc_m1__Point</span> b) {\n    <span class="code-keyword">return</span> (<span class="code-type">tnc_m1__Point</span>){\n        .x = <span class="code-fn">tinoc_add_i32</span>(a.x, b.x),\n        .y = <span class="code-fn">tinoc_add_i32</span>(a.y, b.y)\n    };\n}'
+          },
+          {
+            id: "3",
+            caption: "Named struct literals map directly to C11 compound literals.",
+            src: '<span class="code-keyword">proc</span> <span class="code-fn">main</span>(): <span class="code-type">i32</span> {\n    <span class="code-keyword">let</span> p = <span class="code-fn">add</span>(<span class="code-type">Point</span>{ .x = <span class="code-number">3</span>, .y = <span class="code-number">4</span> }, <span class="code-type">Point</span>{ .x = <span class="code-number">1</span>, .y = <span class="code-number">2</span> });\n    <span class="code-keyword">return</span> p.x + p.y;\n}',
+            out: '<span class="code-type">int32_t</span> <span class="code-fn">tnc_main</span>(<span class="code-keyword">void</span>) {\n    <span class="code-type">tnc_m1__Point</span> p = <span class="code-fn">tnc_m1__add</span>((<span class="code-type">tnc_m1__Point</span>){.x=3,.y=4}, (<span class="code-type">tnc_m1__Point</span>){.x=1,.y=2});\n    <span class="code-keyword">return</span> <span class="code-fn">tinoc_add_i32</span>(p.x, p.y);\n}'
+          }
+        ]
+      },
+      arena: {
+        srcName: "arena.tnc",
+        outName: "tinoc emit arena.tnc (C11)",
+        copyText: "mut arena = Arena.create(kb(16));\ndefer arena.destroy();\n\nmut nums = Vec(i32).init_in(arena.allocator());\nnums.push(42);\nreturn nums.at(0);",
+        defaultCaption: "Hover or tap any Tinoc block to see how defer lowers to C11 cleanup before return.",
+        blocks: [
+          {
+            id: "1",
+            caption: "Arena.create allocates one contiguous slab upfront with no hidden heap calls.",
+            src: '<span class="code-keyword">mut</span> arena = <span class="code-type">Arena</span>.<span class="code-fn">create</span>(<span class="code-fn">kb</span>(<span class="code-number">16</span>));',
+            out: '<span class="code-type">tnc_Arena</span> arena = <span class="code-fn">tnc_Arena__create</span>(<span class="code-fn">tnc_kb</span>(<span class="code-number">16</span>));'
+          },
+          {
+            id: "2",
+            caption: "defer is recorded by the compiler and inserted automatically on every exit path.",
+            src: '<span class="code-keyword">defer</span> arena.<span class="code-fn">destroy</span>();',
+            out: '<span class="code-comment">/* deferred: emitted right before return below */</span>'
+          },
+          {
+            id: "3",
+            caption: "Before returning, Tinoc captures the return value and runs arena.destroy().",
+            src: '<span class="code-keyword">mut</span> nums = <span class="code-type">Vec</span>(<span class="code-type">i32</span>).<span class="code-fn">init_in</span>(arena.<span class="code-fn">allocator</span>());\nnums.<span class="code-fn">push</span>(<span class="code-number">42</span>);\n<span class="code-keyword">return</span> nums.<span class="code-fn">at</span>(<span class="code-number">0</span>);',
+            out: '<span class="code-type">tnc_Vec_i32</span> nums = <span class="code-fn">tnc_Vec_i32__init_in</span>(<span class="code-fn">tnc_Arena__allocator</span>(&amp;arena));\n<span class="code-fn">tnc_Vec_i32__push</span>(&amp;nums, <span class="code-number">42</span>);\n<span class="code-type">int32_t</span> _ret = <span class="code-fn">tnc_Vec_i32__at</span>(&amp;nums, <span class="code-number">0</span>);\n<span class="code-fn">tnc_Arena__destroy</span>(&amp;arena);\n<span class="code-keyword">return</span> _ret;'
+          }
+        ]
+      }
+    };
+
+    var srcEl = root.querySelector("[data-c11-src]");
+    var outEl = root.querySelector("[data-c11-out]");
+    var srcNameEl = root.querySelector("[data-c11-src-name]");
+    var outNameEl = root.querySelector("[data-c11-out-name]");
+    var capEl = root.querySelector("[data-c11-caption]");
+    var splitView = root.querySelector('[data-c11-view="split"]');
+    var jitView = root.querySelector('[data-c11-view="jit"]');
+    var copyBtn = root.querySelector("[data-c11-copy]");
+    var btns = root.querySelectorAll("[data-c11-preset]");
+    var activePreset = "point";
+
+    function highlightSync(syncId, caption) {
+      root.querySelectorAll(".c11-block").forEach(function (el) {
+        el.classList.toggle("is-sync", el.getAttribute("data-sync") === syncId);
+      });
+      if (capEl && caption) capEl.textContent = caption;
+    }
+
+    function renderPreset(name) {
+      activePreset = name;
+      btns.forEach(function (b) {
+        var on = b.getAttribute("data-c11-preset") === name;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        b.setAttribute("tabindex", on ? "0" : "-1");
+      });
+
+      if (name === "jit") {
+        if (splitView) splitView.hidden = true;
+        if (jitView) jitView.hidden = false;
+        if (copyBtn) copyBtn.setAttribute("data-copy", "tinoc run point.tnc");
+        if (capEl) capEl.textContent = "libtcc compiles and runs point.tnc in memory with no linker step.";
+        return;
+      }
+
+      var data = presets[name] || presets.point;
+      if (splitView) splitView.hidden = false;
+      if (jitView) jitView.hidden = true;
+      if (srcNameEl) srcNameEl.textContent = data.srcName;
+      if (outNameEl) outNameEl.textContent = data.outName;
+      if (copyBtn) copyBtn.setAttribute("data-copy", data.copyText);
+      if (capEl) capEl.textContent = data.defaultCaption;
+
+      srcEl.innerHTML = data.blocks
+        .map(function (b) {
+          return '<span class="c11-block" data-sync="' + b.id + '" tabindex="0">' + b.src + "</span>";
+        })
+        .join("\n");
+      outEl.innerHTML = data.blocks
+        .map(function (b) {
+          return '<span class="c11-block" data-sync="' + b.id + '" tabindex="0">' + b.out + "</span>";
+        })
+        .join("\n");
+
+      root.querySelectorAll(".c11-block").forEach(function (el) {
+        var sid = el.getAttribute("data-sync");
+        var match = data.blocks.filter(function (b) { return b.id === sid; })[0];
+        var cap = match ? match.caption : data.defaultCaption;
+        el.addEventListener("mouseenter", function () { highlightSync(sid, cap); });
+        el.addEventListener("focus", function () { highlightSync(sid, cap); });
+        el.addEventListener("click", function () { highlightSync(sid, cap); });
+      });
+
+      highlightSync("1", data.blocks[0].caption);
+    }
+
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        renderPreset(b.getAttribute("data-c11-preset"));
+      });
+    });
+
+    renderPreset("point");
+  });
+
+  // 9. Interactive compiler pipeline stage inspector
+  document.querySelectorAll("[data-pipeline]").forEach(function (frame) {
+    var stages = {
+      source: {
+        title: "source.tnc",
+        cmd: "structs + procs",
+        desc: "Plain Tinoc source files with no header files or preprocessor macros. Imports resolve modules directly."
+      },
+      frontend: {
+        title: "tinoc front end",
+        cmd: "tinoc check point.tnc",
+        desc: "Single C23 unity binary runs lexer, parser, and semantic type checker with exact file:line:col errors."
+      },
+      jit: {
+        title: "libtcc JIT",
+        cmd: "tinoc run point.tnc",
+        desc: "Compiles emitted C directly in memory with no linker step for fast edit-and-run loops."
+      },
+      c11: {
+        title: "C11 / C23 emit",
+        cmd: "tinoc build --release",
+        desc: "Emits readable C11 (or C23 with --c23) and hands it to clang or gcc at -O2 (or -O3 with --fast)."
+      }
+    };
+    var nodes = frame.querySelectorAll("[data-pipe-stage]");
+    var titleEl = frame.querySelector("[data-pipe-title]");
+    var cmdEl = frame.querySelector("[data-pipe-cmd]");
+    var descEl = frame.querySelector("[data-pipe-desc]");
+
+    function selectStage(key) {
+      var info = stages[key];
+      if (!info) return;
+      nodes.forEach(function (n) {
+        var on = n.getAttribute("data-pipe-stage") === key;
+        n.classList.toggle("is-active", on);
+        n.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (titleEl) titleEl.textContent = info.title;
+      if (cmdEl) cmdEl.textContent = info.cmd;
+      if (descEl) descEl.textContent = info.desc;
+    }
+
+    nodes.forEach(function (n) {
+      var key = n.getAttribute("data-pipe-stage");
+      n.addEventListener("click", function () { selectStage(key); });
+      n.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectStage(key);
+        }
+      });
+    });
+  });
+
+  // 10. Interactive std.mem allocator visualizer
+  document.querySelectorAll("[data-mem-lab]").forEach(function (lab) {
+    var capacity = 4096;
+    var kind = "arena";
+    var blocks = [{ type: "vec", size: 512, label: "512B" }];
+    var leaked = false;
+
+    var tabs = lab.querySelectorAll("[data-alloc-kind]");
+    var titleEl = lab.querySelector("[data-mem-title]");
+    var usageEl = lab.querySelector("[data-mem-usage]");
+    var barEl = lab.querySelector("[data-mem-bar]");
+    var statusEl = lab.querySelector("[data-mem-status]");
+    var codeEl = lab.querySelector("[data-mem-code]");
+    var freeBtn = lab.querySelector("[data-mem-free-btn]");
+
+    var configs = {
+      arena: {
+        title: "Arena (4096 B slab)",
+        freeLabel: "defer arena.destroy()",
+        code: '<span class="code-keyword">mut</span> arena = <span class="code-type">Arena</span>.<span class="code-fn">create</span>(<span class="code-fn">kb</span>(<span class="code-number">4</span>));\n<span class="code-keyword">defer</span> arena.<span class="code-fn">destroy</span>();\n<span class="code-keyword">mut</span> nums = <span class="code-type">Vec</span>(<span class="code-type">i32</span>).<span class="code-fn">init_in</span>(arena.<span class="code-fn">allocator</span>());',
+        note: "Arena bumps a pointer on each allocation and frees all blocks at once on defer."
+      },
+      fixed: {
+        title: "FixedBufferAllocator (4096 B stack)",
+        freeLabel: "fba.reset()",
+        code: '<span class="code-keyword">mut</span> buf: [<span class="code-number">4096</span>]<span class="code-type">u8</span> = <span class="code-number">0</span>;\n<span class="code-keyword">mut</span> fba = <span class="code-type">FixedBufferAllocator</span>.<span class="code-fn">init</span>(buf[..]);\n<span class="code-keyword">mut</span> nums = <span class="code-type">Vec</span>(<span class="code-type">i32</span>).<span class="code-fn">init_in</span>(fba.<span class="code-fn">allocator</span>());',
+        note: "FixedBufferAllocator uses a fixed byte array with zero heap calls and rejects allocations past 4096 B."
+      },
+      tracking: {
+        title: "TrackingAllocator (leak detector)",
+        freeLabel: "Check leaks (end of test)",
+        code: '<span class="code-keyword">mut</span> tracker = <span class="code-type">TrackingAllocator</span>.<span class="code-fn">init</span>(<span class="code-fn">heap_allocator</span>());\n<span class="code-keyword">let</span> alloc = tracker.<span class="code-fn">allocator</span>();\n<span class="code-comment">// reports any unfreed bytes when tests finish</span>',
+        note: "TrackingAllocator wraps another allocator and reports any unfreed blocks when a test exits."
+      }
+    };
+
+    function usedBytes() {
+      return blocks.reduce(function (sum, b) { return sum + b.size; }, 0);
+    }
+
+    function render(msg, stateClass) {
+      var cfg = configs[kind];
+      var used = usedBytes();
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (usageEl) usageEl.textContent = used + " B / " + capacity + " B used";
+      if (freeBtn) freeBtn.textContent = cfg.freeLabel;
+      if (codeEl) codeEl.innerHTML = cfg.code;
+
+      if (barEl) {
+        if (blocks.length === 0) {
+          barEl.innerHTML = '<span class="mem-bar__empty">0 B allocated (slab empty)</span>';
+        } else {
+          barEl.innerHTML = blocks
+            .map(function (b) {
+              var pct = (b.size / capacity) * 100;
+              var cls = leaked ? "mem-seg mem-seg--leak" : "mem-seg mem-seg--" + b.type;
+              return '<span class="' + cls + '" style="width:' + pct + '%">' + b.label + "</span>";
+            })
+            .join("");
+        }
+      }
+
+      if (statusEl) {
+        statusEl.className = "mem-lab__status" + (stateClass ? " " + stateClass : "");
+        statusEl.textContent = msg || cfg.note;
+      }
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        kind = t.getAttribute("data-alloc-kind");
+        leaked = false;
+        blocks = [{ type: "vec", size: 512, label: "512B" }];
+        tabs.forEach(function (x) {
+          x.setAttribute("aria-selected", x === t ? "true" : "false");
+        });
+        render();
+      });
+    });
+
+    lab.querySelectorAll("[data-mem-action]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var act = btn.getAttribute("data-mem-action");
+        if (act === "vec" || act === "buf") {
+          leaked = false;
+          var size = act === "vec" ? 512 : 1024;
+          var label = act === "vec" ? "512B" : "1KB";
+          if (usedBytes() + size > capacity) {
+            render("Out of memory: " + size + " B request exceeds the 4096 B limit. Free or reset first.", "is-error");
+            return;
+          }
+          blocks.push({ type: act, size: size, label: label });
+          render("Allocated " + size + " B (" + blocks.length + " live block" + (blocks.length === 1 ? "" : "s") + ").", "");
+        } else if (act === "free") {
+          if (kind === "tracking") {
+            var u = usedBytes();
+            if (u > 0 && !leaked) {
+              leaked = true;
+              render("Leak detected: " + u + " B across " + blocks.length + " unfreed block(s). Click again to free all.", "is-error");
+            } else {
+              leaked = false;
+              blocks = [];
+              render("All blocks freed: 0 leaks detected.", "is-ok");
+            }
+          } else {
+            leaked = false;
+            blocks = [];
+            render("Freed all blocks in one step (0 B used).", "is-ok");
+          }
+        }
+      });
+    });
+
+    render();
+  });
+
+  // 11. 1-click compiler error fixer demo
+  document.querySelectorAll("[data-error-demo]").forEach(function (card) {
+    var btn = card.querySelector("[data-error-toggle]");
+    var broken = card.querySelector("[data-error-broken]");
+    var fixed = card.querySelector("[data-error-fixed]");
+    if (!btn || !broken || !fixed) return;
+
+    btn.addEventListener("click", function () {
+      var isFixed = btn.getAttribute("aria-pressed") === "true";
+      var next = !isFixed;
+      btn.setAttribute("aria-pressed", next ? "true" : "false");
+      btn.textContent = next ? "Break again" : "Fix bug";
+      broken.hidden = next;
+      fixed.hidden = !next;
+    });
+  });
+
 })();

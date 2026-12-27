@@ -20,7 +20,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-sans-latin-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/CascadiaMono.woff2" crossorigin>
   <script>document.documentElement.classList.add("js-motion");setTimeout(function(){if(!window.__tinocReady)document.documentElement.classList.remove("js-motion");},1200);</script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=11">
+  <link rel="stylesheet" href="/assets/css/style.css?v=12">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,9 +66,20 @@
               <span class="sr-only"> (opens in new tab)</span>
             </a>
           </div>
+
+          <div class="hero-cmd" data-install-switch data-reveal-eager style="--i:2">
+            <div class="hero-cmd__modes" role="tablist" aria-label="Install mode">
+              <button class="hero-cmd__tab" type="button" role="tab" aria-selected="true" data-install-mode="terminal">Terminal</button>
+              <button class="hero-cmd__tab" type="button" role="tab" aria-selected="false" data-install-mode="agent">AI Agent</button>
+            </div>
+            <div class="hero-cmd__row">
+              <code class="hero-cmd__code" data-install-text>curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh</code>
+              <button class="copy-btn copy-btn--light" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh | sh" data-install-copy aria-label="Copy install command">Copy</button>
+            </div>
+          </div>
         </div>
       </div>
-      <img class="home-waves" src="/assets/images/waves.svg?v=11" width="1920" height="122" alt="" aria-hidden="true">
+      <img class="home-waves" src="/assets/images/waves.svg?v=12" width="1920" height="122" alt="" aria-hidden="true">
     </header>
   </div>
 
@@ -99,7 +110,7 @@
       <section class="content showcase-section" data-tabs>
         <h2 class="showcase-heading" data-reveal>How Tinoc looks</h2>
         <p class="showcase-lead" data-reveal>
-          Every example below is real Tinoc code.
+          Every example below is real Tinoc code. Hover or tap lines in the C11 view to see the exact mapping.
         </p>
 
         <div class="tab-bar-shell">
@@ -116,76 +127,46 @@
           </div>
         </div>
 
-        <div class="tab-panel" role="tabpanel" id="panel-basics" aria-labelledby="tab-basics">
-          <div class="tab-panel__info">
-            <h3>Plain data, readable C11 output</h3>
-            <p>
-              Tinoc keeps data and functions separate and compiles straight to C11 (or C23 with <code>--c23</code>). Switch tabs to compare Tinoc code, the generated C11 code, and a <code>libtcc</code> run.
-            </p>
-            <ul class="check-list">
-              <li>Named struct fields</li>
-              <li>Plain C11 structs and <code>static</code> functions</li>
-              <li><code>libtcc</code> JIT or native C builds</li>
-            </ul>
-          </div>
-          <div class="tab-panel__code">
-            <div class="inspector" data-inspector>
-              <div class="inspector__inner">
-                <div class="inspector__bar">
-                  <div class="inspector__modes" role="tablist" aria-label="Inspect point.tnc views">
-                    <button class="inspector__btn" type="button" role="tab" id="insp-tab-tnc" aria-controls="insp-pane-tnc" data-mode="tnc" aria-selected="true" tabindex="0">point.tnc</button>
-                    <button class="inspector__btn" type="button" role="tab" id="insp-tab-c11" aria-controls="insp-pane-c11" data-mode="c11" aria-selected="false" tabindex="-1">emit C11</button>
-                    <button class="inspector__btn" type="button" role="tab" id="insp-tab-jit" aria-controls="insp-pane-jit" data-mode="jit" aria-selected="false" tabindex="-1">tinoc run</button>
-                  </div>
-                  <button class="copy-btn" type="button" data-copy-code aria-label="Copy current inspector view">Copy</button>
+        <div class="tab-panel tab-panel--wide" role="tabpanel" id="panel-basics" aria-labelledby="tab-basics">
+          <div class="c11-explorer" data-c11-explorer>
+            <div class="c11-explorer__bar">
+              <div class="inspector__modes" role="tablist" aria-label="Tinoc to C11 examples">
+                <button class="inspector__btn" type="button" role="tab" id="insp-tab-tnc" data-c11-preset="point" aria-selected="true" tabindex="0">point.tnc</button>
+                <button class="inspector__btn" type="button" role="tab" id="insp-tab-c11" data-c11-preset="arena" aria-selected="false" tabindex="-1">arena.tnc</button>
+                <button class="inspector__btn" type="button" role="tab" id="insp-tab-jit" data-c11-preset="jit" aria-selected="false" tabindex="-1">tinoc run</button>
+              </div>
+              <button class="copy-btn" type="button" data-c11-copy aria-label="Copy current Tinoc code">Copy</button>
+            </div>
+            <div class="inspector__busy" aria-hidden="true"></div>
+
+            <div class="c11-split" data-c11-view="split">
+              <div class="c11-pane">
+                <div class="c11-pane__label">
+                  <span data-c11-src-name>point.tnc</span>
+                  <span class="c11-pane__hint">hover or tap a block</span>
                 </div>
-                <div class="inspector__busy" aria-hidden="true"></div>
-
-                <div class="inspector__pane" role="tabpanel" id="insp-pane-tnc" aria-labelledby="insp-tab-tnc" data-pane="tnc">
-                  <pre><code><span class="code-keyword">struct</span> <span class="code-type">Point</span> {
-    x: <span class="code-type">i32</span>;
-    y: <span class="code-type">i32</span>;
-}
-
-<span class="code-keyword">proc</span> <span class="code-fn">add</span>(a: <span class="code-type">Point</span>, b: <span class="code-type">Point</span>): <span class="code-type">Point</span> {
-    <span class="code-keyword">return</span> <span class="code-type">Point</span>{ .x = a.x + b.x, .y = a.y + b.y };
-}
-
-<span class="code-keyword">proc</span> <span class="code-fn">main</span>(): <span class="code-type">i32</span> {
-    <span class="code-keyword">let</span> a = <span class="code-type">Point</span>{ .x = <span class="code-number">3</span>, .y = <span class="code-number">4</span> };
-    <span class="code-keyword">let</span> b = <span class="code-type">Point</span>{ .x = <span class="code-number">1</span>, .y = <span class="code-number">2</span> };
-    <span class="code-keyword">let</span> p = <span class="code-fn">add</span>(a, b);
-    <span class="code-keyword">return</span> p.x + p.y;
-}</code></pre>
+                <pre class="c11-pre" data-c11-src></pre>
+              </div>
+              <div class="c11-pane c11-pane--out">
+                <div class="c11-pane__label">
+                  <span data-c11-out-name>tinoc emit point.tnc (C11)</span>
+                  <span class="c11-pane__tag">synced</span>
                 </div>
+                <pre class="c11-pre" data-c11-out></pre>
+              </div>
+            </div>
 
-                <div class="inspector__pane" role="tabpanel" id="insp-pane-c11" aria-labelledby="insp-tab-c11" data-pane="c11" hidden>
-                  <pre><code><span class="code-comment">/* excerpt emitted by: tinoc emit point.tnc */</span>
-<span class="code-keyword">typedef struct</span> <span class="code-type">tnc_m1__Point</span> <span class="code-type">tnc_m1__Point</span>;
-<span class="code-keyword">struct</span> <span class="code-type">tnc_m1__Point</span>
-{
-    <span class="code-type">int32_t</span> x;
-    <span class="code-type">int32_t</span> y;
-};
-
-<span class="code-keyword">static</span> <span class="code-type">tnc_m1__Point</span> <span class="code-fn">tnc_m1__add</span>(<span class="code-type">tnc_m1__Point</span> a, <span class="code-type">tnc_m1__Point</span> b)
-{
-    <span class="code-keyword">return</span> (<span class="code-type">tnc_m1__Point</span>){
-        .x = <span class="code-fn">tinoc_add_i32</span>(a.x, b.x),
-        .y = <span class="code-fn">tinoc_add_i32</span>(a.y, b.y)
-    };
-}</code></pre>
-                </div>
-
-                <div class="inspector__pane" role="tabpanel" id="insp-pane-jit" aria-labelledby="insp-tab-jit" data-pane="jit" data-copy-pane="tinoc run point.tnc" hidden>
-                  <pre><code>tinoc run point.tnc
+            <div class="c11-single" data-c11-view="jit" hidden>
+              <pre><code>tinoc run point.tnc
 <span class="code-operator">tinoc[RUN]:</span> point.tnc
   ╭─[ debug &middot; builtin ]
   ├─ cc   &lt;jit&gt;
   ╰─ <span class="jit-result">ok</span>   exit 10
 <span class="code-comment"># p.x = 4, p.y = 6 -&gt; 10</span></code></pre>
-                </div>
-              </div>
+            </div>
+
+            <div class="c11-caption" data-c11-caption aria-live="polite">
+              Hover or tap any Tinoc block to highlight the C11 lines it emits.
             </div>
           </div>
         </div>
@@ -285,18 +266,18 @@
               <pre><code>tinoc run interop.tnc
 <span class="code-operator">tinoc[RUN]:</span> interop.tnc
   ╭─[ debug &middot; builtin ]
-  ├─ cc      &lt;jit&gt;
+  ├─ cc   &lt;jit&gt;
   ╰─ <span class="code-success">ok</span>
 sqrt(25) = 5.0</code></pre>
             </div>
           </div>
         </div>
 
-        <div class="pipeline-frame" data-reveal>
+        <div class="pipeline-frame" data-pipeline data-reveal>
           <div class="pipeline-col">
             <h3>One front end, two backends</h3>
             <div class="pipeline-scroll">
-              <svg class="pipeline-svg" viewBox="0 0 500 174" width="500" height="174" role="img" aria-label="Tinoc compiler pipeline: source.tnc passes through lex, parse, and sema, then branches to libtcc JIT for debug runs or C11 and C23 emit for clang, gcc, or tcc builds.">
+              <svg class="pipeline-svg" viewBox="0 0 500 174" width="500" height="174" role="img" aria-label="Interactive Tinoc compiler pipeline. Click any stage to inspect it.">
                 <path class="pipe-edge" d="M 106 87 L 146 87"/>
                 <path class="pipe-edge" d="M 280 87 C 306 87, 306 43, 334 43"/>
                 <path class="pipe-edge" d="M 280 87 C 306 87, 306 131, 334 131"/>
@@ -304,22 +285,37 @@ sqrt(25) = 5.0</code></pre>
                 <path class="pipe-pulse" d="M 106 87 L 146 87 M 280 87 C 306 87, 306 43, 334 43"/>
                 <path class="pipe-pulse pipe-pulse--slow" d="M 106 87 L 146 87 M 280 87 C 306 87, 306 131, 334 131"/>
 
-                <rect class="pipe-box" x="4" y="59" width="102" height="56" rx="6"/>
-                <text class="pipe-label" x="55" y="82" text-anchor="middle">source.tnc</text>
-                <text class="pipe-sub" x="55" y="101" text-anchor="middle">structs &middot; procs</text>
+                <g class="pipe-node" data-pipe-stage="source" role="button" tabindex="0" aria-pressed="false">
+                  <rect class="pipe-box" x="4" y="59" width="102" height="56" rx="6"/>
+                  <text class="pipe-label" x="55" y="82" text-anchor="middle">source.tnc</text>
+                  <text class="pipe-sub" x="55" y="101" text-anchor="middle">structs &middot; procs</text>
+                </g>
 
-                <rect class="pipe-box" x="146" y="55" width="134" height="64" rx="6"/>
-                <text class="pipe-label" x="213" y="81" text-anchor="middle">tinoc front end</text>
-                <text class="pipe-sub" x="213" y="101" text-anchor="middle">lex &middot; parse &middot; sema</text>
+                <g class="pipe-node" data-pipe-stage="frontend" role="button" tabindex="0" aria-pressed="false">
+                  <rect class="pipe-box" x="146" y="55" width="134" height="64" rx="6"/>
+                  <text class="pipe-label" x="213" y="81" text-anchor="middle">tinoc front end</text>
+                  <text class="pipe-sub" x="213" y="101" text-anchor="middle">lex &middot; parse &middot; sema</text>
+                </g>
 
-                <rect class="pipe-box pipe-box--accent" x="334" y="14" width="162" height="58" rx="6"/>
-                <text class="pipe-label" x="415" y="39" text-anchor="middle">libtcc JIT</text>
-                <text class="pipe-sub" x="415" y="57" text-anchor="middle">tinoc run (in-memory)</text>
+                <g class="pipe-node is-active" data-pipe-stage="jit" role="button" tabindex="0" aria-pressed="true">
+                  <rect class="pipe-box pipe-box--accent" x="334" y="14" width="162" height="58" rx="6"/>
+                  <text class="pipe-label" x="415" y="39" text-anchor="middle">libtcc JIT</text>
+                  <text class="pipe-sub" x="415" y="57" text-anchor="middle">tinoc run (in-memory)</text>
+                </g>
 
-                <rect class="pipe-box" x="334" y="102" width="162" height="58" rx="6"/>
-                <text class="pipe-label" x="415" y="127" text-anchor="middle">C11 / C23 emit</text>
-                <text class="pipe-sub" x="415" y="145" text-anchor="middle">clang / gcc (-O2)</text>
+                <g class="pipe-node" data-pipe-stage="c11" role="button" tabindex="0" aria-pressed="false">
+                  <rect class="pipe-box" x="334" y="102" width="162" height="58" rx="6"/>
+                  <text class="pipe-label" x="415" y="127" text-anchor="middle">C11 / C23 emit</text>
+                  <text class="pipe-sub" x="415" y="145" text-anchor="middle">clang / gcc (-O2)</text>
+                </g>
               </svg>
+            </div>
+            <div class="pipe-detail" data-pipe-detail aria-live="polite">
+              <div class="pipe-detail__top">
+                <span class="pipe-detail__stage" data-pipe-title>libtcc JIT</span>
+                <span class="pipe-detail__cmd" data-pipe-cmd>tinoc run point.tnc</span>
+              </div>
+              <p class="pipe-detail__desc" data-pipe-desc>Compiles emitted C directly in memory with no linker step for fast edit-and-run loops.</p>
             </div>
           </div>
 
@@ -343,12 +339,51 @@ sqrt(25) = 5.0</code></pre>
               </div>
             </div>
             <p class="bench-note">
-              Pass <code>--timings</code> to print stage times for your own project.
+              Click any box on the left to inspect a stage, or pass <code>--timings</code> on your own project.
             </p>
           </div>
         </div>
       </section>
     </div>
+
+    <section class="content mem-lab-section" data-mem-lab data-reveal>
+      <div class="mem-lab__header">
+        <div>
+          <h2>Try explicit memory live</h2>
+          <p>
+            Switch allocators in <code>std.mem</code>, push blocks into memory, and watch how each strategy frees or catches leaks.
+          </p>
+        </div>
+        <div class="inspector__modes" role="tablist" aria-label="Allocator type">
+          <button class="inspector__btn" type="button" role="tab" aria-selected="true" data-alloc-kind="arena">Arena</button>
+          <button class="inspector__btn" type="button" role="tab" aria-selected="false" data-alloc-kind="fixed">FixedBuffer</button>
+          <button class="inspector__btn" type="button" role="tab" aria-selected="false" data-alloc-kind="tracking">Tracking</button>
+        </div>
+      </div>
+
+      <div class="mem-lab__card">
+        <div class="mem-lab__stats">
+          <span class="mem-lab__label" data-mem-title>Arena (4096 B slab)</span>
+          <span class="mem-lab__usage" data-mem-usage>512 B / 4096 B used</span>
+        </div>
+
+        <div class="mem-bar" data-mem-bar role="img" aria-label="Live memory slab visualization"></div>
+
+        <div class="mem-lab__controls">
+          <button class="mem-btn" type="button" data-mem-action="vec">+ Vec(i32) (512 B)</button>
+          <button class="mem-btn" type="button" data-mem-action="buf">+ Buffer (1024 B)</button>
+          <button class="mem-btn mem-btn--accent" type="button" data-mem-action="free" data-mem-free-btn>defer arena.destroy()</button>
+        </div>
+
+        <div class="mem-lab__status" data-mem-status aria-live="polite">
+          Arena bumps a pointer on each allocation and frees all blocks at once on defer.
+        </div>
+
+        <pre class="mem-lab__code"><code data-mem-code><span class="code-keyword">mut</span> arena = <span class="code-type">Arena</span>.<span class="code-fn">create</span>(<span class="code-fn">kb</span>(<span class="code-number">4</span>));
+<span class="code-keyword">defer</span> arena.<span class="code-fn">destroy</span>();
+<span class="code-keyword">mut</span> nums = <span class="code-type">Vec</span>(<span class="code-type">i32</span>).<span class="code-fn">init_in</span>(arena.<span class="code-fn">allocator</span>());</code></pre>
+      </div>
+    </section>
 
     <section class="content home-pair" data-reveal>
       <div class="pair-text">
@@ -380,11 +415,12 @@ tinoc fmt --check</code></pre>
         </p>
       </div>
       <div class="pair-code">
-        <div class="code-card">
+        <div class="code-card" data-error-demo>
           <div class="code-card__bar">
             <span class="code-card__file">tinoc check app.tnc</span>
+            <button class="copy-btn copy-btn--action" type="button" data-error-toggle aria-pressed="false">Fix bug</button>
           </div>
-          <pre><code><span class="code-error">error[TYPE]:</span> unknown field 'alias' on struct 'User'
+          <pre data-error-broken><code><span class="code-error">error[TYPE]:</span> unknown field 'alias' on struct 'User'
   ╭─[ app.tnc:7:13 ]
   │
 6 │     let user = User{ .name = "tinoc" };
@@ -392,12 +428,19 @@ tinoc fmt --check</code></pre>
   │             <span class="code-error">^^^^^^^^^^ no such field on struct</span>
 8 │     return 0;
   ╰─</code></pre>
+          <pre data-error-fixed hidden><code><span class="code-operator">tinoc[CHECK]:</span> app.tnc
+  ╭─[ app.tnc:7:13 ]
+  │
+6 │     let user = User{ .name = "tinoc" };
+7 │     let _ = <span class="code-success">user.name</span>;
+8 │     return 0;
+  ╰─ <span class="code-success">ok</span>  0 errors</code></pre>
         </div>
       </div>
     </section>
 
     <div class="closing-wave-wrap" aria-hidden="true">
-      <img class="closing-wave" src="/assets/images/waves-closing.svg?v=11" width="1920" height="122" alt="">
+      <img class="closing-wave" src="/assets/images/waves-closing.svg?v=12" width="1920" height="122" alt="">
     </div>
 
     <section class="home-closing">
@@ -411,7 +454,7 @@ tinoc fmt --check</code></pre>
             <span>Install Tinoc</span>
             <span class="arrow" aria-hidden="true">&rarr;</span>
           </a>
-          <a class="quiet-link" href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">
+          <a class="text-link" href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">
             <span>Open the Book</span>
             <span class="arrow" aria-hidden="true">&#8599;</span>
             <span class="sr-only"> (opens in new tab)</span>
@@ -419,11 +462,11 @@ tinoc fmt --check</code></pre>
         </div>
       </div>
     </section>
-  </main>
 
-  <div class="closing-wave-wrap closing-wave-wrap--mist" aria-hidden="true">
-    <img class="closing-wave" src="/assets/images/waves-mist-footer.svg?v=11" width="1920" height="122" alt="">
-  </div>
+    <div class="closing-wave-wrap closing-wave-wrap--mist" aria-hidden="true">
+      <img class="closing-wave" src="/assets/images/waves-mist-footer.svg?v=12" width="1920" height="122" alt="">
+    </div>
+  </main>
 
   <footer class="footer">
     <div class="content">
@@ -454,6 +497,6 @@ tinoc fmt --check</code></pre>
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=11" defer></script>
+  <script src="/assets/js/site.js?v=12" defer></script>
 </body>
 </html>
