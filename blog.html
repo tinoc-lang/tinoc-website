@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog | Tinoc programming language</title>
+  <meta name="description" content="Release notes, design notes, and compiler updates from the Tinoc programming language.">
+  <link rel="canonical" href="https://tinoc-lang.vercel.app/blog.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tinoc-lang.vercel.app/blog.html">
+  <meta property="og:title" content="Blog | Tinoc programming language">
+  <meta property="og:description" content="Release notes, design notes, and compiler updates from the Tinoc programming language.">
+  <meta property="og:image" content="https://tinoc-lang.vercel.app/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Lexend.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-sans-latin-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/CascadiaMono.woff2" crossorigin>
+  <script>document.documentElement.classList.add("js-motion");setTimeout(function(){if(!window.__tinocReady)document.documentElement.classList.remove("js-motion");},1200);</script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=9">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page-header">
+    <nav class="navbar" aria-label="Primary">
+      <div class="content">
+        <a class="logo" href="/">
+          <img src="/assets/images/tinoc-hero-mark.svg" alt="" width="34" height="34">
+          <span>Tinoc</span>
+        </a>
+        <div class="nav-links">
+          <a class="nav-item" href="/install.html">Install</a>
+          <a class="nav-item" href="/docs.html">Docs</a>
+          <a class="nav-item" href="/blog.html" aria-current="page">Blog</a>
+          <a class="nav-item" href="/changelog.html">Changelog</a>
+          <a class="nav-item" href="/community.html">Community</a>
+          <a class="nav-item" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero hero--subpage">
+      <div class="content">
+        <h1 data-reveal-eager style="--i:0">Blog</h1>
+        <p class="hero-subtitle" data-reveal-eager style="--i:1">Release notes, design notes, and compiler updates.</p>
+      </div>
+      <img class="home-waves" src="/assets/images/waves.svg?v=9" width="1920" height="122" alt="" aria-hidden="true">
+    </header>
+  </div>
+
+  <nav class="jump-bar-wrap" aria-label="Blog posts">
+    <div class="jump-bar" data-jump-bar>
+      <ul class="jump-bar__list">
+        <li><a href="#beta-v1-0-p1" class="is-active" aria-current="location">beta-v1.0-p1</a></li>
+        <li><a href="#why-c11">why C11</a></li>
+        <li><a href="#road-to-p2">road to p2</a></li>
+      </ul>
+      <div class="jump-bar__underline" aria-hidden="true"></div>
+    </div>
+  </nav>
+
+  <main id="main" class="page content">
+    <article id="beta-v1-0-p1" class="blog-post" data-reveal>
+      <div class="blog-post__meta">Release note &middot; Phase 1</div>
+      <h2>Tinoc beta-v1.0-p1 is out</h2>
+      <p>
+        The first public beta of Tinoc is ready to try on real code. The Phase 1 (<code>p1</code>) compiler is a C23 unity build with no required external dependencies, and it ships as one binary with a formatter, test runner, package manager, and language server.
+      </p>
+      <p>
+        Tinoc keeps data and logic separate: you put data in <code>struct</code> types and write standalone <code>proc</code> functions to work on it. Memory is explicit, so you pass allocators with <code>init_in</code> and clean up with <code>defer</code>.
+      </p>
+      <ul class="check-list">
+        <li>Four allocators in <code>std.mem</code></li>
+        <li>Direct C calls with <code>extern &lt;header&gt;</code></li>
+        <li>43-chapter Tinoc Book and <code>tree-sitter-tinoc</code></li>
+      </ul>
+      <div class="code-card">
+        <div class="code-card__bar">
+          <span class="code-card__file">terminal</span>
+          <button class="copy-btn" type="button" data-copy="tinoc new hello && cd hello && tinoc run" aria-label="Copy quick start commands">Copy</button>
+        </div>
+        <pre><code>tinoc new hello
+cd hello
+tinoc run</code></pre>
+      </div>
+      <p>
+        You can install it from the <a href="/install.html">Install page</a>, read the <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">Tinoc Book<span class="sr-only"> (opens in new tab)</span></a>, or report bugs on <a href="https://github.com/tinoc-lang/tinoc/issues" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a>.
+      </p>
+    </article>
+
+    <article id="why-c11" class="blog-post" data-reveal>
+      <div class="blog-post__meta">Design note</div>
+      <h2>Why Tinoc compiles to readable C11</h2>
+      <p>
+        Tinoc outputs plain C11 by default (or C23 with <code>--c23</code>). Because the generated C is easy to read, you can run <code>tinoc emit</code> or pass <code>--keep-c</code> whenever you want to check what the compiler produced.
+      </p>
+      <p>
+        Targeting C11 also keeps builds simple. For release binaries, <code>tinoc build --release</code> hands the C code to <code>clang</code> or <code>gcc</code> at <code>-O2</code> (or <code>-O3</code> with <code>--fast</code>). When <code>tinoc</code> is built with <code>libtcc</code>, <code>tinoc run</code> skips the linker and runs debug builds directly in memory.
+      </p>
+      <p>
+        It makes C interop direct too. You declare C functions inside an <code>extern &lt;header&gt;</code> block, link libraries with <code>#link</code>, and generate C11 headers for <code>#export</code> procs using <code>--emit-header</code>.
+      </p>
+    </article>
+
+    <article id="road-to-p2" class="blog-post" data-reveal>
+      <div class="blog-post__meta">Roadmap note</div>
+      <h2>From p1 to a self-hosted p2 compiler</h2>
+      <p>
+        Tinoc is planned in three clear phases so each step stays small and testable. Phase 1 (<code>p1</code>) is the current Procedural Programming (PP) compiler written in C.
+      </p>
+      <p>
+        Phase 2 (<code>p2</code>) keeps the same PP language and rewrites the compiler in Tinoc itself, so Tinoc compiles its own source code. Phase 3 (<code>p3</code>) is planned to add Data-Driven Procedural Programming (DDPP) features on top of the self-hosted <code>p2</code> compiler.
+      </p>
+      <p>
+        See the full breakdown on the <a href="/changelog.html">Changelog &amp; Roadmap</a> page, or join the discussion on <a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Discord<span class="sr-only"> (opens in new tab)</span></a>.
+      </p>
+    </article>
+  </main>
+
+  <div class="closing-wave-wrap closing-wave-wrap--footer" aria-hidden="true">
+    <img class="closing-wave" src="/assets/images/waves-footer.svg?v=9" width="1920" height="122" alt="">
+  </div>
+
+  <footer class="footer">
+    <div class="content">
+      <div class="footer-brand">
+        <a class="logo" href="/">
+          <img src="/assets/images/tinoc-hero-mark.svg" alt="" width="30" height="30">
+          <span>Tinoc</span>
+        </a>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="/install.html">Install</a></li>
+          <li><a href="/docs.html">Documentation</a></li>
+          <li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="/blog.html">Blog</a></li>
+          <li><a href="/changelog.html">Changelog</a></li>
+          <li><a href="/community.html">Community</a></li>
+          <li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="https://discord.gg/pzRamyjPUQ" target="_blank" rel="noopener noreferrer">Discord<span class="sr-only"> (opens in new tab)</span></a></li>
+        </ul>
+      </nav>
+
+      <ul class="footer-meta">
+        <li><a href="https://github.com/tinoc-lang/tinoc-website/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">MIT / Apache-2.0<span class="sr-only"> (opens in new tab)</span></a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js?v=9" defer></script>
+</body>
+</html>

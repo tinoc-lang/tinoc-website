@@ -20,7 +20,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-sans-latin-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/CascadiaMono.woff2" crossorigin>
   <script>document.documentElement.classList.add("js-motion");setTimeout(function(){if(!window.__tinocReady)document.documentElement.classList.remove("js-motion");},1200);</script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=8">
+  <link rel="stylesheet" href="/assets/css/style.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,6 +35,7 @@
         <div class="nav-links">
           <a class="nav-item" href="/install.html">Install</a>
           <a class="nav-item" href="/docs.html" aria-current="page">Docs</a>
+          <a class="nav-item" href="/blog.html">Blog</a>
           <a class="nav-item" href="/changelog.html">Changelog</a>
           <a class="nav-item" href="/community.html">Community</a>
           <a class="nav-item" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a>
@@ -47,7 +48,7 @@
         <h1 data-reveal-eager style="--i:0">Documentation</h1>
         <p class="hero-subtitle" data-reveal-eager style="--i:1">The Tinoc Book, CLI commands, and standard library.</p>
       </div>
-      <img class="home-waves" src="/assets/images/waves.svg?v=7" width="1920" height="122" alt="" aria-hidden="true">
+      <img class="home-waves" src="/assets/images/waves.svg?v=9" width="1920" height="122" alt="" aria-hidden="true">
     </header>
   </div>
 
@@ -73,7 +74,7 @@
         <li>
           <a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">
             <h3><span>Read the Book online</span><span class="ext-arrow" aria-hidden="true">&#8599;</span></h3>
-            <p>Begin with Chapter 1 and tested <code>beta-v1.0-p1</code> examples.<span class="sr-only"> (opens in new tab)</span></p>
+            <p>Start at Chapter 1 with tested examples.<span class="sr-only"> (opens in new tab)</span></p>
           </a>
         </li>
         <li>
@@ -111,7 +112,7 @@ tinoc test [path]       <span class="code-comment"># run #test procedures</span>
 tinoc fmt [paths]       <span class="code-comment"># format .tnc files (--check for CI)</span>
 tinoc pkg &lt;subcmd&gt;      <span class="code-comment"># manage dependencies (add|remove|update|sync|list|tree|vendor)</span>
 tinoc target &lt;cmd&gt;      <span class="code-comment"># manage cross-compilation targets (list|add|remove|dir)</span>
-tinoc clean [--all]     <span class="code-comment"># remove build artifacts or cache</span>
+tinoc clean [--all]     <span class="code-comment"># remove build files or cache</span>
 tinoc lsp               <span class="code-comment"># start the Tinoc Language Server over stdio</span></code></pre>
       </div>
     </section>
@@ -119,9 +120,9 @@ tinoc lsp               <span class="code-comment"># start the Tinoc Language Se
     <section id="std" class="page-section" data-reveal>
       <h2>Standard library</h2>
       <p>
-        Tinoc includes a standard library (<code>std</code>) written in Tinoc. Collections accept explicit allocators via <code>init_in</code>, and default <code>init()</code> helpers use <code>heap_allocator()</code>.
+        Tinoc includes a standard library (<code>std</code>) written in Tinoc. Collections take an allocator with <code>init_in</code>, and default <code>init()</code> helpers use <code>heap_allocator()</code>.
       </p>
-      <ul class="check-list">
+      <ul class="module-list">
         <li><strong>Memory &amp; data:</strong> <code>std.mem</code> (<code>Arena</code>, <code>FixedBufferAllocator</code>, <code>PoolAllocator</code>, <code>TrackingAllocator</code>), <code>std.collections</code> (<code>Vec</code>, <code>String</code>, <code>HashMap</code>, <code>HashSet</code>, <code>Deque</code>, <code>BitSet</code>, <code>StrPool</code>), <code>std.string</code>, <code>std.slice</code>, <code>std.option</code>.</li>
         <li><strong>System &amp; I/O:</strong> <code>std.io</code>, <code>std.fmt</code>, <code>std.fs</code>, <code>std.path</code>, <code>std.os</code>, <code>std.term</code>, <code>std.time</code>, <code>std.sync</code>.</li>
         <li><strong>Formats &amp; networking:</strong> <code>std.json</code>, <code>std.http</code> (client), <code>std.net</code>, <code>std.encoding</code>, <code>std.crypto</code>, <code>std.utf8</code>.</li>
@@ -132,7 +133,7 @@ tinoc lsp               <span class="code-comment"># start the Tinoc Language Se
     <section id="tooling" class="page-section" data-reveal>
       <h2>Editor &amp; C backend tooling</h2>
       <p>
-        When <code>libtcc</code> is available, <code>tinoc run</code> executes debug builds in memory. <code>tinoc build</code> emits C11 (or C23 with <code>--c23</code>) for <code>clang</code>, <code>gcc</code>, or <code>tcc</code>.
+        When <code>libtcc</code> is available, <code>tinoc run</code> runs debug builds in memory. <code>tinoc build</code> creates C11 (or C23 with <code>--c23</code>) for <code>clang</code>, <code>gcc</code>, or <code>tcc</code>.
       </p>
       <p>
         Pass <code>--emit-header</code> to generate a C11 <code>.h</code> file for your <code>#export</code> procedures.
@@ -155,7 +156,7 @@ tinoc lsp               <span class="code-comment"># start the Tinoc Language Se
   </main>
 
   <div class="closing-wave-wrap closing-wave-wrap--footer" aria-hidden="true">
-    <img class="closing-wave" src="/assets/images/waves-footer.svg?v=7" width="1920" height="122" alt="">
+    <img class="closing-wave" src="/assets/images/waves-footer.svg?v=9" width="1920" height="122" alt="">
   </div>
 
   <footer class="footer">
@@ -172,6 +173,7 @@ tinoc lsp               <span class="code-comment"># start the Tinoc Language Se
           <li><a href="/install.html">Install</a></li>
           <li><a href="/docs.html">Documentation</a></li>
           <li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="/blog.html">Blog</a></li>
           <li><a href="/changelog.html">Changelog</a></li>
           <li><a href="/community.html">Community</a></li>
           <li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
@@ -181,12 +183,11 @@ tinoc lsp               <span class="code-comment"># start the Tinoc Language Se
       </nav>
 
       <ul class="footer-meta">
-        <li>Tinoc <code>beta-v1.0-p1</code></li>
         <li><a href="https://github.com/tinoc-lang/tinoc-website/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">MIT / Apache-2.0<span class="sr-only"> (opens in new tab)</span></a></li>
       </ul>
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=8" defer></script>
+  <script src="/assets/js/site.js?v=9" defer></script>
 </body>
 </html>

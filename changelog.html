@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Changelog &amp; Roadmap | Tinoc programming language</title>
-  <meta name="description" content="Current beta-v1.0-p1 summary and the roadmap for Tinoc p2 and p3.">
+  <meta name="description" content="What works in Tinoc now and what is planned for p2 and p3.">
   <link rel="canonical" href="https://tinoc-lang.vercel.app/changelog.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tinoc-lang.vercel.app/changelog.html">
   <meta property="og:title" content="Changelog &amp; Roadmap | Tinoc programming language">
-  <meta property="og:description" content="Current beta-v1.0-p1 summary and the roadmap for Tinoc p2 and p3.">
+  <meta property="og:description" content="What works in Tinoc now and what is planned for p2 and p3.">
   <meta property="og:image" content="https://tinoc-lang.vercel.app/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -18,8 +18,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Lexend.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-sans-latin-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/CascadiaMono.woff2" crossorigin>
   <script>document.documentElement.classList.add("js-motion");setTimeout(function(){if(!window.__tinocReady)document.documentElement.classList.remove("js-motion");},1200);</script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=8">
+  <link rel="stylesheet" href="/assets/css/style.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -34,6 +35,7 @@
         <div class="nav-links">
           <a class="nav-item" href="/install.html">Install</a>
           <a class="nav-item" href="/docs.html">Docs</a>
+          <a class="nav-item" href="/blog.html">Blog</a>
           <a class="nav-item" href="/changelog.html" aria-current="page">Changelog</a>
           <a class="nav-item" href="/community.html">Community</a>
           <a class="nav-item" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a>
@@ -46,7 +48,7 @@
         <h1 data-reveal-eager style="--i:0">Changelog &amp; Roadmap</h1>
         <p class="hero-subtitle" data-reveal-eager style="--i:1">What works today and what comes next.</p>
       </div>
-      <img class="home-waves" src="/assets/images/waves.svg?v=7" width="1920" height="122" alt="" aria-hidden="true">
+      <img class="home-waves" src="/assets/images/waves.svg?v=9" width="1920" height="122" alt="" aria-hidden="true">
     </header>
   </div>
 
@@ -54,7 +56,7 @@
     <section class="page-section" data-reveal>
       <h2>Release timeline</h2>
       <p>
-        Tinoc has three phases. Phase 1 (<code>p1</code>) is in beta today and uses Procedural Programming (PP). Phase 2 (<code>p2</code>, self-hosted PP) and Phase 3 (<code>p3</code>, planned DDPP) come next.
+        Tinoc has three phases. Phase 1 (<code>p1</code>) is in beta today and uses Procedural Programming (PP). Phase 2 (<code>p2</code>, written in Tinoc itself) and Phase 3 (<code>p3</code>, data-driven PP) come next.
       </p>
 
       <ol class="timeline">
@@ -62,7 +64,7 @@
           <h3>Phase 1: beta-v1.0-p1 (current release)</h3>
           <ul>
             <li>C23 unity build for the compiler with no required external dependencies (optional <code>libtcc</code>).</li>
-            <li>Outputs readable C11 (or C23 with <code>--c23</code>) for <code>clang</code>, <code>gcc</code>, and <code>tcc</code>, plus optional <code>libtcc</code> JIT execution.</li>
+            <li>Outputs readable C11 (or C23 with <code>--c23</code>) for <code>clang</code>, <code>gcc</code>, and <code>tcc</code>, plus optional <code>libtcc</code> JIT runs.</li>
             <li>Explicit memory and pointers: <code>&amp;mut</code> borrows, <code>.&amp;</code> reference dereference, <code>.*</code> raw pointer dereference, and <code>defer</code>.</li>
             <li>Direct C interop with <code>extern &lt;header&gt;</code>, <code>#link</code>, and <code>--emit-header</code> for <code>#export</code> procs.</li>
             <li>Single toolchain binary: <code>tinoc new</code>, <code>init</code>, <code>build</code>, <code>run</code>, <code>check</code>, <code>emit</code>, <code>test</code>, <code>fmt</code>, <code>pkg</code>, <code>lsp</code>, <code>target</code>, and <code>clean</code>.</li>
@@ -96,7 +98,7 @@
   </main>
 
   <div class="closing-wave-wrap closing-wave-wrap--footer" aria-hidden="true">
-    <img class="closing-wave" src="/assets/images/waves-footer.svg?v=7" width="1920" height="122" alt="">
+    <img class="closing-wave" src="/assets/images/waves-footer.svg?v=9" width="1920" height="122" alt="">
   </div>
 
   <footer class="footer">
@@ -113,6 +115,7 @@
           <li><a href="/install.html">Install</a></li>
           <li><a href="/docs.html">Documentation</a></li>
           <li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="/blog.html">Blog</a></li>
           <li><a href="/changelog.html">Changelog</a></li>
           <li><a href="/community.html">Community</a></li>
           <li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
@@ -128,6 +131,6 @@
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=8" defer></script>
+  <script src="/assets/js/site.js?v=9" defer></script>
 </body>
 </html>

@@ -20,7 +20,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-sans-latin-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/CascadiaMono.woff2" crossorigin>
   <script>document.documentElement.classList.add("js-motion");setTimeout(function(){if(!window.__tinocReady)document.documentElement.classList.remove("js-motion");},1200);</script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=8">
+  <link rel="stylesheet" href="/assets/css/style.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,6 +35,7 @@
         <div class="nav-links">
           <a class="nav-item" href="/install.html">Install</a>
           <a class="nav-item" href="/docs.html">Docs</a>
+          <a class="nav-item" href="/blog.html">Blog</a>
           <a class="nav-item" href="/changelog.html">Changelog</a>
           <a class="nav-item" href="/community.html">Community</a>
           <a class="nav-item" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a>
@@ -67,7 +68,7 @@
           </div>
         </div>
       </div>
-      <img class="home-waves" src="/assets/images/waves.svg?v=7" width="1920" height="122" alt="" aria-hidden="true">
+      <img class="home-waves" src="/assets/images/waves.svg?v=9" width="1920" height="122" alt="" aria-hidden="true">
     </header>
   </div>
 
@@ -98,7 +99,7 @@
       <section class="content showcase-section" data-tabs>
         <h2 class="showcase-heading" data-reveal>How Tinoc looks</h2>
         <p class="showcase-lead" data-reveal>
-          Every example below is real <code>beta-v1.0-p1</code> code.
+          Every example below is real Tinoc code.
         </p>
 
         <div class="tab-bar-shell">
@@ -119,12 +120,12 @@
           <div class="tab-panel__info">
             <h3>Plain data, readable C11 output</h3>
             <p>
-              Tinoc keeps data and functions separate and compiles straight to C11 (or C23 with <code>--c23</code>). Switch views to compare Tinoc source, the emitted C11 excerpt, and a <code>libtcc</code> run.
+              Tinoc keeps data and functions separate and compiles straight to C11 (or C23 with <code>--c23</code>). Switch tabs to compare Tinoc code, the generated C11 code, and a <code>libtcc</code> run.
             </p>
             <ul class="check-list">
-              <li>Named fields like <code>Point{ .x = 3 }</code></li>
+              <li>Named struct fields</li>
               <li>Plain C11 structs and <code>static</code> functions</li>
-              <li>In-memory <code>libtcc</code> runs or native builds with <code>clang</code>, <code>gcc</code>, or <code>tcc</code></li>
+              <li><code>libtcc</code> JIT or native C builds</li>
             </ul>
           </div>
           <div class="tab-panel__code">
@@ -192,10 +193,10 @@
           <div class="tab-panel__info">
             <h3>Pass allocators explicitly</h3>
             <p>
-              The language does not insert hidden allocations. Pass an allocator with <code>init_in</code> and free it with <code>defer</code>. Default <code>init()</code> calls use <code>heap_allocator()</code>.
+              Tinoc does not allocate memory without telling you. Pass an allocator with <code>init_in</code> and free it with <code>defer</code>. Default <code>init()</code> calls use <code>heap_allocator()</code>.
             </p>
             <ul class="check-list">
-              <li>Arena, fixed buffer, pool, and tracking allocators in <code>std.mem</code></li>
+              <li>Four allocators in <code>std.mem</code></li>
               <li><code>TrackingAllocator</code> catches leaks in tests</li>
               <li><code>defer</code> keeps cleanup next to setup</li>
             </ul>
@@ -233,9 +234,9 @@
               Use <code>extern &lt;header&gt;</code> blocks and <code>#link</code> to call system or C libraries straight from Tinoc.
             </p>
             <ul class="check-list">
-              <li>Direct support for <code>c_int</code>, <code>c_str</code>, and variadic C calls</li>
-              <li>Works with <code>clang</code>, <code>gcc</code>, <code>tcc</code>, and built-in <code>libtcc</code></li>
-              <li>Generate C11 headers with <code>--emit-header</code> for <code>#export</code> procs</li>
+              <li><code>c_int</code>, <code>c_str</code>, and variadic calls</li>
+              <li><code>clang</code>, <code>gcc</code>, <code>tcc</code>, and <code>libtcc</code></li>
+              <li>Generate headers with <code>--emit-header</code></li>
             </ul>
           </div>
           <div class="tab-panel__code">
@@ -266,12 +267,12 @@
           <div class="tab-panel__info">
             <h3>In-memory runs with libtcc</h3>
             <p>
-              When <code>tinoc</code> is built with <code>libtcc</code>, <code>tinoc run</code> compiles and executes debug builds in memory. For optimized release binaries, switch to <code>--release</code> with <code>clang</code> or <code>gcc</code>.
+              When <code>tinoc</code> is built with <code>libtcc</code>, <code>tinoc run</code> compiles and runs debug builds in memory. For optimized release binaries, switch to <code>--release</code> with <code>clang</code> or <code>gcc</code>.
             </p>
             <ul class="check-list">
-              <li>Quick runs without waiting for a linker</li>
-              <li>Falls back to <code>$CC</code> or <code>clang</code> if <code>libtcc</code> is absent</li>
-              <li>Pass <code>--keep-c</code> at any time to inspect the generated C</li>
+              <li>Runs without a linker</li>
+              <li>Falls back to <code>$CC</code> or <code>clang</code></li>
+              <li>Use <code>--keep-c</code> to save C</li>
             </ul>
           </div>
           <div class="tab-panel__code">
@@ -337,7 +338,7 @@ sqrt(25) = 5.0</code></pre>
                   <span class="backend-row__name">tinoc build --release</span>
                   <span class="backend-row__tag">clang / gcc &middot; -O2</span>
                 </div>
-                <p>Emits readable C11 (or C23 with <code>--c23</code>). Add <code>--fast</code> for <code>-O3</code> optimization.</p>
+                <p>Creates readable C11 (or C23 with <code>--c23</code>). Add <code>--fast</code> for <code>-O3</code> optimization.</p>
               </div>
             </div>
             <p class="bench-note">
@@ -350,9 +351,9 @@ sqrt(25) = 5.0</code></pre>
 
     <section class="content home-pair" data-reveal>
       <div class="pair-text">
-        <h2>One binary for the whole workflow</h2>
+        <h2>All tools in one binary</h2>
         <p>
-          It comes with a formatter, test runner, package manager, and language server alongside the compiler, so you do not have to install extra tools.
+          Tinoc includes a formatter, test runner, package manager, and language server with the compiler, so you do not need extra tools.
         </p>
       </div>
       <div class="pair-code">
@@ -395,14 +396,14 @@ tinoc fmt --check</code></pre>
     </section>
 
     <div class="closing-wave-wrap" aria-hidden="true">
-      <img class="closing-wave" src="/assets/images/waves-closing.svg?v=7" width="1920" height="122" alt="">
+      <img class="closing-wave" src="/assets/images/waves-closing.svg?v=9" width="1920" height="122" alt="">
     </div>
 
     <section class="home-closing">
       <div class="content" data-reveal>
-        <h2>Ready to try Tinoc?</h2>
+        <h2>Try Tinoc</h2>
         <p>
-          Install the compiler with one command, or read the Tinoc Book to learn the language step by step.
+          Install the compiler with one command, or read the Tinoc Book.
         </p>
         <div class="hero-actions">
           <a class="button" href="/install.html">
@@ -420,7 +421,7 @@ tinoc fmt --check</code></pre>
   </main>
 
   <div class="closing-wave-wrap closing-wave-wrap--mist" aria-hidden="true">
-    <img class="closing-wave" src="/assets/images/waves-mist-footer.svg?v=7" width="1920" height="122" alt="">
+    <img class="closing-wave" src="/assets/images/waves-mist-footer.svg?v=9" width="1920" height="122" alt="">
   </div>
 
   <footer class="footer">
@@ -437,6 +438,7 @@ tinoc fmt --check</code></pre>
           <li><a href="/install.html">Install</a></li>
           <li><a href="/docs.html">Documentation</a></li>
           <li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="/blog.html">Blog</a></li>
           <li><a href="/changelog.html">Changelog</a></li>
           <li><a href="/community.html">Community</a></li>
           <li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
@@ -446,12 +448,11 @@ tinoc fmt --check</code></pre>
       </nav>
 
       <ul class="footer-meta">
-        <li>Tinoc <code>beta-v1.0-p1</code></li>
         <li><a href="https://github.com/tinoc-lang/tinoc-website/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">MIT / Apache-2.0<span class="sr-only"> (opens in new tab)</span></a></li>
       </ul>
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=8" defer></script>
+  <script src="/assets/js/site.js?v=9" defer></script>
 </body>
 </html>

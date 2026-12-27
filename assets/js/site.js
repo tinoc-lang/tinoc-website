@@ -1,7 +1,7 @@
-/* Tinoc Website (v7) - minimal vanilla JS
+/* Tinoc Website (v9) - minimal vanilla JS
  * 1. Double-rAF eager reveals + IntersectionObserver scroll reveals (with ready flag)
- * 2. Scroll-edge fade cue updater for overflowing mobile bars & SVG diagrams
- * 3. Tabbed code showcase (indicator outside role="tablist", ResizeObserver, scroll sync)
+ * 2. Scroll-edge fade cue updater + vertical wheel passthrough for overflowing horizontal bars
+ * 3. Tabbed code showcase (explicit pixel width + translate3d indicator, ResizeObserver, scroll sync)
  * 4. Tinoc <-> C11 <-> libtcc JIT inspector (resize + fonts.ready re-centering)
  * 5. Sticky section jump bar (scrollend click-lock resync, scrollY > 0 near-bottom guard)
  * 6. Universal click-to-copy (aria-live status, prompt stripping)
@@ -70,7 +70,7 @@
     }
   }
 
-  // 2. Horizontal scroll-edge fade cues
+  // 2. Horizontal scroll-edge fade cues + vertical wheel passthrough
   function updateFadeCues(el) {
     if (!el) return;
     var maxScroll = el.scrollWidth - el.clientWidth;
@@ -93,6 +93,17 @@
       });
     };
     el.addEventListener("scroll", schedule, { passive: true });
+    el.addEventListener(
+      "wheel",
+      function (e) {
+        if (el.scrollWidth <= el.clientWidth + 1) return;
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && Math.abs(e.deltaY) > 0.5) {
+          e.preventDefault();
+          window.scrollBy({ top: e.deltaY, left: 0, behavior: "auto" });
+        }
+      },
+      { passive: false }
+    );
     window.addEventListener("resize", schedule);
     if ("ResizeObserver" in window) {
       new ResizeObserver(schedule).observe(el);
@@ -105,7 +116,8 @@
 
   document.querySelectorAll(".pipeline-scroll").forEach(observeScroller);
 
-  // Helper: subpixel-accurate compositor indicator relative to offsetParent
+  // Helper: subpixel-accurate indicator using explicit pixel width + translate3d
+  // Avoids width: 1px + scaleX(width) DPR snapping overhang on fractional-DPI screens
   function placeIndicator(indicator, target, scrollContainer, instant) {
     if (!indicator || !target) return;
     var parent = indicator.offsetParent;
@@ -113,16 +125,18 @@
 
     var pRect = parent.getBoundingClientRect();
     var tRect = target.getBoundingClientRect();
-    var borderLeft = parseFloat(window.getComputedStyle(target).borderLeftWidth) || 0;
+    var cs = window.getComputedStyle(target);
+    var borderLeft = parseFloat(cs.borderLeftWidth) || 0;
+    var borderRight = parseFloat(cs.borderRightWidth) || 0;
     var scrollOffset = parent === scrollContainer ? parent.scrollLeft : 0;
     var left = tRect.left - pRect.left + scrollOffset + borderLeft;
-    var width = Math.max(1, tRect.width - borderLeft);
+    var width = Math.max(0, tRect.width - borderLeft - borderRight);
 
     if (instant) {
       indicator.classList.add("is-instant");
     }
-    indicator.style.transform =
-      "translateX(" + left.toFixed(2) + "px) scaleX(" + width.toFixed(2) + ")";
+    indicator.style.transform = "translate3d(" + left.toFixed(2) + "px, 0, 0)";
+    indicator.style.width = width.toFixed(2) + "px";
     indicator.classList.add("is-ready");
     if (instant) {
       void indicator.offsetWidth;
@@ -201,6 +215,7 @@
       var current = buttons[activeIdx] || buttons[0];
       if (!current) return;
       placeIndicator(underline, current, tabScroll, true);
+      centerInScroll(tabScroll, current, true);
       updateFadeCues(tabScroll);
     }
 
@@ -279,7 +294,7 @@
         var active = pane.getAttribute("data-pane") === mode;
         pane.hidden = !active;
         pane.classList.remove("is-fresh");
-        if (active && mode === "jit") {
+        if (active && mode === "jit" && !prefersReducedMotion) {
           void box.offsetWidth;
           box.classList.add("is-running");
           pane.classList.add("is-fresh");

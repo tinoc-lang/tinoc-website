@@ -17,8 +17,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Lexend.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-sans-latin-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/CascadiaMono.woff2" crossorigin>
   <script>document.documentElement.classList.add("js-motion");setTimeout(function(){if(!window.__tinocReady)document.documentElement.classList.remove("js-motion");},1200);</script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=8">
+  <link rel="stylesheet" href="/assets/css/style.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,6 +34,7 @@
         <div class="nav-links">
           <a class="nav-item" href="/install.html">Install</a>
           <a class="nav-item" href="/docs.html">Docs</a>
+          <a class="nav-item" href="/blog.html">Blog</a>
           <a class="nav-item" href="/changelog.html">Changelog</a>
           <a class="nav-item" href="/community.html">Community</a>
           <a class="nav-item" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a>
@@ -55,13 +57,13 @@
           </a>
         </div>
       </div>
-      <img class="home-waves" src="/assets/images/waves.svg?v=7" width="1920" height="122" alt="" aria-hidden="true">
+      <img class="home-waves" src="/assets/images/waves.svg?v=9" width="1920" height="122" alt="" aria-hidden="true">
     </header>
   </div>
 
   <main id="main" class="page content">
     <section class="page-section" data-reveal>
-      <h2>Compiler diagnostic</h2>
+      <h2>Error message</h2>
       <div class="code-card">
         <div class="code-card__bar">
           <span class="code-card__file">tinoc check route.tnc</span>
@@ -72,7 +74,7 @@
 1 │ import website.missing_page;
   │        <span class="code-error">^^^^^^^^^^^^^^^^^^^^ no such page in tinoc-website</span>
   ╰─
-  <span class="code-success">help:</span> try /, /install.html, /docs.html, /changelog.html, or /community.html</code></pre>
+  <span class="code-success">help:</span> try /, /install.html, /docs.html, /blog.html, /changelog.html, or /community.html</code></pre>
       </div>
     </section>
 
@@ -92,9 +94,9 @@
           </a>
         </li>
         <li>
-          <a href="/changelog.html">
-            <h3><span>Changelog &amp; Roadmap</span><span class="ext-arrow" aria-hidden="true">&rarr;</span></h3>
-            <p>See what works in p1 and what is planned for p2 and p3.</p>
+          <a href="/blog.html">
+            <h3><span>Blog</span><span class="ext-arrow" aria-hidden="true">&rarr;</span></h3>
+            <p>Read release notes, design notes, and compiler updates.</p>
           </a>
         </li>
       </ul>
@@ -102,7 +104,7 @@
   </main>
 
   <div class="closing-wave-wrap closing-wave-wrap--footer" aria-hidden="true">
-    <img class="closing-wave" src="/assets/images/waves-footer.svg?v=7" width="1920" height="122" alt="">
+    <img class="closing-wave" src="/assets/images/waves-footer.svg?v=9" width="1920" height="122" alt="">
   </div>
 
   <footer class="footer">
@@ -119,6 +121,7 @@
           <li><a href="/install.html">Install</a></li>
           <li><a href="/docs.html">Documentation</a></li>
           <li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="/blog.html">Blog</a></li>
           <li><a href="/changelog.html">Changelog</a></li>
           <li><a href="/community.html">Community</a></li>
           <li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
@@ -128,12 +131,11 @@
       </nav>
 
       <ul class="footer-meta">
-        <li>Tinoc <code>beta-v1.0-p1</code></li>
         <li><a href="https://github.com/tinoc-lang/tinoc-website/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">MIT / Apache-2.0<span class="sr-only"> (opens in new tab)</span></a></li>
       </ul>
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=8" defer></script>
+  <script src="/assets/js/site.js?v=9" defer></script>
 </body>
 </html>

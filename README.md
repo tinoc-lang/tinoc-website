@@ -1,6 +1,6 @@
 # Tinoc Website
 
-Static website for the [Tinoc](https://github.com/tinoc-lang/tinoc) programming language (`beta-v1.0-p1`).
+Static website for the [Tinoc](https://github.com/tinoc-lang/tinoc) programming language.
 
 ## Local Preview
 
@@ -20,7 +20,7 @@ Then open `http://127.0.0.1:8080` in your browser. Set `PORT=3000` or `HOST=0.0.
 
 - Plain HTML, CSS, SVG, and vanilla JavaScript (`assets/js/site.js`), with no frameworks or build step.
 - Self-hosted fonts (`Lexend`, `IBM Plex Sans`, and `Cascadia Mono`) in `assets/fonts/`.
-- Six static pages: `index.html`, `install.html`, `docs.html`, `changelog.html`, `community.html`, and `404.html`.
+- Seven static pages: `index.html`, `install.html`, `docs.html`, `blog.html`, `changelog.html`, `community.html`, and `404.html`.
 - Code tabs with a `point.tnc` / `emit C11` / `tinoc run` viewer, compiler pipeline SVG, sticky section jump bars, and copy buttons.
 - Full `prefers-reduced-motion` support and keyboard navigation.
 

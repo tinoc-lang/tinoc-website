@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Install | Tinoc programming language</title>
-  <meta name="description" content="Install Tinoc beta-v1.0-p1 on Linux, macOS, Termux, or Windows, or build it from source with a C23 compiler.">
+  <meta name="description" content="Install Tinoc on Linux, macOS, Termux, or Windows, or build it from source with a C23 compiler.">
   <link rel="canonical" href="https://tinoc-lang.vercel.app/install.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tinoc-lang.vercel.app/install.html">
   <meta property="og:title" content="Install | Tinoc programming language">
-  <meta property="og:description" content="Install Tinoc beta-v1.0-p1 on Linux, macOS, Termux, or Windows, or build it from source with a C23 compiler.">
+  <meta property="og:description" content="Install Tinoc on Linux, macOS, Termux, or Windows, or build it from source with a C23 compiler.">
   <meta property="og:image" content="https://tinoc-lang.vercel.app/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -20,7 +20,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-sans-latin-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/CascadiaMono.woff2" crossorigin>
   <script>document.documentElement.classList.add("js-motion");setTimeout(function(){if(!window.__tinocReady)document.documentElement.classList.remove("js-motion");},1200);</script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=8">
+  <link rel="stylesheet" href="/assets/css/style.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,6 +35,7 @@
         <div class="nav-links">
           <a class="nav-item" href="/install.html" aria-current="page">Install</a>
           <a class="nav-item" href="/docs.html">Docs</a>
+          <a class="nav-item" href="/blog.html">Blog</a>
           <a class="nav-item" href="/changelog.html">Changelog</a>
           <a class="nav-item" href="/community.html">Community</a>
           <a class="nav-item" href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a>
@@ -47,7 +48,7 @@
         <h1 data-reveal-eager style="--i:0">Install Tinoc</h1>
         <p class="hero-subtitle" data-reveal-eager style="--i:1">Linux, macOS, Termux, and Windows.</p>
       </div>
-      <img class="home-waves" src="/assets/images/waves.svg?v=7" width="1920" height="122" alt="" aria-hidden="true">
+      <img class="home-waves" src="/assets/images/waves.svg?v=9" width="1920" height="122" alt="" aria-hidden="true">
     </header>
   </div>
 
@@ -67,7 +68,7 @@
     <section id="quick-install" class="page-section" data-reveal>
       <h2>Quick install</h2>
       <p>
-        The install script downloads the latest release into <code>~/.tinoc</code> (<code>~\.tinoc</code> on Windows), verifies SHA-256 when available, and adds <code>tinoc</code> to your <code>PATH</code>.
+        The install script downloads the latest release into <code>~/.tinoc</code> (<code>~\.tinoc</code> on Windows), checks SHA-256 when it can, and adds <code>tinoc</code> to your <code>PATH</code>.
       </p>
 
       <h3>Linux, macOS, or Termux</h3>
@@ -110,7 +111,7 @@ curl -fsSL https://raw.githubusercontent.com/tinoc-lang/tinoc/main/install.sh \
     <section id="from-source" class="page-section" data-reveal>
       <h2>Build from source</h2>
       <p>
-        The compiler has no required external dependencies. You only need Git and a C23 compiler (GCC 14+ or Clang 19+).
+        You do not need extra libraries to build Tinoc. You only need Git and a C23 compiler (GCC 14+ or Clang 19+).
       </p>
       <div class="code-card">
         <div class="code-card__bar">
@@ -146,17 +147,21 @@ tinoc run</code></pre>
     <section id="editors" class="page-section" data-reveal>
       <h2>Editor support</h2>
       <p>
-        Tinoc comes with a built-in language server (<code>tinoc lsp</code>) and an official Tree-sitter grammar for syntax highlighting.
+        Tinoc comes with a built-in language server (<code>tinoc lsp</code>) and an official Tree-sitter grammar in <a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc<span class="sr-only"> (opens in new tab)</span></a>.
+      </p>
+      <p>
+        For Helix, pass <code>--helix</code> to <code>install.sh</code> (or <code>-Helix</code> to <code>install.ps1</code>) to set up LSP, formatting, and <code>.tncc</code> support. For Neovim, Zed, and other editors, point your LSP settings to <code>tinoc lsp</code> and install the Tree-sitter grammar.
       </p>
       <ul class="check-list">
-        <li><strong>Helix:</strong> pass <code>--helix</code> to <code>install.sh</code> or <code>-Helix</code> to <code>install.ps1</code> to set up LSP, formatting, and <code>.tncc</code> support automatically.</li>
-        <li><strong>Neovim, Zed, and other editors:</strong> point your LSP configuration to <code>tinoc lsp</code> and use <a href="https://github.com/tinoc-lang/tree-sitter-tinoc" target="_blank" rel="noopener noreferrer">tree-sitter-tinoc<span class="sr-only"> (opens in new tab)</span></a> for syntax highlighting.</li>
+        <li><strong>Helix:</strong> auto setup with <code>--helix</code></li>
+        <li><strong>Neovim and Zed:</strong> use <code>tinoc lsp</code></li>
+        <li><strong>Highlighting:</strong> official <code>tree-sitter-tinoc</code> grammar</li>
       </ul>
     </section>
   </main>
 
   <div class="closing-wave-wrap closing-wave-wrap--footer" aria-hidden="true">
-    <img class="closing-wave" src="/assets/images/waves-footer.svg?v=7" width="1920" height="122" alt="">
+    <img class="closing-wave" src="/assets/images/waves-footer.svg?v=9" width="1920" height="122" alt="">
   </div>
 
   <footer class="footer">
@@ -173,6 +178,7 @@ tinoc run</code></pre>
           <li><a href="/install.html">Install</a></li>
           <li><a href="/docs.html">Documentation</a></li>
           <li><a href="https://tinoc-book.vercel.app" target="_blank" rel="noopener noreferrer">The Tinoc Book<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="/blog.html">Blog</a></li>
           <li><a href="/changelog.html">Changelog</a></li>
           <li><a href="/community.html">Community</a></li>
           <li><a href="https://github.com/tinoc-lang/tinoc" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
@@ -182,12 +188,11 @@ tinoc run</code></pre>
       </nav>
 
       <ul class="footer-meta">
-        <li>Tinoc <code>beta-v1.0-p1</code></li>
         <li><a href="https://github.com/tinoc-lang/tinoc-website/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">MIT / Apache-2.0<span class="sr-only"> (opens in new tab)</span></a></li>
       </ul>
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=8" defer></script>
+  <script src="/assets/js/site.js?v=9" defer></script>
 </body>
 </html>
