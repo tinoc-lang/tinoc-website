@@ -1764,11 +1764,6 @@ a:hover .ext-arrow {
   color: var(--color-ink);
   font-family: var(--font-title);
   padding: var(--gap-4) 0;
-  border-top: 1px solid var(--color-light-border);
-}
-
-.closing-wave-wrap--footer + .footer,
-.closing-wave-wrap--mist + .footer {
   border-top: 0;
 }
 
@@ -2211,6 +2206,17 @@ a:hover .ext-arrow {
   background-color: rgba(16, 212, 139, 0.1);
 }
 
+.copy-btn--action[aria-pressed="true"] {
+  color: #FCA5A5;
+  border-color: rgba(245, 101, 101, 0.5);
+  background-color: rgba(245, 101, 101, 0.1);
+}
+
+.copy-btn--action[aria-pressed="true"]:hover {
+  border-color: #F56565;
+  background-color: rgba(245, 101, 101, 0.18);
+}
+
 /* Synchronized Tinoc <-> C11 Explorer */
 .tab-panel--wide {
   display: block;
@@ -2582,8 +2588,14 @@ a:hover .ext-arrow {
     font-size: 0.78rem;
   }
 
+  .home-pair {
+    padding-top: 40px;
+    padding-bottom: 40px;
+    gap: 24px;
+  }
+
   .mem-lab-section {
-    padding-top: 52px;
+    padding-top: 48px;
   }
 
   .mem-lab__card {
